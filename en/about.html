@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>About — Why Ansim Garim Has No Server | Ansim Garim</title>
+  <meta name="description" content="Ansim Garim is a free tool built by one developer who was uneasy about uploading ID cards and contracts to unknown servers. Here is how 100% in-browser processing works, what the tools do, and what this site deliberately never does." />
+  <meta name="keywords" content="about Ansim Garim, client-side image editing, privacy tool, no upload, browser canvas, EXIF removal" />
+  <link rel="canonical" href="https://ahj87812-art.github.io/en/about.html" />
+  <link rel="alternate" hreflang="ko" href="https://ahj87812-art.github.io/about.html" />
+  <link rel="alternate" hreflang="en" href="https://ahj87812-art.github.io/en/about.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ahj87812-art.github.io/en/about.html" />
+  <meta name="theme-color" content="#059669" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ansim Garim" />
+  <meta property="og:title" content="About — Why Ansim Garim Has No Server" />
+  <meta property="og:description" content="The reason this tool runs entirely in your browser, how the processing works, and what it never does with your files." />
+  <meta property="og:url" content="https://ahj87812-art.github.io/en/about.html" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/site.css" />
+
+  <!-- Google AdSense auto ads — publisher ID: ca-pub-8322791452555511 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8322791452555511" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <div class="shield" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Ansim Garim</h1>
+          <p class="sub">ID &amp; document masking · EXIF location removal</p>
+        </div>
+      </a>
+      <div class="header-tools">
+        <div class="badge"><span class="dot"></span>0% uploaded · runs on your device</div>
+        <div class="lang-switch" aria-label="Language">
+          <a href="../about.html" hreflang="ko" lang="ko">KO</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="about.html" aria-current="true" hreflang="en">EN</a>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Tools">
+      <a href="./">Mask &amp; redact</a>
+      <a href="codegen.html">Password generator</a>
+      <a href="pdf-tools.html">PDF tools</a>
+      <a href="image-converter.html">Image converter</a>
+    </nav>
+    <div class="nav-sub" aria-label="Site">
+      <a href="about.html" aria-current="page">About</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <main class="card prose">
+      <p class="page-title">About this site</p>
+      <p class="page-lead">Why the tools here have no server behind them, what they can do, and what they deliberately never do.</p>
+
+      <h2 style="margin-top:16px;">Why build a tool with no upload?</h2>
+      <p>Sooner or later everyone has to send a photo of something private: a lease agreement, an employment certificate, a bank statement, a copy of an ID card. The usual routine is to find a free site, upload the picture, drag a box over the parts that should not be seen, and download a new copy.
+      What that routine quietly accepts is that a stranger's server now holds an unredacted copy of your ID, on a schedule you cannot see, for a length of time nobody tells you.</p>
+      <p>That struck me as backwards. <strong>Masking a document is arithmetic your own device can already do</strong> — browsers read image files, paint pixels, re-encode and save without any help from a server.
+      Ansim Garim simply leaves out the step that was never necessary. If there is nowhere to send a file, there is nowhere for it to leak from.</p>
+
+      <h2>What the tools do</h2>
+      <ul>
+        <li><strong>Mask &amp; redact</strong> — paint over ID numbers, account numbers, addresses and signatures on photos of IDs, contracts and certificates. Two modes: solid black-out and mosaic.</li>
+        <li><strong>EXIF location removal</strong> — GPS coordinates, capture time and camera model are dropped from the file you save.</li>
+        <li><strong>JPG · PNG · WebP conversion and compression</strong> — change the format a receiving office asks for, and lower quality to shrink the file. Lossless PNG works too.</li>
+        <li><strong>Password and PIN generator</strong> — numeric PINs and passwords built from the browser's cryptographic random source. Available on the <a href="codegen.html">password generator page</a>.</li>
+        <li><strong>PDF merge, split and compression</strong> — combine PDFs, extract or remove specific pages, and reduce file size by adjusting resolution or quality, all without uploading. Available on the <a href="pdf-tools.html">PDF tools page</a>.</li>
+        <li><strong>Batch image converter</strong> — convert many images to WebP, JPG or PNG at once with a maximum width and quality setting, EXIF removed automatically, downloaded individually or as one ZIP. Available on the <a href="image-converter.html">image converter page</a>.</li>
+      </ul>
+      <p>Some extra tools, such as a Korean minimum-wage and take-home pay calculator, exist only on the <a href="../index.html">Korean version of the site</a>.</p>
+
+      <h2>How "100% in your browser" actually works</h2>
+      <ol>
+        <li><strong>Reading the file</strong> — the browser's <span class="mono">FileReader</span> reads the file you picked into memory. No network request is involved.</li>
+        <li><strong>Drawing it</strong> — the image is drawn onto a <span class="mono">&lt;canvas&gt;</span>. What you see on screen is exactly what is being edited.</li>
+        <li><strong>Masking</strong> — paint fills an area with a solid colour, or replaces pixels with blocks sampled from their surroundings. Every calculation finishes inside the tab.</li>
+        <li><strong>Saving as a new file</strong> — <span class="mono">canvas.toDataURL()</span> encodes the canvas's current pixels into a brand-new image. The original file's metadata (EXIF) does not come along.</li>
+        <li><strong>Downloading</strong> — the browser's own download saves the file to your device. No copy remains anywhere else.</li>
+      </ol>
+      <p>You can check this yourself: once the page has loaded, disconnect from the internet and the masking and saving still work. Nothing is travelling anywhere.</p>
+
+      <h2>What this site never does</h2>
+      <ul>
+        <li>It does not send your image or PDF to a server. There is no backend and no database.</li>
+        <li>It does not ask you to sign up, log in or install anything.</li>
+        <li>It does not watermark your images or keep the originals.</li>
+        <li>It does not analyse your file contents for advertising or analytics. Ads appear only in page areas unrelated to the editing workspace.</li>
+      </ul>
+
+      <h2>Limits worth knowing</h2>
+      <ul>
+        <li>A mosaic leaves pixel information behind. For anything that must not be read at all, use <strong>solid black-out</strong>.</li>
+        <li>A saved file cannot be undone — the masking is permanent in the output. Keep the original somewhere else if you might need it.</li>
+        <li>Photos whose long edge is over 2200 px are scaled down to keep processing fast. If very small text has to stay legible, check the original size before you start.</li>
+        <li>Formats the browser cannot decode (some HEIC files, for example) may fail to open. Convert to JPG on your phone first and try again.</li>
+      </ul>
+
+      <h2>Who runs it</h2>
+      <p>Ansim Garim is a free tool made by one person. The source is public at <a href="https://github.com/ahj87812-art/ahj87812-art.github.io" rel="noopener">ahj87812-art/ahj87812-art.github.io</a>, and the site is plain static files served by GitHub Pages, so there is no backend that could receive a visitor's file.
+      Bug reports and suggestions are welcome through the <a href="contact.html">contact page</a> or by email at <a href="mailto:ahj87812@gmail.com">ahj87812@gmail.com</a>.</p>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Ansim Garim · a free tool built as a personal project.</span>
+      <nav aria-label="Footer">
+        <a href="./">Mask &amp; redact</a>
+        <a href="codegen.html">Password generator</a>
+        <a href="pdf-tools.html">PDF tools</a>
+        <a href="image-converter.html">Image converter</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
