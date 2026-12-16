@@ -644,7 +644,7 @@ window.MG_SHARE_URL = "https://ahj87812-art.github.io/merge-game.html";
         if (b.dead || used[j] || b.tier !== a.tier || b.age < 0.06) continue;
         var dx = b.x - a.x, dy = b.y - a.y;
         /* 두 원이 '닿기만 해도' 합쳐지도록 여유를 둔다 (물리 해소는 0.02px 틈을 남김) */
-        var lim = a.r + b.r + 1.2;
+        var lim = a.r + b.r + 2.5;
         if (lim <= 0) continue;
         if (dx * dx + dy * dy <= lim * lim) {
           used[i] = 1;
