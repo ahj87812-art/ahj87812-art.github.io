@@ -29,7 +29,7 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../assets/site.css" />
-  <link rel="stylesheet" href="../assets/merge-game.css?v=20261216a" />
+  <link rel="stylesheet" href="../assets/merge-game.css?v=20261216b" />
 
   <!-- Google AdSense auto ads — publisher ID: ca-pub-8322791452555511 -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8322791452555511" crossorigin="anonymous"></script>
@@ -203,6 +203,10 @@
                 <button type="button" class="mg-btn" id="mgShare">📋 Share score</button>
               </div>
               <div class="mg-share-note" id="mgShareNote" role="status"></div>
+              <div class="mg-share-box" id="mgShareBox" hidden>
+                <pre id="mgShareText" tabindex="0"></pre>
+                <span class="mg-share-hint">Long-press the text above to copy it</span>
+              </div>
             </div>
           </div>
         </div>
@@ -286,7 +290,7 @@
   </div>
 
   <script>
-window.MG_UI = {"score": "SCORE", "best": "BEST", "next": "NEXT", "mute": "Mute sound", "unmute": "Unmute sound", "over": "So close!", "overSub": "This run", "newBest": "🎉 New personal best!", "restart": "🔄 Play again", "share": "📋 Share score", "shareCopied": "Copied! Paste it anywhere.", "shareFail": "Could not share. Long-press to copy.", "shareHead": "🍉 Fruit Merge", "shareTitle": "Fruit Merge score", "shareBest": "Best", "points": "points", "mega": "MEGA +120", "tip": "Move to aim, lift your finger to drop", "tip2": "Two of the same fruit merge into the next one", "stage": "Fruit merge board. Move left or right to aim, then release to drop."};
+window.MG_UI = {"score": "SCORE", "best": "BEST", "next": "NEXT", "mute": "Mute sound", "unmute": "Unmute sound", "over": "So close!", "overSub": "This run", "newBest": "🎉 New personal best!", "restart": "🔄 Play again", "share": "📋 Share score", "shareCopied": "Copied! Paste it anywhere.", "shareHint": "Long-press the text above to copy it", "shareFail": "Could not share. Long-press to copy.", "shareHead": "🍉 Fruit Merge", "shareTitle": "Fruit Merge score", "shareBest": "Best", "points": "points", "mega": "MEGA +120", "tip": "Move to aim, lift your finger to drop", "tip2": "Two of the same fruit merge into the next one", "stage": "Fruit merge board. Move left or right to aim, then release to drop."};
 window.MG_SHARE_URL = "https://ahj87812-art.github.io/en/merge-game.html";
 /* 🍉 과일 합치기 — 자체 완결형 canvas 물리 게임 (외부 라이브러리·CDN 없음) */
 (function () {
@@ -390,6 +394,8 @@ window.MG_SHARE_URL = "https://ahj87812-art.github.io/en/merge-game.html";
   var restartBtn = document.getElementById('mgRestart');
   var shareBtn = document.getElementById('mgShare');
   var shareNoteEl = document.getElementById('mgShareNote');
+  var shareBox = document.getElementById('mgShareBox');
+  var shareTextEl = document.getElementById('mgShareText');
   if (!root || !stage || !canvas) return;
 
   var ctx = canvas.getContext('2d');
@@ -846,6 +852,7 @@ window.MG_SHARE_URL = "https://ahj87812-art.github.io/en/merge-game.html";
     if (overBestEl) overBestEl.textContent = String(state.best);
     if (overNewEl) overNewEl.hidden = !(state.score > state.bestAtStart && state.score > 0);
     if (shareNoteEl) shareNoteEl.textContent = '';
+    if (shareBox) shareBox.hidden = true;
     if (overlay) overlay.hidden = false;
     if (restartBtn) restartBtn.focus({ preventScroll: true });
   }
@@ -870,6 +877,7 @@ window.MG_SHARE_URL = "https://ahj87812-art.github.io/en/merge-game.html";
     if (tipEl) tipEl.textContent = T('tip', '');
     if (overlay) overlay.hidden = true;
     if (shareNoteEl) shareNoteEl.textContent = '';
+    if (shareBox) shareBox.hidden = true;
     paintScore();
     paintNext();
     paintChain();
@@ -1121,33 +1129,52 @@ window.MG_SHARE_URL = "https://ahj87812-art.github.io/en/merge-game.html";
   if (shareBtn) {
     shareBtn.addEventListener('click', function () {
       var text = shareText();
-      function ok() { if (shareNoteEl) shareNoteEl.textContent = T('shareCopied', 'Copied!'); }
-      function fail() { if (shareNoteEl) shareNoteEl.textContent = T('shareFail', 'Could not share.'); }
+      function ok() {
+        if (shareNoteEl) shareNoteEl.textContent = T('shareCopied', 'Copied!');
+        if (shareBox) shareBox.hidden = true;
+      }
+      function showText(note) {
+        if (shareTextEl) shareTextEl.textContent = text;
+        if (shareBox) shareBox.hidden = false;
+        if (shareNoteEl) shareNoteEl.textContent = note || '';
+      }
+      function tryClipboard() {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok, function () { showText(''); });
+          return;
+        }
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var done = false;
+        try { done = document.execCommand('copy'); } catch (e) { done = false; }
+        ta.remove();
+        if (done) ok();
+        else showText('');
+      }
+      /* 앱 화면(미니앱)에는 클립보드가 없으므로 골라서 복사할 수 있게 글자를 그대로 보여 준다 */
+      if (window.MG_HOST === 'mini') {
+        if (navigator.share) {
+          navigator.share({ title: T('shareTitle', 'Fruit Merge'), text: text }).then(function () {
+            if (shareNoteEl) shareNoteEl.textContent = '';
+          }, function () { showText(''); });
+        } else {
+          showText('');
+        }
+        return;
+      }
       if (navigator.share) {
         navigator.share({ title: T('shareTitle', 'Fruit Merge'), text: text }).then(function () {
           if (shareNoteEl) shareNoteEl.textContent = '';
-        }, function () {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(ok, fail);
-          } else fail();
-        });
+          if (shareBox) shareBox.hidden = true;
+        }, tryClipboard);
         return;
       }
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(ok, fail);
-        return;
-      }
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      var done = false;
-      try { done = document.execCommand('copy'); } catch (e) { done = false; }
-      ta.remove();
-      if (done) ok(); else fail();
+      tryClipboard();
     });
   }
 

@@ -287,6 +287,31 @@
   font-size: 0.72rem;
   color: var(--mg-muted);
 }
+.mg-share-box {
+  margin-top: 4px;
+}
+.mg-share-box[hidden] { display: none; }
+.mg-share-box pre {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(127, 127, 127, 0.14);
+  color: var(--mg-text);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: left;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.mg-share-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.68rem;
+  color: var(--mg-muted);
+}
 
 @media (max-width: 380px) {
   .mg-chip { width: 24px; height: 24px; font-size: 13px; }

@@ -29,7 +29,7 @@
   <meta name="twitter:card" content="summary" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="assets/site.css" />
-  <link rel="stylesheet" href="assets/merge-game.css?v=20261216a" />
+  <link rel="stylesheet" href="assets/merge-game.css?v=20261216b" />
 
   <!-- Google AdSense 자동 광고 — 게시자 ID: ca-pub-8322791452555511 -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8322791452555511" crossorigin="anonymous"></script>
@@ -204,6 +204,10 @@
                 <button type="button" class="mg-btn" id="mgShare">📋 점수 공유</button>
               </div>
               <div class="mg-share-note" id="mgShareNote" role="status"></div>
+              <div class="mg-share-box" id="mgShareBox" hidden>
+                <pre id="mgShareText" tabindex="0"></pre>
+                <span class="mg-share-hint">위 글을 길게 눌러 복사한 뒤 붙여넣으세요</span>
+              </div>
             </div>
           </div>
         </div>
@@ -288,7 +292,7 @@
   </div>
 
   <script>
-window.MG_UI = {"score": "점수", "best": "최고", "next": "다음", "mute": "소리 끄기", "unmute": "소리 켜기", "over": "아깝다!", "overSub": "이번 판 점수", "newBest": "🎉 최고 기록 갱신!", "restart": "🔄 다시 하기", "share": "📋 점수 공유", "shareCopied": "복사했어요! 붙여넣기 해 보세요.", "shareFail": "공유할 수 없어요. 화면을 길게 눌러 복사해 주세요.", "shareHead": "🍉 과일 합치기", "shareTitle": "과일 합치기 점수", "shareBest": "최고", "points": "점", "mega": "MEGA +120", "tip": "좌우로 움직여 조준하고, 손을 떼면 떨어집니다", "tip2": "같은 과일끼리 부딪히면 한 단계 커집니다", "stage": "과일 합치기 게임판. 좌우로 움직여 조준하고 손을 떼면 과일이 떨어집니다."};
+window.MG_UI = {"score": "점수", "best": "최고", "next": "다음", "mute": "소리 끄기", "unmute": "소리 켜기", "over": "아깝다!", "overSub": "이번 판 점수", "newBest": "🎉 최고 기록 갱신!", "restart": "🔄 다시 하기", "share": "📋 점수 공유", "shareCopied": "복사했어요! 붙여넣기 해 보세요.", "shareHint": "위 글을 길게 눌러 복사한 뒤 붙여넣으세요", "shareFail": "공유할 수 없어요. 화면을 길게 눌러 복사해 주세요.", "shareHead": "🍉 과일 합치기", "shareTitle": "과일 합치기 점수", "shareBest": "최고", "points": "점", "mega": "MEGA +120", "tip": "좌우로 움직여 조준하고, 손을 떼면 떨어집니다", "tip2": "같은 과일끼리 부딪히면 한 단계 커집니다", "stage": "과일 합치기 게임판. 좌우로 움직여 조준하고 손을 떼면 과일이 떨어집니다."};
 window.MG_SHARE_URL = "https://ahj87812-art.github.io/merge-game.html";
 /* 🍉 과일 합치기 — 자체 완결형 canvas 물리 게임 (외부 라이브러리·CDN 없음) */
 (function () {
@@ -392,6 +396,8 @@ window.MG_SHARE_URL = "https://ahj87812-art.github.io/merge-game.html";
   var restartBtn = document.getElementById('mgRestart');
   var shareBtn = document.getElementById('mgShare');
   var shareNoteEl = document.getElementById('mgShareNote');
+  var shareBox = document.getElementById('mgShareBox');
+  var shareTextEl = document.getElementById('mgShareText');
   if (!root || !stage || !canvas) return;
 
   var ctx = canvas.getContext('2d');
@@ -848,6 +854,7 @@ window.MG_SHARE_URL = "https://ahj87812-art.github.io/merge-game.html";
     if (overBestEl) overBestEl.textContent = String(state.best);
     if (overNewEl) overNewEl.hidden = !(state.score > state.bestAtStart && state.score > 0);
     if (shareNoteEl) shareNoteEl.textContent = '';
+    if (shareBox) shareBox.hidden = true;
     if (overlay) overlay.hidden = false;
     if (restartBtn) restartBtn.focus({ preventScroll: true });
   }
@@ -872,6 +879,7 @@ window.MG_SHARE_URL = "https://ahj87812-art.github.io/merge-game.html";
     if (tipEl) tipEl.textContent = T('tip', '');
     if (overlay) overlay.hidden = true;
     if (shareNoteEl) shareNoteEl.textContent = '';
+    if (shareBox) shareBox.hidden = true;
     paintScore();
     paintNext();
     paintChain();
@@ -1123,33 +1131,52 @@ window.MG_SHARE_URL = "https://ahj87812-art.github.io/merge-game.html";
   if (shareBtn) {
     shareBtn.addEventListener('click', function () {
       var text = shareText();
-      function ok() { if (shareNoteEl) shareNoteEl.textContent = T('shareCopied', 'Copied!'); }
-      function fail() { if (shareNoteEl) shareNoteEl.textContent = T('shareFail', 'Could not share.'); }
+      function ok() {
+        if (shareNoteEl) shareNoteEl.textContent = T('shareCopied', 'Copied!');
+        if (shareBox) shareBox.hidden = true;
+      }
+      function showText(note) {
+        if (shareTextEl) shareTextEl.textContent = text;
+        if (shareBox) shareBox.hidden = false;
+        if (shareNoteEl) shareNoteEl.textContent = note || '';
+      }
+      function tryClipboard() {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(ok, function () { showText(''); });
+          return;
+        }
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var done = false;
+        try { done = document.execCommand('copy'); } catch (e) { done = false; }
+        ta.remove();
+        if (done) ok();
+        else showText('');
+      }
+      /* 앱 화면(미니앱)에는 클립보드가 없으므로 골라서 복사할 수 있게 글자를 그대로 보여 준다 */
+      if (window.MG_HOST === 'mini') {
+        if (navigator.share) {
+          navigator.share({ title: T('shareTitle', 'Fruit Merge'), text: text }).then(function () {
+            if (shareNoteEl) shareNoteEl.textContent = '';
+          }, function () { showText(''); });
+        } else {
+          showText('');
+        }
+        return;
+      }
       if (navigator.share) {
         navigator.share({ title: T('shareTitle', 'Fruit Merge'), text: text }).then(function () {
           if (shareNoteEl) shareNoteEl.textContent = '';
-        }, function () {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(ok, fail);
-          } else fail();
-        });
+          if (shareBox) shareBox.hidden = true;
+        }, tryClipboard);
         return;
       }
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(ok, fail);
-        return;
-      }
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      var done = false;
-      try { done = document.execCommand('copy'); } catch (e) { done = false; }
-      ta.remove();
-      if (done) ok(); else fail();
+      tryClipboard();
     });
   }
 
