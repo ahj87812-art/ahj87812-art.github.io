@@ -137,7 +137,11 @@
   display: block;
   width: 100%;
   height: 100%;
+  /* 사이트 공통 canvas 규칙(max-height: 58vh)이 게임판을 찌그러뜨리지 않게 한다 */
+  max-width: none;
+  max-height: none;
   touch-action: none;
+  cursor: pointer;
 }
 
 /* ── 진화 사슬 ───────────────────────────────────────── */
