@@ -290,7 +290,7 @@
   </div>
 
   <script>
-window.MG_UI = {"score": "SCORE", "best": "BEST", "next": "NEXT", "mute": "Mute sound", "unmute": "Unmute sound", "over": "So close!", "overSub": "This run", "newBest": "🎉 New personal best!", "restart": "🔄 Play again", "share": "📋 Share score", "shareCopied": "Copied! Paste it anywhere.", "shareHint": "Long-press the text above to copy it", "shareFail": "Could not share. Long-press to copy.", "shareHead": "🍉 Fruit Merge", "shareTitle": "Fruit Merge score", "shareBest": "Best", "points": "points", "mega": "MEGA +120", "tip": "Move to aim, lift your finger to drop", "tip2": "Two of the same fruit merge into the next one", "stage": "Fruit merge board. Move left or right to aim, then release to drop."};
+window.MG_UI = {"score": "SCORE", "best": "BEST", "next": "NEXT", "mute": "Mute sound", "unmute": "Unmute sound", "over": "So close!", "overSub": "This run", "newBest": "🎉 New personal best!", "restart": "🔄 Play again", "share": "📋 Share score", "shareCopied": "Copied! Paste it anywhere.", "shareHint": "Long-press the text above to copy it", "shareFail": "Could not share. Long-press to copy.", "shareHead": "🍉 Fruit Merge", "shareLine": "🍉 Fruit Merge — {score} points!", "shareBestLine": "Best {best}", "shareTitle": "Fruit Merge score", "shareBest": "Best", "points": "points", "mega": "MEGA +120", "tip": "Move to aim, lift your finger to drop", "tip2": "Two of the same fruit merge into the next one", "stage": "Fruit merge board. Move left or right to aim, then release to drop."};
 window.MG_SHARE_URL = "https://ahj87812-art.github.io/en/merge-game.html";
 /* 🍉 과일 합치기 — 자체 완결형 canvas 물리 게임 (외부 라이브러리·CDN 없음) */
 (function () {
@@ -1119,9 +1119,9 @@ window.MG_SHARE_URL = "https://ahj87812-art.github.io/en/merge-game.html";
   if (restartBtn) restartBtn.addEventListener('click', function () { audioInit(); start(); });
 
   function shareText() {
-    var head = T('shareHead', '🍉 Fruit Merge');
-    var bestLine = T('shareBest', 'Best') + ' ' + state.best;
-    var lines = [head + ' — ' + state.score + ' ' + T('points', 'points') + '!', bestLine];
+    var line = T('shareLine', '🍉 Fruit Merge — {score} points!').replace('{score}', String(state.score));
+    var bestLine = T('shareBestLine', 'Best {best}').replace('{best}', String(state.best));
+    var lines = [line, bestLine];
     if (window.MG_SHARE_URL) lines.push(window.MG_SHARE_URL);
     return lines.join('\n');
   }
