@@ -680,7 +680,10 @@ window.MG_SHARE_URL = "https://ahj87812-art.github.io/merge-game.html";
     }
     var nb = addBody(tier + 1, mx, my, vx * 0.6, vy * 0.6 - 30);
     nb.pop = 1;
-    state.unlocked[tier + 1] = true;
+    if (!state.unlocked[tier + 1]) {
+      state.unlocked[tier + 1] = true;
+      paintChain();
+    }
     addScore(SCORE_BY_TIER[tier + 1], mx, my, null, FRUITS[tier + 1].light);
     if (state.mergeSfx < 3) { sfxMerge(tier + 1); state.mergeSfx++; }
     if (tier >= 6) state.shake = Math.max(state.shake, 4 + (tier - 6) * 3);
