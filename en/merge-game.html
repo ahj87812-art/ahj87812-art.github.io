@@ -810,6 +810,8 @@ window.MG_SHARE_URL = "https://ahj87812-art.github.io/en/merge-game.html";
     var x = clamp(state.aimX, LEFT + f.r + 1, RIGHT - f.r - 1);
     addBody(tier, x, DROP_Y, 0, 140);
     sfxDrop();
+    state.unlocked[tier] = true;
+    paintChain();
     state.held = state.next;
     state.next = randomTier();
     state.cooldown = 0.32;
