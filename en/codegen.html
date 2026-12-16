@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Zeta-Seed Keygen — Browser-Native Password &amp; PIN Generator</title>
+  <meta name="description" content="Generate 4–12 digit PINs and 8–32 character passwords with your browser's cryptographic random generator (crypto.getRandomValues). Non-trivial zeros of the Riemann zeta function are mixed in only as an optional mathematical seed; every value is created on your device and never sent anywhere." />
+  <meta name="keywords" content="password generator, PIN generator, secure code generator, cryptographic randomness, crypto.getRandomValues, Riemann zeta zeros" />
+  <link rel="canonical" href="https://ahj87812-art.github.io/en/codegen.html" />
+  <link rel="alternate" hreflang="ko" href="https://ahj87812-art.github.io/codegen.html" />
+  <link rel="alternate" hreflang="en" href="https://ahj87812-art.github.io/en/codegen.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ahj87812-art.github.io/en/codegen.html" />
+  <meta name="theme-color" content="#059669" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ansim Garim" />
+  <meta property="og:title" content="Zeta-Seed Keygen — Browser-Native Password &amp; PIN Generator" />
+  <meta property="og:description" content="PINs and passwords made inside your browser only. Zeta zeros are mixed in as a seed, while the real strength comes from the platform's cryptographic random generator." />
+  <meta property="og:url" content="https://ahj87812-art.github.io/en/codegen.html" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/site.css" />
+
+  <!-- Google AdSense auto ads — publisher ID: ca-pub-8322791452555511 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8322791452555511" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do zeta function zeros make a password stronger?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The non-trivial zeros of the zeta function are published constants found in textbooks and papers, so on their own they are neither secret nor a source of entropy. Here they serve only as an optional seed and a mathematical motif mixed into the process; real strength comes from the unpredictable values produced by the browser's cryptographic random generator, crypto.getRandomValues."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is a generated password sent to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Every calculation happens inside the current browser tab, and results are neither transmitted nor stored. Reloading the page discards the value you generated, and the copy button only places it in your clipboard."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is a digits-only PIN safe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A PIN's search space is fixed by its length. Four digits gives only 10,000 possibilities, which is not enough for a banking code; six digits and up becomes practical. For important accounts, use a password of 12 characters or more with digits, upper case, lower case and symbols all enabled."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <div class="shield" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Ansim Garim</h1>
+          <p class="sub">Password &amp; PIN generator (runs on your device)</p>
+        </div>
+      </a>
+      <div class="header-tools">
+        <div class="badge"><span class="dot"></span>0% uploaded · runs on your device</div>
+        <div class="lang-switch" aria-label="Language">
+          <a href="../codegen.html" hreflang="ko" lang="ko">KO</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="codegen.html" aria-current="true" hreflang="en">EN</a>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Tools">
+      <a href="./">Mask &amp; redact</a>
+      <a href="codegen.html" aria-current="page">Password generator</a>
+      <a href="pdf-tools.html">PDF tools</a>
+      <a href="image-converter.html">Image converter</a>
+    </nav>
+    <div class="nav-sub" aria-label="Site">
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+
+    <!-- Ad slot: above the generator (ins tag goes here after approval; fixed height prevents CLS) -->
+    <div class="ad-slot" data-ad-slot="codegen-top">
+      <!--
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8322791452555511" data-ad-slot="ACTUAL_AD_UNIT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <main class="card" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="output-box">
+        <div class="output-value placeholder" id="output" aria-live="polite">Choose your settings below, then generate</div>
+        <button type="button" class="btn" id="copyBtn" disabled>📋 Copy</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="tool-group">
+          <button type="button" class="btn active" id="typePin">🔢 Numeric PIN</button>
+          <button type="button" class="btn" id="typePwd">🔐 Password</button>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label>Length <span class="mono" id="lenVal">6 digits</span></label>
+          <input type="range" id="lenRange" min="4" max="12" value="6" />
+        </div>
+        <div class="field">
+          <label>Generation method</label>
+          <label class="switch" style="background:transparent;border:none;padding:0;font-weight:500;">
+            <input type="checkbox" id="zetaToggle" checked />
+            Mix Riemann zeta zeros into the seed
+          </label>
+        </div>
+      </div>
+
+      <div id="pwdOptions" style="display:none;">
+        <div class="switch-group switches">
+          <label class="switch"><input type="checkbox" id="optUpper" checked /> Uppercase (A-Z)</label>
+          <label class="switch"><input type="checkbox" id="optLower" checked /> Lowercase (a-z)</label>
+          <label class="switch"><input type="checkbox" id="optDigit" checked /> Digits (0-9)</label>
+          <label class="switch"><input type="checkbox" id="optSymbol" checked /> Symbols (!@#$…)</label>
+        </div>
+      </div>
+
+      <button type="button" class="btn primary" id="genBtn">Generate a secure code</button>
+
+      <div class="stats">
+        <span>Estimated entropy: <strong class="mono" id="entropyOut">-</strong></span>
+        <span>Seed fingerprint: <span class="mono" id="seedOut">-</span></span>
+      </div>
+      <div class="status-line" id="statusLine"></div>
+
+      <div class="note">
+        <strong>Let's be straight about this.</strong> The real randomness in this tool comes from
+        <span class="mono">crypto.getRandomValues()</span>, the cryptographic random API built into your browser.
+        The non-trivial zeros of the Riemann zeta function (14.134725…, 21.022039…, 25.010857… and so on) are
+        published mathematical constants, so <strong>those numbers alone do not make a code harder to break.</strong>
+        Here they are mixed in as an optional seed, so that a fixed mathematical ingredient and a fresh true random
+        value are combined through a hash. The final strength stays at the level of the 256-bit random value that was
+        drawn; adding the seed does not weaken it.
+      </div>
+    </main>
+
+    <!-- Ad slot: below the generator -->
+    <div class="ad-slot" data-ad-slot="codegen-bottom">
+      <!--
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8322791452555511" data-ad-slot="ACTUAL_AD_UNIT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <section class="card prose">
+      <h2>How a value is produced</h2>
+      <ol>
+        <li><strong>Draw real randomness.</strong> <span class="mono">crypto.getRandomValues()</span> returns 32 bytes (256 bits) gathered from the physical noise your operating system collects. It cannot be predicted.</li>
+        <li><strong>Optionally combine a mathematical seed.</strong> With “Mix Riemann zeta zeros into the seed” enabled, the first ten non-trivial zeta zeros are appended to that random value and the whole thing is hashed with SHA-256. The zeros are fixed constants, so they add no entropy — but the 256 random bits remain untouched.</li>
+        <li><strong>Expand it with a hash.</strong> A SHA-256 counter mode stretches the combined seed into a byte stream, and each character is drawn with rejection sampling so no letter is favoured over another.</li>
+        <li><strong>Guarantee the character classes.</strong> In password mode, if upper case, lower case, digits and symbols are all enabled, each class is placed at least once and then the characters are shuffled with cryptographic randomness.</li>
+      </ol>
+      <h3>When to use which</h3>
+      <ul>
+        <li>Values a person has to remember or type — a Wi-Fi password, a shared account, a temporary code — are easiest as a <strong>6–8 digit PIN</strong>.</li>
+        <li>For email, banking and cloud accounts, use <strong>16 characters or more with all four character classes</strong>. Store it in a password manager so you never have to memorise it.</li>
+        <li>Never reuse a value across two services. Generating a fresh one per account is the single biggest improvement you can make.</li>
+      </ul>
+      <h3>About the zeta zeros</h3>
+      <p>The Riemann hypothesis states that every non-trivial zero of the zeta function lies on the line with real part 1/2; it is still unproven. Those zeros are deeply tied to the distribution of primes, but
+      cryptographically they are public constants. That is why this page does not claim to be “zeta-zero encryption”. Using the zeros as a seed is a mathematical motif and a reproducible flourish — the actual secret is the random value your browser drew.</p>
+      <details class="faq" style="margin-top:12px;">
+        <summary>Show the first ten zeros used as seed material</summary>
+        <div class="answer">
+          14.134725141734693790457251983562 · 21.022039638771554992628479593896 · 25.010857580145688763213790992562 ·
+          30.424876125859513210311897530584 · 32.935061587739189690662368964074 · 37.586178158825671257217763480705 ·
+          40.918719012147495187398126914633 · 43.327073280914999519496122165406 · 48.005150881167159727942472749427 ·
+          49.773832477672302181916784678563
+        </div>
+      </details>
+    </section>
+
+    <section>
+      <h2 style="font-size:1.02rem;margin:6px 0 8px;">Frequently asked questions</h2>
+      <details class="faq" open>
+        <summary>Do zeta function zeros make a password stronger?</summary>
+        <div class="answer">No. The non-trivial zeros of the zeta function are published constants found in textbooks and papers, so on their own they are neither secret nor a source of entropy. Here they serve only as an optional seed and a mathematical motif mixed into the process; real strength comes from the unpredictable values produced by the browser's cryptographic random generator, crypto.getRandomValues.</div>
+      </details>
+      <details class="faq">
+        <summary>Is a generated password sent to a server?</summary>
+        <div class="answer">No. Every calculation happens inside the current browser tab, and results are neither transmitted nor stored. Reloading the page discards the value you generated, and the copy button only places it in your clipboard.</div>
+      </details>
+      <details class="faq">
+        <summary>Is a digits-only PIN safe?</summary>
+        <div class="answer">A PIN's search space is fixed by its length. Four digits gives only 10,000 possibilities, which is not enough for a banking code; six digits and up becomes practical. For important accounts, use a password of 12 characters or more with digits, upper case, lower case and symbols all enabled.</div>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      <span>© 2026 Ansim Garim · a free tool built as a personal project.</span>
+      <nav aria-label="Footer">
+        <a href="./">Mask &amp; redact</a>
+        <a href="codegen.html">Password generator</a>
+        <a href="pdf-tools.html">PDF tools</a>
+        <a href="image-converter.html">Image converter</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    // ── First ten non-trivial zeros of the Riemann zeta function (public constants, 30 decimals) ──
+    const ZETA_ZEROS = [
+      '14.134725141734693790457251983562',
+      '21.022039638771554992628479593896',
+      '25.010857580145688763213790992562',
+      '30.424876125859513210311897530584',
+      '32.935061587739189690662368964074',
+      '37.586178158825671257217763480705',
+      '40.918719012147495187398126914633',
+      '43.327073280914999519496122165406',
+      '48.005150881167159727942472749427',
+      '49.773832477672302181916784678563'
+    ];
+    const ZETA_TEXT = ZETA_ZEROS.join('|');
+
+    const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const LOWER = 'abcdefghijklmnopqrstuvwxyz';
+    const DIGITS = '0123456789';
+    const SYMBOLS = '!@#$%^&*()-_=+[]{};:,.?/';
+
+    // ── SHA-256 (Web Crypto first, pure JS fallback) ──
+    function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+
+    function pureSha256(bytes) {
+      const K = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+      const len = bytes.length;
+      const padded = new Uint8Array((((len + 8) >> 6) + 1) << 6);
+      padded.set(bytes);
+      padded[len] = 0x80;
+      const dv = new DataView(padded.buffer);
+      const bitLen = len * 8;
+      dv.setUint32(padded.length - 8, Math.floor(bitLen / 4294967296));
+      dv.setUint32(padded.length - 4, bitLen >>> 0);
+      const w = new Array(64);
+      for (let off = 0; off < padded.length; off += 64) {
+        for (let t = 0; t < 16; t++) w[t] = dv.getUint32(off + t * 4);
+        for (let t = 16; t < 64; t++) {
+          const s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+          const s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+          w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+        }
+        let [a, b, c, d, e, f, g, h] = H;
+        for (let t = 0; t < 64; t++) {
+          const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+          const ch = (e & f) ^ (~e & g);
+          const t1 = (h + S1 + ch + K[t] + w[t]) | 0;
+          const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) | 0;
+          h = g; g = f; f = e; e = (d + t1) | 0;
+          d = c; c = b; b = a; a = (t1 + t2) | 0;
+        }
+        H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+        H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+      }
+      const out = new Uint8Array(32);
+      const odv = new DataView(out.buffer);
+      for (let i = 0; i < 8; i++) odv.setUint32(i * 4, H[i] >>> 0);
+      return out;
+    }
+
+    async function sha256(bytes) {
+      if (window.crypto && crypto.subtle && crypto.subtle.digest) {
+        try {
+          return new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+        } catch (e) { /* fall back to the pure implementation below */ }
+      }
+      return pureSha256(bytes);
+    }
+
+    function concatBytes(a, b) {
+      const out = new Uint8Array(a.length + b.length);
+      out.set(a, 0);
+      out.set(b, a.length);
+      return out;
+    }
+
+    function toHex(bytes) {
+      return Array.from(bytes).map((v) => v.toString(16).padStart(2, '0')).join('');
+    }
+
+    // ── Hash-based stream (SHA-256 counter mode) + rejection sampling ──
+    function createStream(seed) {
+      let counter = 0;
+      let pool = new Uint8Array(0);
+      async function refill() {
+        const c = new Uint8Array(4);
+        new DataView(c.buffer).setUint32(0, counter++);
+        pool = concatBytes(pool, await sha256(concatBytes(seed, c)));
+      }
+      async function bytes(n) {
+        while (pool.length < n) await refill();
+        const out = pool.slice(0, n);
+        pool = pool.slice(n);
+        return out;
+      }
+      async function pick(n) {
+        // uniform choice in 0 ~ n-1, with modulo bias removed
+        const limit = Math.floor(65536 / n) * n;
+        for (;;) {
+          const b = await bytes(2);
+          const v = (b[0] << 8) | b[1];
+          if (v < limit) return v % n;
+        }
+      }
+      return { pick };
+    }
+
+    function randomBytes(n) {
+      const b = new Uint8Array(n);
+      if (window.crypto && crypto.getRandomValues) {
+        crypto.getRandomValues(b);
+      } else {
+        throw new Error('crypto.getRandomValues is not available in this browser.');
+      }
+      return b;
+    }
+
+    // ── Page elements ──
+    const outputEl = document.getElementById('output');
+    const copyBtn = document.getElementById('copyBtn');
+    const typePin = document.getElementById('typePin');
+    const typePwd = document.getElementById('typePwd');
+    const lenRange = document.getElementById('lenRange');
+    const lenVal = document.getElementById('lenVal');
+    const zetaToggle = document.getElementById('zetaToggle');
+    const pwdOptions = document.getElementById('pwdOptions');
+    const optUpper = document.getElementById('optUpper');
+    const optLower = document.getElementById('optLower');
+    const optDigit = document.getElementById('optDigit');
+    const optSymbol = document.getElementById('optSymbol');
+    const genBtn = document.getElementById('genBtn');
+    const entropyOut = document.getElementById('entropyOut');
+    const seedOut = document.getElementById('seedOut');
+    const statusLine = document.getElementById('statusLine');
+
+    let type = 'pin';          // 'pin' | 'password'
+    let currentValue = '';
+    let copyTimer = null;
+
+    function setType(next) {
+      type = next;
+      const isPin = next === 'pin';
+      typePin.classList.toggle('active', isPin);
+      typePwd.classList.toggle('active', !isPin);
+      pwdOptions.style.display = isPin ? 'none' : 'block';
+      lenRange.min = isPin ? '4' : '8';
+      lenRange.max = isPin ? '12' : '32';
+      lenRange.value = isPin ? '6' : '16';
+      updateLenLabel();
+    }
+
+    function updateLenLabel() {
+      lenVal.textContent = lenRange.value + (type === 'pin' ? ' digits' : ' chars');
+    }
+
+    typePin.addEventListener('click', () => setType('pin'));
+    typePwd.addEventListener('click', () => setType('password'));
+    lenRange.addEventListener('input', updateLenLabel);
+
+    async function generate() {
+      const isPin = type === 'pin';
+      const length = Number(lenRange.value);
+      let alphabet = '';
+      let requiredSets = [];
+
+      if (isPin) {
+        alphabet = DIGITS;
+      } else {
+        const sets = [];
+        if (optUpper.checked) sets.push(UPPER);
+        if (optLower.checked) sets.push(LOWER);
+        if (optDigit.checked) sets.push(DIGITS);
+        if (optSymbol.checked) sets.push(SYMBOLS);
+        if (sets.length === 0) {
+          statusLine.textContent = 'Select at least one character type.';
+          statusLine.className = 'status-line';
+          return;
+        }
+        requiredSets = sets;
+        alphabet = sets.join('');
+      }
+
+      genBtn.disabled = true;
+      statusLine.textContent = 'Generating…';
+      statusLine.className = 'status-line';
+
+      try {
+        // 1) 256 bits of true randomness
+        const raw = randomBytes(32);
+        // 2) optionally combine the zeta zero seed, then hash (256 bits of entropy preserved)
+        const useZeta = zetaToggle.checked;
+        const seedInput = useZeta
+          ? concatBytes(raw, new TextEncoder().encode(ZETA_TEXT))
+          : raw;
+        const seed = await sha256(seedInput);
+        const stream = createStream(seed);
+
+        // 3) draw characters
+        const chars = [];
+        if (!isPin) {
+          // guarantee at least one character from each enabled class
+          for (const set of requiredSets) {
+            chars.push(set[await stream.pick(set.length)]);
+          }
+        }
+        while (chars.length < length) {
+          chars.push(alphabet[await stream.pick(alphabet.length)]);
+        }
+        // 4) uniform shuffle (Fisher–Yates)
+        for (let i = chars.length - 1; i > 0; i--) {
+          const j = await stream.pick(i + 1);
+          const tmp = chars[i];
+          chars[i] = chars[j];
+          chars[j] = tmp;
+        }
+
+        currentValue = chars.join('');
+        outputEl.textContent = currentValue;
+        outputEl.classList.remove('placeholder');
+        copyBtn.disabled = false;
+
+        const bits = Math.log2(alphabet.length) * length;
+        entropyOut.textContent = `${bits.toFixed(1)} bit (${Math.pow(alphabet.length, length).toExponential(2)} combinations)`;
+        seedOut.textContent = toHex(seed.slice(0, 4)) + '…' + (useZeta ? ' (zeta seed)' : ' (pure random)');
+        statusLine.textContent = useZeta
+          ? 'Done — built from crypto.getRandomValues randomness and a zeta-zero seed (SHA-256).'
+          : 'Done — built purely from crypto.getRandomValues randomness.';
+        statusLine.className = 'status-line ok';
+      } catch (err) {
+        statusLine.textContent = 'Could not generate a code: ' + (err && err.message ? err.message : 'unknown error');
+        statusLine.className = 'status-line';
+      } finally {
+        genBtn.disabled = false;
+      }
+    }
+
+    async function copyValue() {
+      if (!currentValue) return;
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(currentValue);
+          ok = true;
+        }
+      } catch (e) { ok = false; }
+      if (!ok) {
+        // fallback for environments without the clipboard API (insecure contexts, etc.)
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = currentValue;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+        } catch (e) { ok = false; }
+      }
+      copyBtn.textContent = ok ? '✅ Copied!' : 'Copy failed';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => { copyBtn.textContent = '📋 Copy'; }, 1500);
+    }
+
+    genBtn.addEventListener('click', generate);
+    copyBtn.addEventListener('click', copyValue);
+    setType('pin');
+  </script>
+</body>
+</html>

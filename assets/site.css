@@ -107,6 +107,35 @@ h1 {
   background: var(--accent);
 }
 
+/* ── 언어 전환 (KO | EN) ─────────────────────── */
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.lang-switch a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 3px 7px;
+  border-radius: 7px;
+  transition: background 0.15s, color 0.15s;
+}
+.lang-switch a:hover { color: var(--text); background: var(--surface-2); }
+.lang-switch a[aria-current="true"] {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+.lang-switch .sep { color: var(--border); }
+
 /* ── 내비게이션 ──────────────────────────────── */
 .nav {
   display: flex;
@@ -661,6 +690,7 @@ details.faq .answer {
   color: var(--muted);
   opacity: 0.55;
 }
+html[lang="en"] .ad-slot::before { content: 'Ad'; }
 .ad-slot:has(ins[data-ad-status])::before { content: none; }
 
 /* ── 푸터 ────────────────────────────────────── */

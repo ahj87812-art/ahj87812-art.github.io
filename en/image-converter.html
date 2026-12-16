@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Batch Image Compressor &amp; WebP/JPG/PNG Converter</title>
+  <meta name="description" content="Convert and compress batches of JPG, PNG and WebP images without uploading them. Pick the output format (WebP, JPEG, PNG), quality and maximum width, see the before/after size and saving for every file, then download individually or as one ZIP. EXIF location data is removed automatically." />
+  <meta name="keywords" content="image compressor, batch image converter, convert to WebP, JPG PNG converter, photo compression, remove EXIF, no upload, ZIP download" />
+  <link rel="canonical" href="https://ahj87812-art.github.io/en/image-converter.html" />
+  <link rel="alternate" hreflang="ko" href="https://ahj87812-art.github.io/image-converter.html" />
+  <link rel="alternate" hreflang="en" href="https://ahj87812-art.github.io/en/image-converter.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ahj87812-art.github.io/en/image-converter.html" />
+  <meta name="theme-color" content="#059669" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ansim Garim" />
+  <meta property="og:title" content="Batch Image Compressor &amp; WebP/JPG/PNG Converter" />
+  <meta property="og:description" content="Convert and shrink many images at once inside your browser. EXIF stripped automatically, one ZIP at the end." />
+  <meta property="og:url" content="https://ahj87812-art.github.io/en/image-converter.html" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/site.css" />
+
+  <!-- Google AdSense auto ads — publisher ID: ca-pub-8322791452555511 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8322791452555511" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Batch Image Compressor & WebP/JPG/PNG Converter",
+        "url": "https://ahj87812-art.github.io/en/image-converter.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern web browser (Windows, macOS, Android, iOS)",
+        "inLanguage": "en",
+        "description": "A free browser-only tool that converts many images to WebP, JPEG or PNG at once, resizes them by maximum width, and removes EXIF metadata automatically.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Load batches of JPG, PNG and WebP images",
+          "Choose WebP, JPEG or PNG output",
+          "Quality slider and maximum-width resizing",
+          "Before/after size and saving shown for every file",
+          "EXIF location data removed automatically",
+          "Individual downloads or one ZIP",
+          "100% local processing in the browser (no upload)"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my images uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Images are never sent anywhere. The browser reads each file, draws it onto a canvas, and re-encodes it locally. The converted files and the ZIP are produced by the browser itself — this is a static page on GitHub Pages, so there is no server that could receive an image."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is EXIF location data really removed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Because each image is redrawn on a canvas and encoded as a new file, GPS coordinates, capture time and camera model are not copied into the output. The rotation flag stored by phone cameras is applied while drawing, so photos keep their correct orientation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which formats are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any image format your browser can decode can be loaded, including JPG, PNG and WebP, and you can save as WebP, JPEG or PNG. Formats the browser cannot read, such as HEIC, should be converted to JPG on the phone first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should I choose quality and maximum width?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For web uploads and messaging, WebP at 75–85% balances size and appearance well; when compatibility matters most, JPEG at 80–90% is safer. Screenshots with lots of text are best as lossless PNG. Capping the maximum width at 1280 or 1920 px scales images down proportionally and cuts size substantially."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can converting to PNG make a file bigger?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. PNG is lossless, so a colourful photo can end up far larger as PNG than as JPG or WebP. Use WebP or JPEG for photos and PNG for screenshots of text and graphics."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I download everything as one ZIP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Load several images and each one is converted with its size and saving shown; then use the individual save button or the ZIP download to get them all at once. The ZIP is assembled in your browser with JSZip."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <div class="shield" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Ansim Garim</h1>
+          <p class="sub">Batch image compressor · WebP / JPG / PNG converter</p>
+        </div>
+      </a>
+      <div class="header-tools">
+        <div class="badge"><span class="dot"></span>0% uploaded · runs on your device</div>
+        <div class="lang-switch" aria-label="Language">
+          <a href="../image-converter.html" hreflang="ko" lang="ko">KO</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="image-converter.html" aria-current="true" hreflang="en">EN</a>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Tools">
+      <a href="./">Mask &amp; redact</a>
+      <a href="codegen.html">Password generator</a>
+      <a href="pdf-tools.html">PDF tools</a>
+      <a href="image-converter.html" aria-current="page">Image converter</a>
+    </nav>
+    <div class="nav-sub" aria-label="Site">
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+
+    <!-- Ad slot: above the tool (ins tag goes here after approval; fixed height prevents CLS) -->
+    <div class="ad-slot" data-ad-slot="imgconv-top">
+      <!--
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8322791452555511" data-ad-slot="ACTUAL_AD_UNIT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <main class="card" style="display:flex;flex-direction:column;gap:12px;">
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <strong>Choose images or drop them here</strong>
+        <span>Select several at once · JPG · PNG · WebP · nothing is uploaded</span>
+      </label>
+      <input type="file" id="fileInput" accept="image/*" multiple />
+
+      <div class="seg" id="formatSeg" aria-label="Output format">
+        <button type="button" data-format="image/webp" class="active">WebP (recommended)</button>
+        <button type="button" data-format="image/jpeg">JPEG (JPG)</button>
+        <button type="button" data-format="image/png">PNG (lossless)</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field" id="qualityField">
+          <label for="qualityRange">Quality <span class="mono" id="qualityVal">80%</span></label>
+          <input type="range" id="qualityRange" min="10" max="100" step="1" value="80" />
+        </div>
+        <div class="field">
+          <label for="maxWidthSelect">Max width (keeps aspect ratio)</label>
+          <select id="maxWidthSelect">
+            <option value="0" selected>Keep original</option>
+            <option value="1920">Up to 1920px</option>
+            <option value="1600">Up to 1600px</option>
+            <option value="1280">Up to 1280px</option>
+            <option value="1080">Up to 1080px</option>
+            <option value="800">Up to 800px</option>
+            <option value="640">Up to 640px</option>
+            <option value="480">Up to 480px</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="note">Every image is redrawn on a canvas and re-encoded, so <strong>EXIF location and camera details are removed automatically</strong>. Changing a setting re-converts the list straight away.</div>
+
+      <div id="workspace" style="display:none;flex-direction:column;gap:10px;">
+        <div class="toolbar">
+          <div class="tool-group">
+            <span class="chip">Images <strong class="mono" id="countChip">0</strong></span>
+            <span class="chip">Original <strong class="mono" id="totalBefore">-</strong></span>
+            <span class="chip">Converted <strong class="mono" id="totalAfter">-</strong></span>
+            <span class="badge-soft" id="totalSaved">-</span>
+          </div>
+          <div class="tool-group">
+            <label class="btn" for="fileInput" style="margin:0;">+ Add images</label>
+            <button type="button" class="btn" id="clearAllBtn">Clear all</button>
+          </div>
+        </div>
+
+        <div class="list" id="imageList" aria-live="polite"></div>
+
+        <button type="button" class="btn primary" id="zipBtn" disabled>Download all as ZIP</button>
+        <div class="status-line" id="statusLine"></div>
+        <div class="dl-row" id="zipResult"></div>
+      </div>
+
+      <div class="status-line" id="loadStatus" aria-live="polite"></div>
+    </main>
+
+    <!-- Ad slot: below the tool -->
+    <div class="ad-slot" data-ad-slot="imgconv-bottom">
+      <!--
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8322791452555511" data-ad-slot="ACTUAL_AD_UNIT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <section class="card prose">
+      <h2>How to use it</h2>
+      <ol>
+        <li><strong>Load images</strong> — drag any number of JPG, PNG or WebP files onto the box above, or tap it to pick them. Nothing is uploaded.</li>
+        <li><strong>Set format, quality and width</strong> — choose the output format (WebP, JPEG, PNG), quality and maximum width; the before/after size and saving for each image update immediately.</li>
+        <li><strong>Download</strong> — use the save button on a single image, or <em>Download all as ZIP</em> to get everything at once.</li>
+      </ol>
+
+      <h3>Recommended settings by purpose</h3>
+      <table class="data-table">
+        <thead>
+          <tr><th>Use</th><th>Format</th><th>Quality</th><th>Max width</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Blog, web upload, messaging</td><td>WebP</td><td class="num">75–85%</td><td class="num">1280–1920px</td></tr>
+          <tr><td>Submissions and print compatibility</td><td>JPEG</td><td class="num">80–90%</td><td class="num">Keep original</td></tr>
+          <tr><td>Screenshots with text and shapes</td><td>PNG</td><td class="num">Lossless</td><td class="num">Keep original</td></tr>
+          <tr><td>Profile pictures and thumbnails</td><td>WebP</td><td class="num">70–80%</td><td class="num">480–800px</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:10px;">Maximum width only shrinks an image, proportionally, when its width exceeds the value you pick — it never enlarges beyond the original. Saving as JPEG fills transparent areas with white, while PNG and WebP keep transparency.</p>
+
+      <h3>Why EXIF is removed automatically</h3>
+      <p>Phone photos often carry EXIF metadata: the GPS position where the shot was taken, the time, the camera model. This tool redraws each image on a canvas and encodes a brand-new file, so the original metadata block is not carried over. The photo's orientation flag is applied while drawing, so pictures come out the right way up.</p>
+
+      <h3>Limits worth knowing</h3>
+      <ul>
+        <li>Formats the browser cannot decode — some HEIC files from iPhones, RAW files — may fail to load. Convert them to JPG on the phone first.</li>
+        <li>Converting many very large images (tens of megapixels each) at once uses a lot of memory and can feel slow; process them in smaller batches if needed.</li>
+        <li>For photos where fine detail matters, save at quality 90% or above and keep the original file aside.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 style="font-size:1.02rem;margin:6px 0 8px;">Frequently asked questions</h2>
+      <details class="faq" open>
+        <summary>Are my images uploaded to a server?</summary>
+        <div class="answer">No. Images are never sent anywhere. The browser reads each file, draws it onto a canvas, and re-encodes it locally. The converted files and the ZIP are produced by the browser itself — this is a static page on GitHub Pages, so there is no server that could receive an image.</div>
+      </details>
+      <details class="faq">
+        <summary>Is EXIF location data really removed?</summary>
+        <div class="answer">Yes. Because each image is redrawn on a canvas and encoded as a new file, GPS coordinates, capture time and camera model are not copied into the output. The rotation flag stored by phone cameras is applied while drawing, so photos keep their correct orientation.</div>
+      </details>
+      <details class="faq">
+        <summary>Which formats are supported?</summary>
+        <div class="answer">Any image format your browser can decode can be loaded, including JPG, PNG and WebP, and you can save as WebP, JPEG or PNG. Formats the browser cannot read, such as HEIC, should be converted to JPG on the phone first.</div>
+      </details>
+      <details class="faq">
+        <summary>How should I choose quality and maximum width?</summary>
+        <div class="answer">For web uploads and messaging, WebP at 75–85% balances size and appearance well; when compatibility matters most, JPEG at 80–90% is safer. Screenshots with lots of text are best as lossless PNG. Capping the maximum width at 1280 or 1920 px scales images down proportionally and cuts size substantially.</div>
+      </details>
+      <details class="faq">
+        <summary>Can converting to PNG make a file bigger?</summary>
+        <div class="answer">Yes. PNG is lossless, so a colourful photo can end up far larger as PNG than as JPG or WebP. Use WebP or JPEG for photos and PNG for screenshots of text and graphics.</div>
+      </details>
+      <details class="faq">
+        <summary>Can I download everything as one ZIP?</summary>
+        <div class="answer">Yes. Load several images and each one is converted with its size and saving shown; then use the individual save button or the ZIP download to get them all at once. The ZIP is assembled in your browser with JSZip.</div>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      <span>© 2026 Ansim Garim · a free tool built as a personal project.</span>
+      <nav aria-label="Footer">
+        <a href="./">Mask &amp; redact</a>
+        <a href="codegen.html">Password generator</a>
+        <a href="pdf-tools.html">PDF tools</a>
+        <a href="image-converter.html">Image converter</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script src="../assets/vendor/jszip.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      const fmtBytes = (b) => {
+        if (b == null) return '-';
+        if (b < 1024) return b + ' B';
+        if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+        return (b / (1024 * 1024)).toFixed(2) + ' MB';
+      };
+      const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      const FORMAT_EXT = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png' };
+      const FORMAT_LABEL = { 'image/webp': 'WebP', 'image/jpeg': 'JPEG', 'image/png': 'PNG' };
+
+      /** @type {{id:number,file:File,name:string,base:string,origUrl:string,bitmap:any,origW:number,origH:number,origSize:number,blob:Blob|null,outUrl:string|null,outName:string,outW:number,outH:number,outSize:number|null,error:string|null,processing:boolean}[]} */
+      const items = [];
+      let nextId = 1;
+      let format = 'image/webp';
+      let reprocessToken = 0;
+      let debounceTimer = null;
+
+      const fileInput = $('fileInput');
+      const dropzone = $('dropzone');
+      const workspace = $('workspace');
+      const imageList = $('imageList');
+      const loadStatus = $('loadStatus');
+      const statusLine = $('statusLine');
+      const qualityRange = $('qualityRange');
+      const qualityField = $('qualityField');
+      const maxWidthSelect = $('maxWidthSelect');
+      const zipBtn = $('zipBtn');
+      const zipResult = $('zipResult');
+
+      // ── Loading files ───────────────────────────────
+      async function decodeImage(file) {
+        if (window.createImageBitmap) {
+          try {
+            return await createImageBitmap(file, { imageOrientation: 'from-image' });
+          } catch (e) {
+            try { return await createImageBitmap(file); } catch (e2) { /* fall through */ }
+          }
+        }
+        return await new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+          img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Could not load the image')); };
+          img.src = url;
+        });
+      }
+
+      async function addFiles(fileObjs) {
+        const incoming = Array.from(fileObjs || []);
+        if (!incoming.length) return;
+        loadStatus.textContent = '';
+        loadStatus.className = 'status-line';
+        let ok = 0;
+        let failed = 0;
+        for (const f of incoming) {
+          if (!f.type.startsWith('image/') && !/\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(f.name)) {
+            failed++;
+            continue;
+          }
+          try {
+            const bmp = await decodeImage(f);
+            const w = bmp.width || bmp.naturalWidth;
+            const h = bmp.height || bmp.naturalHeight;
+            const origUrl = URL.createObjectURL(f);
+            const base = (f.name || 'image').replace(/\.[^.]+$/, '');
+            items.push({
+              id: nextId++, file: f, name: f.name || 'image', base, origUrl,
+              bitmap: bmp, origW: w, origH: h, origSize: f.size,
+              blob: null, outUrl: null, outName: '', outW: w, outH: h, outSize: null,
+              error: null, processing: true
+            });
+            ok++;
+          } catch (err) {
+            failed++;
+          }
+        }
+        if (ok) {
+          loadStatus.textContent = `${items.length} image${items.length === 1 ? '' : 's'} in the list.${failed ? ` (${failed} skipped, could not be read)` : ''} Nothing was uploaded.`;
+          loadStatus.className = 'status-line ok';
+        } else if (failed) {
+          loadStatus.textContent = 'Could not load the images. The format may not be supported by your browser (HEIC, for example).';
+          loadStatus.className = 'status-line';
+        }
+        renderList();
+        await reprocessAll();
+      }
+
+      fileInput.addEventListener('change', (e) => {
+        addFiles(e.target.files);
+        fileInput.value = '';
+      });
+      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        addFiles(e.dataTransfer.files);
+      });
+
+      $('clearAllBtn').addEventListener('click', () => {
+        for (const it of items) {
+          if (it.origUrl) URL.revokeObjectURL(it.origUrl);
+          if (it.outUrl) URL.revokeObjectURL(it.outUrl);
+          if (it.bitmap && it.bitmap.close) it.bitmap.close();
+        }
+        items.length = 0;
+        reprocessToken++;
+        zipResult.innerHTML = '';
+        statusLine.textContent = '';
+        renderList();
+      });
+
+      // ── Settings ───────────────────────────────────
+      $('formatSeg').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-format]');
+        if (!btn) return;
+        format = btn.dataset.format;
+        $('formatSeg').querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+        const isPng = format === 'image/png';
+        qualityField.style.opacity = isPng ? '0.45' : '1';
+        qualityRange.disabled = isPng;
+        scheduleReprocess();
+      });
+
+      qualityRange.addEventListener('input', () => {
+        $('qualityVal').textContent = qualityRange.value + '%';
+        scheduleReprocess();
+      });
+      maxWidthSelect.addEventListener('change', scheduleReprocess);
+
+      function scheduleReprocess() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => { reprocessAll(); }, 180);
+      }
+
+      // ── Conversion ─────────────────────────────────
+      function canvasToBlob(canvas, mime, quality) {
+        return new Promise((resolve, reject) => {
+          canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('Your browser cannot save this format.')), mime, quality);
+        });
+      }
+
+      async function convertItem(it) {
+        const maxWidth = Number(maxWidthSelect.value) || 0;
+        let w = it.origW;
+        let h = it.origH;
+        if (maxWidth > 0 && w > maxWidth) {
+          h = Math.max(1, Math.round(h * (maxWidth / w)));
+          w = maxWidth;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        if (format === 'image/jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+        }
+        ctx.drawImage(it.bitmap, 0, 0, w, h);
+        const q = format === 'image/png' ? undefined : Number(qualityRange.value) / 100;
+        const blob = await canvasToBlob(canvas, format, q);
+        canvas.width = 0;
+        canvas.height = 0;
+        return { blob, w, h };
+      }
+
+      async function reprocessAll() {
+        const token = ++reprocessToken;
+        zipResult.innerHTML = '';
+        if (!items.length) { updateSummary(); return; }
+        statusLine.textContent = 'Converting…';
+        statusLine.className = 'status-line';
+        zipBtn.disabled = true;
+
+        for (const it of items) {
+          if (token !== reprocessToken) return;
+          it.processing = true;
+          try {
+            const res = await convertItem(it);
+            if (token !== reprocessToken) return;
+            if (it.outUrl) URL.revokeObjectURL(it.outUrl);
+            it.blob = res.blob;
+            it.outUrl = URL.createObjectURL(res.blob);
+            it.outW = res.w;
+            it.outH = res.h;
+            it.outSize = res.blob.size;
+            it.outName = `${it.base}.${FORMAT_EXT[format]}`;
+            it.error = null;
+          } catch (err) {
+            if (token !== reprocessToken) return;
+            it.blob = null;
+            it.error = err && err.message ? err.message : 'Conversion failed';
+          }
+          it.processing = false;
+          updateItemRow(it);
+          updateSummary();
+        }
+        if (token !== reprocessToken) return;
+        const done = items.filter((it) => it.blob).length;
+        statusLine.textContent = done
+          ? `${done} image${done === 1 ? '' : 's'} converted to ${FORMAT_LABEL[format]}. Save them below, or take them all as a ZIP.`
+          : 'No images were converted.';
+        statusLine.className = done ? 'status-line ok' : 'status-line';
+        zipBtn.disabled = done === 0;
+        updateSummary();
+      }
+
+      // ── List rendering ─────────────────────────────
+      function renderList() {
+        const has = items.length > 0;
+        workspace.style.display = has ? 'flex' : 'none';
+        $('countChip').textContent = items.length;
+        imageList.innerHTML = items.map((it) => `
+          <div class="list-item" data-id="${it.id}">
+            <img class="thumb" src="${it.origUrl}" alt="" />
+            <div class="info">
+              <div class="name">${escapeHtml(it.name)}</div>
+              <div class="meta" data-role="meta">Converting…</div>
+            </div>
+            <div class="dl-row">
+              <a class="btn small" data-role="dl" href="#" download>⬇ Save</a>
+              <button type="button" class="icon-btn" data-act="remove" aria-label="Remove from the list">✕</button>
+            </div>
+          </div>
+        `).join('');
+        for (const it of items) updateItemRow(it);
+        updateSummary();
+      }
+
+      function updateItemRow(it) {
+        const row = imageList.querySelector(`.list-item[data-id="${it.id}"]`);
+        if (!row) return;
+        const meta = row.querySelector('[data-role="meta"]');
+        const dl = row.querySelector('[data-role="dl"]');
+        if (it.processing) {
+          meta.textContent = `${it.origW}×${it.origH} · ${fmtBytes(it.origSize)} → converting…`;
+          dl.classList.add('hidden');
+          dl.style.display = 'none';
+          return;
+        }
+        if (it.error) {
+          meta.textContent = `Error: ${it.error}`;
+          dl.style.display = 'none';
+          return;
+        }
+        const pct = it.origSize > 0 ? ((it.origSize - it.outSize) / it.origSize) * 100 : 0;
+        const pctText = pct >= 0 ? `${pct.toFixed(1)}% smaller` : `${Math.abs(pct).toFixed(1)}% larger`;
+        meta.innerHTML = `${it.origW}×${it.origH} · ${fmtBytes(it.origSize)} → <strong>${it.outW}×${it.outH} · ${fmtBytes(it.outSize)}</strong> <span class="badge-soft ${pct < 0 ? 'up' : ''}">${pctText}</span>`;
+        dl.href = it.outUrl;
+        dl.download = it.outName;
+        dl.style.display = '';
+      }
+
+      function updateSummary() {
+        const done = items.filter((it) => it.blob && !it.processing);
+        const before = items.reduce((s, it) => s + it.origSize, 0);
+        const after = done.reduce((s, it) => s + it.outSize, 0);
+        $('totalBefore').textContent = items.length ? fmtBytes(before) : '-';
+        $('totalAfter').textContent = done.length ? fmtBytes(after) : '-';
+        const badge = $('totalSaved');
+        if (done.length && before > 0) {
+          const pct = ((before - after) / before) * 100;
+          badge.textContent = pct >= 0 ? `${pct.toFixed(1)}% smaller overall` : `${Math.abs(pct).toFixed(1)}% larger overall`;
+          badge.className = 'badge-soft' + (pct < 0 ? ' up' : '');
+        } else {
+          badge.textContent = '-';
+          badge.className = 'badge-soft';
+        }
+      }
+
+      imageList.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act="remove"]');
+        if (!btn) return;
+        const row = btn.closest('.list-item');
+        const idx = items.findIndex((it) => String(it.id) === row.dataset.id);
+        if (idx < 0) return;
+        const it = items[idx];
+        if (it.origUrl) URL.revokeObjectURL(it.origUrl);
+        if (it.outUrl) URL.revokeObjectURL(it.outUrl);
+        if (it.bitmap && it.bitmap.close) it.bitmap.close();
+        items.splice(idx, 1);
+        zipResult.innerHTML = '';
+        renderList();
+        updateSummary();
+        if (!items.length) { statusLine.textContent = ''; }
+      });
+
+      // ── ZIP download ───────────────────────────────
+      function uniqueName(name, used) {
+        if (!used.has(name)) { used.set(name, 1); return name; }
+        const n = used.get(name) + 1;
+        used.set(name, n);
+        const dot = name.lastIndexOf('.');
+        return dot > 0 ? `${name.slice(0, dot)}_${n}${name.slice(dot)}` : `${name}_${n}`;
+      }
+
+      zipBtn.addEventListener('click', async () => {
+        const done = items.filter((it) => it.blob);
+        if (!done.length) return;
+        if (!window.JSZip) {
+          statusLine.textContent = 'The ZIP library failed to load. Please use the individual save buttons.';
+          statusLine.className = 'status-line';
+          return;
+        }
+        zipBtn.disabled = true;
+        statusLine.textContent = 'Building the ZIP file…';
+        statusLine.className = 'status-line';
+        try {
+          const zip = new JSZip();
+          const used = new Map();
+          for (const it of done) {
+            zip.file(uniqueName(it.outName, used), it.blob);
+          }
+          const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+          const url = URL.createObjectURL(blob);
+          zipResult.innerHTML = '';
+          const a = document.createElement('a');
+          a.className = 'btn primary';
+          a.href = url;
+          a.download = `images_${FORMAT_EXT[format]}_${done.length}files.zip`;
+          a.textContent = `⬇ Save ZIP (${done.length} images · ${fmtBytes(blob.size)})`;
+          zipResult.appendChild(a);
+          statusLine.textContent = `ZIP ready. (${done.length} images · ${fmtBytes(blob.size)})`;
+          statusLine.className = 'status-line ok';
+        } catch (err) {
+          statusLine.textContent = 'Could not build the ZIP: ' + (err && err.message ? err.message : 'unknown error');
+          statusLine.className = 'status-line';
+        } finally {
+          zipBtn.disabled = false;
+        }
+      });
+
+      renderList();
+    })();
+  </script>
+</body>
+</html>

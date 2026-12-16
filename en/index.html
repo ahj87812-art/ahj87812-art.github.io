@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ansim Garim — Zero-Upload ID Masking &amp; EXIF Remover</title>
+  <meta name="description" content="Redact sensitive details on ID cards, contracts and certificates right in your browser — nothing is uploaded. Black out or mosaic any area, strip GPS and camera metadata (EXIF), and save as JPG, PNG or WebP. Free, no sign-up, no install." />
+  <meta name="keywords" content="redact ID card, mask personal information, remove EXIF, strip GPS location, hide ID number, image compression, no upload, privacy tools" />
+  <link rel="canonical" href="https://ahj87812-art.github.io/en/" />
+  <link rel="alternate" hreflang="ko" href="https://ahj87812-art.github.io/" />
+  <link rel="alternate" hreflang="en" href="https://ahj87812-art.github.io/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://ahj87812-art.github.io/en/" />
+  <meta name="theme-color" content="#059669" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ansim Garim" />
+  <meta property="og:title" content="Ansim Garim — Zero-Upload ID Masking &amp; EXIF Remover" />
+  <meta property="og:description" content="Black out personal details on IDs and contracts without uploading a single byte. GPS metadata is stripped on save." />
+  <meta property="og:url" content="https://ahj87812-art.github.io/en/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/site.css" />
+
+  <!-- Google AdSense auto ads — publisher ID: ca-pub-8322791452555511
+       (The .ad-slot containers keep a fixed height so ad loading causes no CLS.) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8322791452555511" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Ansim Garim",
+        "url": "https://ahj87812-art.github.io/en/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any modern web browser (Windows, macOS, Android, iOS)",
+        "inLanguage": "en",
+        "description": "A free in-browser tool that masks personal information on ID cards and contracts without uploading anything, strips EXIF location data, and converts or compresses images to JPG, PNG or WebP.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Solid black-out and mosaic masking",
+          "EXIF GPS and camera metadata removal",
+          "JPG, PNG and WebP conversion with compression",
+          "100% local processing in the browser (no upload)"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is my photo uploaded to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Ansim Garim never sends your image anywhere. The browser reads the file, draws it onto a canvas, and every edit happens inside your own device; the download is generated locally too. There is no backend and no database, so no transfer record exists."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is EXIF location data really removed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Saving re-encodes the canvas into a brand-new image, so GPS coordinates, capture time and camera model are not carried over from the original file. The result contains no metadata block from the source."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which file types are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can open JPG, PNG and WebP images and save as JPG, PNG or WebP. Very large photos are scaled down to 2200 px on the long edge to keep processing fast and files manageable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is black-out or mosaic safer for hiding text?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Solid black-out is safer. A mosaic keeps pixel information, so parts of characters can sometimes be recovered by enlarging or processing the image. Use black-out for anything that must not be read, such as a national ID number."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account or an install?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Once the page is open you can mask and save without signing up, installing an app or logging in, and it is free. Because everything runs locally, masking and saving still work if the connection drops."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <div class="shield" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Ansim Garim</h1>
+          <p class="sub">ID &amp; document masking · EXIF location removal</p>
+        </div>
+      </a>
+      <div class="header-tools">
+        <div class="badge"><span class="dot"></span>0% uploaded · runs on your device</div>
+        <div class="lang-switch" aria-label="Language">
+          <a href="../index.html" hreflang="ko" lang="ko">KO</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="./" aria-current="true" hreflang="en">EN</a>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Tools">
+      <a href="./" aria-current="page">Mask &amp; redact</a>
+      <a href="codegen.html">Password generator</a>
+      <a href="pdf-tools.html">PDF tools</a>
+      <a href="image-converter.html">Image converter</a>
+    </nav>
+    <div class="nav-sub" aria-label="Site">
+      <a href="../about.html">About</a>
+      <a href="../privacy.html">Privacy policy</a>
+      <a href="../contact.html">Contact</a>
+    </div>
+
+    <!-- Ad slot A: above the tool (ins tag goes here after approval; fixed height prevents CLS) -->
+    <div class="ad-slot" data-ad-slot="home-top">
+      <!--
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8322791452555511" data-ad-slot="ACTUAL_AD_UNIT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <main class="card">
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <strong>Choose a photo or a scan of a document</strong>
+        <span>ID card, certificate, receipt, contract (JPG, PNG, WebP)</span>
+      </label>
+      <input type="file" id="fileInput" accept="image/*" />
+
+      <div class="workspace" id="workspace">
+        <div class="toolbar">
+          <div class="tool-group">
+            <button type="button" class="btn active" id="modeBlack">⬛ Solid black</button>
+            <button type="button" class="btn" id="modeMosaic">🏁 Mosaic</button>
+          </div>
+          <div class="tool-group">
+            <button type="button" class="btn" id="undoBtn" disabled>↩ Undo</button>
+            <button type="button" class="btn" id="resetBtn">Reset</button>
+            <label class="btn" for="fileInput" style="margin:0;">Another photo</label>
+          </div>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="canvas"></canvas>
+        </div>
+        <div class="hint">Drag over anything you need to hide — ID number, account number, address, signature.</div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label>Brush size <span class="mono" id="brushVal">28px</span></label>
+            <input type="range" id="brushSize" min="10" max="80" value="28" />
+          </div>
+          <div class="field">
+            <label>Save as (EXIF stripped)</label>
+            <select id="formatSelect">
+              <option value="image/jpeg">JPG (smallest · best for uploads)</option>
+              <option value="image/png">PNG (lossless · sharpest)</option>
+              <option value="image/webp">WebP (highest compression · web)</option>
+            </select>
+          </div>
+          <div class="field" id="qualityField">
+            <label>Quality <span class="mono" id="qualityVal">85%</span></label>
+            <input type="range" id="qualityRange" min="30" max="100" value="85" />
+          </div>
+        </div>
+
+        <div class="stats">
+          <span>Original: <span class="mono" id="origInfo">-</span></span>
+          <span>Estimated output: <strong class="mono" id="outInfo">-</strong></span>
+        </div>
+
+        <a class="btn primary" id="downloadBtn" download="masked-image.jpg">Download masked image</a>
+      </div>
+    </main>
+
+    <!-- Ad slot B: below the tool -->
+    <div class="ad-slot" data-ad-slot="home-bottom">
+      <!--
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8322791452555511" data-ad-slot="ACTUAL_AD_UNIT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <section class="card prose">
+      <h2>Three steps, then you're done</h2>
+      <ol>
+        <li><strong>Open the photo</strong> — drop an ID card, contract or certificate onto the box above, or tap it to pick a file. The photo never leaves your device.</li>
+        <li><strong>Paint over what must be hidden</strong> — drag across the ID number, account number, full address or signature. Painted too much? <em>Undo</em> takes it back.</li>
+        <li><strong>Save</strong> — pick JPG, PNG or WebP and a quality level, then press <em>Download masked image</em>. A new file is created with location data stripped.</li>
+      </ol>
+      <h3>Habits that keep the result safe</h3>
+      <ul>
+        <li>Keep only the fields the recipient actually needs, and paint wide with <strong>solid black</strong> rather than tight strokes.</li>
+        <li>If the receiving office does not demand the original quality, save as <strong>JPG at 80–90%</strong> — the file shrinks a lot and uploads faster.</li>
+        <li>The download is named differently from the original (<span class="mono">_masked</span>), so you can tell the two apart. Delete the original only when you are sure you no longer need it.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 style="font-size:1.02rem;margin:6px 0 8px;">Frequently asked questions</h2>
+      <details class="faq" open>
+        <summary>Is my photo uploaded to a server?</summary>
+        <div class="answer">No. Ansim Garim never sends your image anywhere. The browser reads the file, draws it onto a canvas, and every edit happens inside your own device; the download is generated locally too. There is no backend and no database, so no transfer record exists.</div>
+      </details>
+      <details class="faq">
+        <summary>Is EXIF location data really removed?</summary>
+        <div class="answer">Yes. Saving re-encodes the canvas into a brand-new image, so GPS coordinates, capture time and camera model are not carried over from the original file. The result contains no metadata block from the source.</div>
+      </details>
+      <details class="faq">
+        <summary>Which file types are supported?</summary>
+        <div class="answer">You can open JPG, PNG and WebP images and save as JPG, PNG or WebP. Very large photos are scaled down to 2200 px on the long edge to keep processing fast and files manageable.</div>
+      </details>
+      <details class="faq">
+        <summary>Is black-out or mosaic safer for hiding text?</summary>
+        <div class="answer">Solid black-out is safer. A mosaic keeps pixel information, so parts of characters can sometimes be recovered by enlarging or processing the image. Use black-out for anything that must not be read, such as a national ID number.</div>
+      </details>
+      <details class="faq">
+        <summary>Do I need an account or an install?</summary>
+        <div class="answer">No. Once the page is open you can mask and save without signing up, installing an app or logging in, and it is free. Because everything runs locally, masking and saving still work if the connection drops.</div>
+      </details>
+      <details class="faq">
+        <summary>Can I undo a mask later?</summary>
+        <div class="answer">Inside Ansim Garim, <em>Undo</em> steps back to the state before your last stroke. A file you have already saved cannot be reversed — masking is permanent in the output. If you may need the untouched photo, keep a copy of the original under a different name.</div>
+      </details>
+      <details class="faq">
+        <summary>Does it work for text-heavy documents like receipts and contracts?</summary>
+        <div class="answer">Yes. Flat, evenly lit photos with sharp characters give the best result. Use your browser's pinch-zoom to check small areas before saving, and open the downloaded file once more afterwards to confirm nothing was missed.</div>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      <span>© 2026 Ansim Garim · a free tool built as a personal project.</span>
+      <nav aria-label="Footer">
+        <a href="./">Mask &amp; redact</a>
+        <a href="codegen.html">Password generator</a>
+        <a href="pdf-tools.html">PDF tools</a>
+        <a href="image-converter.html">Image converter</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const dropzone = document.getElementById('dropzone');
+    const workspace = document.getElementById('workspace');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+    const modeBlack = document.getElementById('modeBlack');
+    const modeMosaic = document.getElementById('modeMosaic');
+    const undoBtn = document.getElementById('undoBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const brushSizeEl = document.getElementById('brushSize');
+    const brushVal = document.getElementById('brushVal');
+    const formatSelect = document.getElementById('formatSelect');
+    const qualityRange = document.getElementById('qualityRange');
+    const qualityVal = document.getElementById('qualityVal');
+    const qualityField = document.getElementById('qualityField');
+    const origInfo = document.getElementById('origInfo');
+    const outInfo = document.getElementById('outInfo');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    let originalImg = null;
+    let originalBytes = 0;
+    let originalName = 'document';
+    let mode = 'black'; // 'black' | 'mosaic'
+    let drawing = false;
+    let history = [];
+    let lastPt = null;
+
+    function formatBytes(bytes) {
+      if (!bytes) return '0 KB';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function pushHistory() {
+      if (history.length >= 15) history.shift();
+      history.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+      undoBtn.disabled = history.length <= 1;
+    }
+
+    function updateEstimate() {
+      if (!originalImg) return;
+      const mime = formatSelect.value;
+      const q = Number(qualityRange.value) / 100;
+      qualityField.style.opacity = mime === 'image/png' ? '0.45' : '1';
+      qualityRange.disabled = mime === 'image/png';
+      const dataUrl = canvas.toDataURL(mime, q);
+      const base64Len = dataUrl.split(',')[1]?.length || 0;
+      const approxBytes = Math.round(base64Len * 0.75);
+      const ext = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg';
+      downloadBtn.href = dataUrl;
+      downloadBtn.download = `${originalName}_masked.${ext}`;
+      outInfo.textContent = `${canvas.width}×${canvas.height} · ${formatBytes(approxBytes)} (EXIF removed)`;
+    }
+
+    function loadFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      originalBytes = file.size;
+      originalName = (file.name || 'document').replace(/\.[^.]+$/, '');
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          originalImg = img;
+          const maxDim = 2200;
+          let w = img.naturalWidth;
+          let h = img.naturalHeight;
+          if (w > maxDim || h > maxDim) {
+            const ratio = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          canvas.width = w;
+          canvas.height = h;
+          ctx.drawImage(img, 0, 0, w, h);
+          history = [];
+          pushHistory();
+          origInfo.textContent = `${img.naturalWidth}×${img.naturalHeight} · ${formatBytes(originalBytes)}`;
+          dropzone.style.display = 'none';
+          workspace.classList.add('active');
+          updateEstimate();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    fileInput.addEventListener('change', (e) => loadFile(e.target.files[0]));
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+    });
+
+    modeBlack.addEventListener('click', () => {
+      mode = 'black';
+      modeBlack.classList.add('active');
+      modeMosaic.classList.remove('active');
+    });
+    modeMosaic.addEventListener('click', () => {
+      mode = 'mosaic';
+      modeMosaic.classList.add('active');
+      modeBlack.classList.remove('active');
+    });
+
+    brushSizeEl.addEventListener('input', () => {
+      brushVal.textContent = brushSizeEl.value + 'px';
+    });
+    formatSelect.addEventListener('change', updateEstimate);
+    qualityRange.addEventListener('input', () => {
+      qualityVal.textContent = qualityRange.value + '%';
+      updateEstimate();
+    });
+
+    undoBtn.addEventListener('click', () => {
+      if (history.length <= 1) return;
+      history.pop();
+      ctx.putImageData(history[history.length - 1], 0, 0);
+      undoBtn.disabled = history.length <= 1;
+      updateEstimate();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      if (!originalImg) return;
+      ctx.drawImage(originalImg, 0, 0, canvas.width, canvas.height);
+      history = [];
+      pushHistory();
+      updateEstimate();
+    });
+
+    function getCanvasPt(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    function applyMaskAt(x, y, radius) {
+      if (mode === 'black') {
+        ctx.fillStyle = '#0b0f14';
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        const block = Math.max(8, Math.round(radius * 0.55));
+        const startX = Math.max(0, Math.floor((x - radius) / block) * block);
+        const startY = Math.max(0, Math.floor((y - radius) / block) * block);
+        const endX = Math.min(canvas.width, x + radius);
+        const endY = Math.min(canvas.height, y + radius);
+        for (let py = startY; py < endY; py += block) {
+          for (let px = startX; px < endX; px += block) {
+            const cx = Math.min(canvas.width - 1, Math.floor(px + block / 2));
+            const cy = Math.min(canvas.height - 1, Math.floor(py + block / 2));
+            const pixel = ctx.getImageData(cx, cy, 1, 1).data;
+            ctx.fillStyle = `rgb(${pixel[0]},${pixel[1]},${pixel[2]})`;
+            ctx.fillRect(px, py, block, block);
+          }
+        }
+      }
+    }
+
+    function drawStroke(from, to) {
+      const scaleFactor = Math.max(1, canvas.width / 420);
+      const radius = Number(brushSizeEl.value) * 0.5 * scaleFactor;
+      const dx = to.x - from.x;
+      const dy = to.y - from.y;
+      const dist = Math.hypot(dx, dy);
+      const steps = Math.max(1, Math.ceil(dist / (radius * 0.35)));
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        applyMaskAt(from.x + dx * t, from.y + dy * t, radius);
+      }
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!originalImg) return;
+      canvas.setPointerCapture(e.pointerId);
+      drawing = true;
+      lastPt = getCanvasPt(e);
+      drawStroke(lastPt, lastPt);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!drawing) return;
+      const pt = getCanvasPt(e);
+      drawStroke(lastPt, pt);
+      lastPt = pt;
+    });
+    function endStroke() {
+      if (!drawing) return;
+      drawing = false;
+      lastPt = null;
+      pushHistory();
+      updateEstimate();
+    }
+    canvas.addEventListener('pointerup', endStroke);
+    canvas.addEventListener('pointercancel', endStroke);
+  </script>
+</body>
+</html>
