@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>사이트 소개 — 안심 가림은 왜 서버 없이 만들었나 | 안심 가림</title>
+  <meta name="description" content="안심 가림은 신분증·계약서 사진을 제출할 때 서버 업로드가 찜찜했던 개인 개발자가 만든 무료 도구입니다. 이미지가 100% 브라우저 안에서만 처리되는 원리와 주요 기능, 그리고 이 도구가 하지 않는 일을 소개합니다." />
+  <link rel="canonical" href="https://ahj87812-art.github.io/about.html" />
+  <meta name="theme-color" content="#059669" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="안심 가림" />
+  <meta property="og:title" content="사이트 소개 — 안심 가림은 왜 서버 없이 만들었나" />
+  <meta property="og:description" content="서버 업로드 없이 브라우저 안에서만 개인정보를 가리는 이유와 100% 로컬 처리 원리를 설명합니다." />
+  <meta property="og:url" content="https://ahj87812-art.github.io/about.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/site.css" />
+
+  <!-- Google AdSense 자동 광고 — 게시자 ID: ca-pub-8322791452555511 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8322791452555511" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <div class="shield" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>안심 가림</h1>
+          <p class="sub">서버 전송 없는 개인정보 마스킹 도구</p>
+        </div>
+      </a>
+      <div class="badge"><span class="dot"></span>서버 전송 0% · 기기 내 처리</div>
+    </header>
+
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="./">개인정보 가리기</a>
+      <a href="codegen.html">보안코드 생성기</a>
+      <a href="about.html" aria-current="page">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="contact.html">문의</a>
+    </nav>
+
+    <main class="card prose">
+      <p class="page-title">사이트 소개</p>
+      <p class="page-lead">왜 굳이 서버를 두지 않는 도구를 만들었는지, 무엇을 할 수 있고 무엇은 하지 않는지 정리했습니다.</p>
+
+      <h2 style="margin-top:16px;">왜 서버 업로드 없는 도구를 만들었는가</h2>
+      <p>부동산 계약서, 재직 증명, 통장 사본, 신분증 사본처럼 개인정보가 가득한 이미지를 이메일이나 메신저로 보내야 하는 일은 생각보다 자주 생깁니다.
+      그때마다 “가려야 할 부분을 가리자”고 마음먹지만, 정작 쓸 만한 도구는 대부분 파일을 자기 서버로 올리도록 되어 있습니다.
+      무료라는 조건 뒤에 하루 사용 횟수 제한이 붙는 경우도 많고, 업로드한 파일이 언제 지워지는지 알 수 없는 경우도 있습니다.</p>
+      <p>그래서 발상을 뒤집었습니다. <strong>가리는 일은 원래 사용자의 기기에서 충분히 가능한 계산</strong>입니다.
+      요즘 브라우저는 이미지 자르기, 픽셀 칠하기, 다른 형식으로 다시 저장하기를 모두 지원하므로, 서버는 필요하지 않습니다.
+      안심 가림은 그 필요 없는 서버를 아예 만들지 않았습니다. 전송할 곳이 없으면 유출될 곳도 없습니다.</p>
+
+      <h2>주요 기능</h2>
+      <ul>
+        <li><strong>개인정보 가리기</strong> — 신분증·계약서·등본 사진에서 주민등록번호, 계좌번호, 상세 주소, 서명 등을 손가락이나 마우스로 칠해 가립니다. 단색(블랙) 가림과 모자이크 두 가지 방식을 지원합니다.</li>
+        <li><strong>EXIF 위치정보 삭제</strong> — 사진에 숨은 GPS 좌표, 촬영 일시, 기기 기종 정보를 결과 파일에서 제거합니다.</li>
+        <li><strong>JPG·PNG·WebP 변환과 압축</strong> — 제출처가 요구하는 형식으로 바꾸고, 품질을 조절해 용량을 줄입니다. 무손실 PNG도 지원합니다.</li>
+        <li><strong>보안코드·비밀번호 생성기</strong> — 숫자 PIN과 비밀번호를 브라우저의 암호학적 난수로 생성합니다. <a href="codegen.html">codegen 페이지</a>에서 사용할 수 있습니다.</li>
+      </ul>
+
+      <h2>100% 브라우저 로컬 처리 원리</h2>
+      <ol>
+        <li><strong>파일 읽기</strong> — 이미 선택한 파일을 브라우저의 <span class="mono">FileReader</span>가 메모리로 읽습니다. 이 단계에서도 네트워크 요청은 없습니다.</li>
+        <li><strong>캔버스에 그리기</strong> — 읽은 이미지를 <span class="mono">&lt;canvas&gt;</span>에 그립니다. 화면에 보이는 것이 곧 편집 대상입니다.</li>
+        <li><strong>칠하기</strong> — 가릴 부분에 색을 채우거나 주변 픽셀 값으로 블록을 만들어 덮습니다. 모든 계산은 탭 안에서 끝납니다.</li>
+        <li><strong>새 파일로 저장</strong> — <span class="mono">canvas.toDataURL()</span>이 캔버스의 현재 픽셀만 새 이미지로 인코딩합니다. 이때 원본 파일의 메타데이터(EXIF)는 따라오지 않습니다.</li>
+        <li><strong>내려받기</strong> — 브라우저의 다운로드 기능으로 파일이 기기에 저장됩니다. 서버에 남는 사본은 없습니다.</li>
+      </ol>
+      <p>페이지를 연 뒤에는 인터넷 연결이 끊겨도 위 과정이 그대로 동작합니다. 파일이 오가는 곳이 없다는 것을 직접 확인할 수 있는 방법입니다.</p>
+
+      <h2>이 도구가 하지 않는 일</h2>
+      <ul>
+        <li>이미지를 서버로 보내지 않습니다. 서버와 데이터베이스가 없습니다.</li>
+        <li>회원가입, 로그인, 설치를 요구하지 않습니다.</li>
+        <li>이미지에 워터마크를 넣거나 원본을 보관하지 않습니다.</li>
+        <li>광고·통계 목적으로 이미지 내용을 분석하지 않습니다. (사이트 광고는 이미지와 무관한 화면 영역에만 표시됩니다.)</li>
+      </ul>
+
+      <h2>알아 두실 한계</h2>
+      <ul>
+        <li>모자이크는 픽셀 정보가 남습니다. 반드시 가려야 하는 값은 <strong>블랙 가림</strong>을 쓰세요.</li>
+        <li>한 번 저장된 결과 파일은 되돌릴 수 없습니다. 원본이 필요하면 따로 보관하세요.</li>
+        <li>긴 변 2200픽셀을 넘는 사진은 처리 속도를 위해 축소됩니다. 아주 작은 글자를 보존해야 한다면 원본 크기를 확인하세요.</li>
+        <li>브라우저가 지원하지 않는 형식(예: 일부 HEIC)은 불러오지 못할 수 있습니다. 그때는 휴대폰에서 JPG로 한 번 변환한 뒤 사용하세요.</li>
+      </ul>
+
+      <h2>운영</h2>
+      <p>안심 가림은 개인이 만든 무료 도구이며, 소스는 GitHub 공개 저장소 <a href="https://github.com/ahj87812-art/ansim-garim" rel="noopener">ahj87812-art/ansim-garim</a>에서 확인할 수 있습니다.
+      사이트는 GitHub Pages로 정적 파일만 제공되며, 방문자의 이미지를 받을 백엔드가 존재하지 않습니다.
+      오류 제보나 건의는 <a href="contact.html">문의 페이지</a>를 통해 보내 주세요.</p>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 안심 가림 · 개인 프로젝트로 만든 무료 도구입니다.</span>
+      <nav aria-label="바닥글 메뉴">
+        <a href="./">개인정보 가리기</a>
+        <a href="codegen.html">보안코드 생성기</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="contact.html">문의</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

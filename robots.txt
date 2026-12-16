@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 안심 가림 — 정적 도구 사이트 (이미지·개인정보를 서버로 받지 않음)
+Sitemap: https://ahj87812-art.github.io/sitemap.xml

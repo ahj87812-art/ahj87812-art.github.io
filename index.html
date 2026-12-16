@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>안심 가림 — 서버 전송 없는 개인정보 마스킹·EXIF 삭제·이미지 변환</title>
+  <meta name="description" content="신분증, 계약서, 등본 등 민감한 이미지의 개인정보를 서버 업로드 없이 브라우저 안에서 바로 가리고, 위치정보(EXIF) 제거 및 JPG·PNG·WebP 용량 압축까지 한 번에 처리하세요. 설치·회원가입·파일 전송 없이 무료로 사용할 수 있습니다." />
+  <meta name="keywords" content="개인정보 가리기, 신분증 마스킹, EXIF 삭제, 위치정보 제거, 주민번호 가리기, 이미지 압축, 서버 업로드 없이" />
+  <link rel="canonical" href="https://ahj87812-art.github.io/" />
+  <meta name="theme-color" content="#059669" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="안심 가림" />
+  <meta property="og:title" content="안심 가림 — 서버 전송 없는 개인정보 마스킹·EXIF 삭제" />
+  <meta property="og:description" content="신분증·계약서 사진의 개인정보를 브라우저 안에서만 가리고, 위치정보(EXIF)까지 지워 드립니다. 서버 전송 0%." />
+  <meta property="og:url" content="https://ahj87812-art.github.io/" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/site.css" />
+
+  <!-- Google AdSense 자동 광고 — 게시자 ID: ca-pub-8322791452555511
+       (.ad-slot 컨테이너의 높이는 그대로 두어 광고 로딩 시 CLS를 막습니다.) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8322791452555511" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "안심 가림",
+        "url": "https://ahj87812-art.github.io/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "모든 최신 웹 브라우저 (Windows, macOS, Android, iOS)",
+        "inLanguage": "ko",
+        "description": "신분증·계약서 등 민감한 이미지의 개인정보를 서버 전송 없이 브라우저 안에서 가리고, EXIF 위치정보를 제거하며, JPG·PNG·WebP로 변환·압축하는 무료 웹 도구.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+        "featureList": [
+          "블랙·모자이크 방식 개인정보 가리기",
+          "EXIF 위치정보 및 촬영기기 정보 삭제",
+          "JPG·PNG·WebP 변환 및 용량 압축",
+          "100% 브라우저 로컬 처리(서버 전송 없음)"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "사진이 서버로 전송되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 안심 가림은 이미지를 서버로 보내지 않습니다. 사진은 브라우저가 읽어 캔버스(Canvas)에 그린 뒤 사용자 기기 안에서만 처리되고, 저장 파일도 기기에서 바로 만들어집니다. 서버와 데이터베이스가 없으므로 전송 기록도 남지 않습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "위치정보(EXIF)는 정말 삭제되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 저장할 때 캔버스 내용을 새 이미지로 다시 인코딩하기 때문에 GPS 좌표, 촬영 일시, 카메라 기종 같은 EXIF 메타데이터가 결과 파일에 남지 않습니다. 원본 파일의 메타데이터가 복사되지 않습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "어떤 파일 형식을 지원하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "JPG, PNG, WebP 이미지를 불러올 수 있고, 저장할 때는 JPG·PNG·WebP 중에서 고를 수 있습니다. 아주 큰 사진은 긴 변 기준 2200픽셀로 줄여 처리 속도와 용량을 함께 관리합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "블랙 가림과 모자이크 중 무엇이 더 안전한가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "블랙(단색) 가림을 권장합니다. 모자이크는 픽셀 정보가 남아 있어 확대나 복원 시도에 따라 일부 글자가 드러날 수 있습니다. 주민등록번호처럼 반드시 가려야 하는 항목은 블랙 가림을 사용하세요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "회원가입이나 설치가 필요한가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 페이지를 연 뒤에는 회원가입, 앱 설치, 로그인 없이 바로 사용할 수 있고, 무료입니다. 한 번 페이지를 열어 두면 네트워크가 끊겨도 가림과 저장이 동작합니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <div class="shield" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>안심 가림</h1>
+          <p class="sub">신분증·계약서 개인정보 마스킹 &amp; EXIF 위치정보 삭제</p>
+        </div>
+      </a>
+      <div class="badge"><span class="dot"></span>서버 전송 0% · 기기 내 처리</div>
+    </header>
+
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="./" aria-current="page">개인정보 가리기</a>
+      <a href="codegen.html">보안코드 생성기</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="contact.html">문의</a>
+    </nav>
+
+    <!-- 광고 슬롯 A: 도구 상단 (승인 후 ins 태그 사용, 컨테이너 높이 고정으로 CLS 방지) -->
+    <div class="ad-slot" data-ad-slot="home-top">
+      <!--
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8322791452555511" data-ad-slot="실제_광고단위_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <main class="card">
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <strong>사진 또는 문서 이미지를 선택하세요</strong>
+        <span>신분증·등본·영수증·계약서 (JPG, PNG, WebP)</span>
+      </label>
+      <input type="file" id="fileInput" accept="image/*" />
+
+      <div class="workspace" id="workspace">
+        <div class="toolbar">
+          <div class="tool-group">
+            <button type="button" class="btn active" id="modeBlack">⬛ 블랙 가림</button>
+            <button type="button" class="btn" id="modeMosaic">🏁 모자이크</button>
+          </div>
+          <div class="tool-group">
+            <button type="button" class="btn" id="undoBtn" disabled>↩ 실행 취소</button>
+            <button type="button" class="btn" id="resetBtn">초기화</button>
+            <label class="btn" for="fileInput" style="margin:0;">다른 사진</label>
+          </div>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="canvas"></canvas>
+        </div>
+        <div class="hint">가릴 영역을 손가락이나 마우스로 드래그하세요 (주민번호, 계좌번호, 주소 등)</div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label>브러시 두께 <span class="mono" id="brushVal">28px</span></label>
+            <input type="range" id="brushSize" min="10" max="80" value="28" />
+          </div>
+          <div class="field">
+            <label>저장 포맷 (EXIF 자동 삭제)</label>
+            <select id="formatSelect">
+              <option value="image/jpeg">JPG (용량 작음 · 제출용)</option>
+              <option value="image/png">PNG (무손실 · 선명함)</option>
+              <option value="image/webp">WebP (초고압축 · 웹용)</option>
+            </select>
+          </div>
+          <div class="field" id="qualityField">
+            <label>압축 품질 <span class="mono" id="qualityVal">85%</span></label>
+            <input type="range" id="qualityRange" min="30" max="100" value="85" />
+          </div>
+        </div>
+
+        <div class="stats">
+          <span>원본: <span class="mono" id="origInfo">-</span></span>
+          <span>변환 후 예상: <strong class="mono" id="outInfo">-</strong></span>
+        </div>
+
+        <a class="btn primary" id="downloadBtn" download="safe-masked.jpg">개인정보 가린 이미지 저장하기</a>
+      </div>
+    </main>
+
+    <!-- 광고 슬롯 B: 도구 결과 하단 (승인 후 ins 태그 사용) -->
+    <div class="ad-slot" data-ad-slot="home-bottom">
+      <!--
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8322791452555511" data-ad-slot="실제_광고단위_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <section class="card prose">
+      <h2>이렇게 사용하세요 (3단계면 끝)</h2>
+      <ol>
+        <li><strong>사진 불러오기</strong> — 위 상자에 신분증·계약서·등본 사진을 끌어다 놓거나 눌러서 선택합니다. 사진은 이 기기 밖으로 나가지 않습니다.</li>
+        <li><strong>가릴 부분 칠하기</strong> — 주민등록번호 뒷자리, 계좌번호, 상세 주소, 서명처럼 가려야 할 곳을 손가락이나 마우스로 드래그합니다. 잘못 칠했으면 <em>실행 취소</em>로 되돌릴 수 있습니다.</li>
+        <li><strong>저장하기</strong> — 저장 포맷(JPG·PNG·WebP)과 품질을 고른 뒤 <em>개인정보 가린 이미지 저장하기</em>를 누르면, 위치정보가 제거된 새 파일이 내려받아집니다.</li>
+      </ol>
+      <h3>더 안전하게 쓰는 팁</h3>
+      <ul>
+        <li>꼭 필요한 항목만 남기고, 가릴 곳은 <strong>블랙 가림</strong>으로 넓게 칠하는 편이 가장 안전합니다.</li>
+        <li>제출기관이 이미지 원본을 요구하지 않는다면 <strong>JPG 80~90%</strong>로 저장하면 용량이 크게 줄어 업로드가 빨라집니다.</li>
+        <li>결과 파일은 원본과 다른 이름(<span class="mono">_안심가림</span>)으로 저장되니, 원본은 필요 없을 때만 직접 정리하세요.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 style="font-size:1.02rem;margin:6px 0 8px;">자주 묻는 질문</h2>
+      <details class="faq" open>
+        <summary>사진이 서버로 전송되나요?</summary>
+        <div class="answer">아니요. 안심 가림은 이미지를 서버로 보내지 않습니다. 사진은 브라우저가 읽어 캔버스(Canvas)에 그린 뒤 사용자 기기 안에서만 처리되고, 저장 파일도 기기에서 바로 만들어집니다. 서버와 데이터베이스가 없으므로 전송 기록도 남지 않습니다.</div>
+      </details>
+      <details class="faq">
+        <summary>위치정보(EXIF)는 정말 삭제되나요?</summary>
+        <div class="answer">네. 저장할 때 캔버스 내용을 새 이미지로 다시 인코딩하기 때문에 GPS 좌표, 촬영 일시, 카메라 기종 같은 EXIF 메타데이터가 결과 파일에 남지 않습니다. 원본 파일의 메타데이터가 복사되지 않습니다.</div>
+      </details>
+      <details class="faq">
+        <summary>어떤 파일 형식을 지원하나요?</summary>
+        <div class="answer">JPG, PNG, WebP 이미지를 불러올 수 있고, 저장할 때는 JPG·PNG·WebP 중에서 고를 수 있습니다. 아주 큰 사진은 긴 변 기준 2200픽셀로 줄여 처리 속도와 용량을 함께 관리합니다.</div>
+      </details>
+      <details class="faq">
+        <summary>블랙 가림과 모자이크 중 무엇이 더 안전한가요?</summary>
+        <div class="answer">블랙(단색) 가림을 권장합니다. 모자이크는 픽셀 정보가 남아 있어 확대나 복원 시도에 따라 일부 글자가 드러날 수 있습니다. 주민등록번호처럼 반드시 가려야 하는 항목은 블랙 가림을 사용하세요.</div>
+      </details>
+      <details class="faq">
+        <summary>회원가입이나 설치가 필요한가요?</summary>
+        <div class="answer">아니요. 페이지를 연 뒤에는 회원가입, 앱 설치, 로그인 없이 바로 사용할 수 있고, 무료입니다. 한 번 페이지를 열어 두면 네트워크가 끊겨도 가림과 저장이 동작합니다.</div>
+      </details>
+      <details class="faq">
+        <summary>가린 부분을 나중에 되돌릴 수 있나요?</summary>
+        <div class="answer">안심 가림 안에서는 <em>실행 취소</em>로 칠하기 전 상태까지 되돌릴 수 있지만, 저장된 결과 파일은 되돌릴 수 없습니다. 원본 사진을 함께 보관하고 싶다면 결과 파일과 다른 이름으로 따로 보관해 두세요.</div>
+      </details>
+      <details class="faq">
+        <summary>영수증이나 계약서처럼 글자가 많은 문서에도 쓸 수 있나요?</summary>
+        <div class="answer">네. 글자가 촘촘한 문서는 사진을 평평하게, 글자가 잘 보이도록 밝게 찍을수록 좋습니다. 가릴 곳을 확대해서 확인하려면 브라우저 확대 기능(핀치 줌)을 쓰고, 저장 후에는 내려받은 파일을 한 번 더 열어 확인하는 습관을 권합니다.</div>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      <span>© 2026 안심 가림 · 개인 프로젝트로 만든 무료 도구입니다.</span>
+      <nav aria-label="바닥글 메뉴">
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="contact.html">문의</a>
+        <a href="codegen.html">보안코드 생성기</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const dropzone = document.getElementById('dropzone');
+    const workspace = document.getElementById('workspace');
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+    const modeBlack = document.getElementById('modeBlack');
+    const modeMosaic = document.getElementById('modeMosaic');
+    const undoBtn = document.getElementById('undoBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const brushSizeEl = document.getElementById('brushSize');
+    const brushVal = document.getElementById('brushVal');
+    const formatSelect = document.getElementById('formatSelect');
+    const qualityRange = document.getElementById('qualityRange');
+    const qualityVal = document.getElementById('qualityVal');
+    const qualityField = document.getElementById('qualityField');
+    const origInfo = document.getElementById('origInfo');
+    const outInfo = document.getElementById('outInfo');
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    let originalImg = null;
+    let originalBytes = 0;
+    let originalName = 'document';
+    let mode = 'black'; // 'black' | 'mosaic'
+    let drawing = false;
+    let history = [];
+    let lastPt = null;
+
+    function formatBytes(bytes) {
+      if (!bytes) return '0 KB';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function pushHistory() {
+      if (history.length >= 15) history.shift();
+      history.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+      undoBtn.disabled = history.length <= 1;
+    }
+
+    function updateEstimate() {
+      if (!originalImg) return;
+      const mime = formatSelect.value;
+      const q = Number(qualityRange.value) / 100;
+      qualityField.style.opacity = mime === 'image/png' ? '0.45' : '1';
+      qualityRange.disabled = mime === 'image/png';
+      const dataUrl = canvas.toDataURL(mime, q);
+      const base64Len = dataUrl.split(',')[1]?.length || 0;
+      const approxBytes = Math.round(base64Len * 0.75);
+      const ext = mime === 'image/png' ? 'png' : mime === 'image/webp' ? 'webp' : 'jpg';
+      downloadBtn.href = dataUrl;
+      downloadBtn.download = `${originalName}_안심가림.${ext}`;
+      outInfo.textContent = `${canvas.width}×${canvas.height} · ${formatBytes(approxBytes)} (EXIF 삭제됨)`;
+    }
+
+    function loadFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      originalBytes = file.size;
+      originalName = (file.name || 'document').replace(/\.[^.]+$/, '');
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          originalImg = img;
+          const maxDim = 2200;
+          let w = img.naturalWidth;
+          let h = img.naturalHeight;
+          if (w > maxDim || h > maxDim) {
+            const ratio = Math.min(maxDim / w, maxDim / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          canvas.width = w;
+          canvas.height = h;
+          ctx.drawImage(img, 0, 0, w, h);
+          history = [];
+          pushHistory();
+          origInfo.textContent = `${img.naturalWidth}×${img.naturalHeight} · ${formatBytes(originalBytes)}`;
+          dropzone.style.display = 'none';
+          workspace.classList.add('active');
+          updateEstimate();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    fileInput.addEventListener('change', (e) => loadFile(e.target.files[0]));
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+    });
+
+    modeBlack.addEventListener('click', () => {
+      mode = 'black';
+      modeBlack.classList.add('active');
+      modeMosaic.classList.remove('active');
+    });
+    modeMosaic.addEventListener('click', () => {
+      mode = 'mosaic';
+      modeMosaic.classList.add('active');
+      modeBlack.classList.remove('active');
+    });
+
+    brushSizeEl.addEventListener('input', () => {
+      brushVal.textContent = brushSizeEl.value + 'px';
+    });
+    formatSelect.addEventListener('change', updateEstimate);
+    qualityRange.addEventListener('input', () => {
+      qualityVal.textContent = qualityRange.value + '%';
+      updateEstimate();
+    });
+
+    undoBtn.addEventListener('click', () => {
+      if (history.length <= 1) return;
+      history.pop();
+      ctx.putImageData(history[history.length - 1], 0, 0);
+      undoBtn.disabled = history.length <= 1;
+      updateEstimate();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      if (!originalImg) return;
+      ctx.drawImage(originalImg, 0, 0, canvas.width, canvas.height);
+      history = [];
+      pushHistory();
+      updateEstimate();
+    });
+
+    function getCanvasPt(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    function applyMaskAt(x, y, radius) {
+      if (mode === 'black') {
+        ctx.fillStyle = '#0b0f14';
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        const block = Math.max(8, Math.round(radius * 0.55));
+        const startX = Math.max(0, Math.floor((x - radius) / block) * block);
+        const startY = Math.max(0, Math.floor((y - radius) / block) * block);
+        const endX = Math.min(canvas.width, x + radius);
+        const endY = Math.min(canvas.height, y + radius);
+        for (let py = startY; py < endY; py += block) {
+          for (let px = startX; px < endX; px += block) {
+            const cx = Math.min(canvas.width - 1, Math.floor(px + block / 2));
+            const cy = Math.min(canvas.height - 1, Math.floor(py + block / 2));
+            const pixel = ctx.getImageData(cx, cy, 1, 1).data;
+            ctx.fillStyle = `rgb(${pixel[0]},${pixel[1]},${pixel[2]})`;
+            ctx.fillRect(px, py, block, block);
+          }
+        }
+      }
+    }
+
+    function drawStroke(from, to) {
+      const scaleFactor = Math.max(1, canvas.width / 420);
+      const radius = Number(brushSizeEl.value) * 0.5 * scaleFactor;
+      const dx = to.x - from.x;
+      const dy = to.y - from.y;
+      const dist = Math.hypot(dx, dy);
+      const steps = Math.max(1, Math.ceil(dist / (radius * 0.35)));
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        applyMaskAt(from.x + dx * t, from.y + dy * t, radius);
+      }
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      if (!originalImg) return;
+      canvas.setPointerCapture(e.pointerId);
+      drawing = true;
+      lastPt = getCanvasPt(e);
+      drawStroke(lastPt, lastPt);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!drawing) return;
+      const pt = getCanvasPt(e);
+      drawStroke(lastPt, pt);
+      lastPt = pt;
+    });
+    function endStroke() {
+      if (!drawing) return;
+      drawing = false;
+      lastPt = null;
+      pushHistory();
+      updateEstimate();
+    }
+    canvas.addEventListener('pointerup', endStroke);
+    canvas.addEventListener('pointercancel', endStroke);
+  </script>
+</body>
+</html>
