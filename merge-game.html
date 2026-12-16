@@ -1054,11 +1054,12 @@ window.MG_SHARE_URL = "https://ahj87812-art.github.io/merge-game.html";
   }
 
   stage.addEventListener('pointerdown', function (e) {
+    if (e.target !== canvas) return;
     if (state.phase !== 'play') return;
     audioInit();
     aiming = true;
-    if (stage.setPointerCapture) {
-      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    if (canvas.setPointerCapture) {
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
     }
     setAim(e.clientX);
     e.preventDefault();
