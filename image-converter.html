@@ -367,7 +367,7 @@
           }
         }
         if (ok) {
-          loadStatus.textContent = `${ok}장을 불러왔습니다.${failed ? ` (${failed}장은 읽지 못해 건너뜀)` : ''} 파일은 서버로 전송되지 않았습니다.`;
+          loadStatus.textContent = `목록에 ${items.length}장이 있습니다.${failed ? ` (${failed}장은 읽지 못해 건너뜀)` : ''} 파일은 서버로 전송되지 않았습니다.`;
           loadStatus.className = 'status-line ok';
         } else if (failed) {
           loadStatus.textContent = '이미지를 불러오지 못했습니다. 브라우저가 지원하지 않는 형식(HEIC 등)일 수 있습니다.';
@@ -573,9 +573,10 @@
         if (it.outUrl) URL.revokeObjectURL(it.outUrl);
         if (it.bitmap && it.bitmap.close) it.bitmap.close();
         items.splice(idx, 1);
+        zipResult.innerHTML = '';
         renderList();
         updateSummary();
-        if (!items.length) { statusLine.textContent = ''; zipResult.innerHTML = ''; }
+        if (!items.length) { statusLine.textContent = ''; }
       });
 
       // ── ZIP 일괄 다운로드 ─────────────────────────

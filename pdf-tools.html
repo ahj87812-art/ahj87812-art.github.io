@@ -480,6 +480,9 @@
         if (!btn) return;
         optMode = btn.dataset.optmode;
         $('optModeSeg').querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+        $('optResult').innerHTML = '';
+        $('optStatus').textContent = '';
+        $('optStatus').className = 'status-line';
         const isRaster = optMode === 'raster';
         $('rasterControls').style.display = isRaster ? '' : 'none';
         $('optModeNote').innerHTML = isRaster
@@ -487,8 +490,20 @@
           : '<strong>구조 최적화(무손실) 모드</strong> — 페이지 내용과 텍스트를 그대로 유지한 채 PDF 내부 구조를 다시 정리해 저장합니다. 글자를 선택·검색할 수 있지만, 이미 압축이 잘 된 PDF는 용량 감소가 작거나 오히려 커질 수 있습니다.';
       });
 
-      $('dpiRange').addEventListener('input', () => { $('dpiVal').textContent = $('dpiRange').value + ' DPI'; });
-      $('jpegRange').addEventListener('input', () => { $('jpegVal').textContent = $('jpegRange').value + '%'; });
+      const clearOptResult = () => {
+        $('optResult').innerHTML = '';
+        $('optStatus').textContent = '';
+        $('optStatus').className = 'status-line';
+      };
+      optTargetSelect.addEventListener('change', clearOptResult);
+      $('dpiRange').addEventListener('input', () => {
+        $('dpiVal').textContent = $('dpiRange').value + ' DPI';
+        clearOptResult();
+      });
+      $('jpegRange').addEventListener('input', () => {
+        $('jpegVal').textContent = $('jpegRange').value + '%';
+        clearOptResult();
+      });
 
       function getFile(id) {
         return files.find((f) => String(f.id) === String(id));
