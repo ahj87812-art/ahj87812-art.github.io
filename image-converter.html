@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>서버 전송 없는 이미지 용량 줄이기·JPG/PNG/WebP 일괄 변환기 | 안심 가림</title>
+  <meta name="description" content="여러 장의 JPG·PNG·WebP 이미지를 서버에 올리지 않고 브라우저 안에서 일괄 변환·압축합니다. 출력 형식(WebP·JPEG·PNG), 품질, 최대 너비를 조절하고 변환 전후 용량과 절감률을 바로 확인한 뒤 개별 또는 ZIP으로 한 번에 내려받으세요. EXIF 위치정보는 자동으로 제거됩니다." />
+  <meta name="keywords" content="이미지 용량 줄이기, 이미지 일괄 변환, WebP 변환, JPG PNG 변환, 사진 압축, EXIF 제거, 서버 업로드 없이, ZIP 다운로드" />
+  <link rel="canonical" href="https://ahj87812-art.github.io/image-converter.html" />
+  <meta name="theme-color" content="#059669" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="안심 가림" />
+  <meta property="og:title" content="서버 전송 없는 이미지 용량 줄이기·JPG/PNG/WebP 일괄 변환기" />
+  <meta property="og:description" content="브라우저 안에서만 여러 이미지를 WebP·JPG·PNG로 바꾸고, 너비·품질을 조절해 용량을 줄입니다. EXIF 자동 제거, ZIP 일괄 저장." />
+  <meta property="og:url" content="https://ahj87812-art.github.io/image-converter.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/site.css" />
+
+  <!-- Google AdSense 자동 광고 — 게시자 ID: ca-pub-8322791452555511 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8322791452555511" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "이미지 용량 줄이기·JPG/PNG/WebP 일괄 변환기",
+        "url": "https://ahj87812-art.github.io/image-converter.html",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "모든 최신 웹 브라우저 (Windows, macOS, Android, iOS)",
+        "inLanguage": "ko",
+        "description": "브라우저 안에서만 여러 이미지를 WebP·JPEG·PNG로 일괄 변환하고 최대 너비·품질을 조절해 용량을 줄이며, EXIF 메타데이터를 자동 제거하는 무료 도구.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+        "featureList": [
+          "JPG·PNG·WebP 이미지 일괄 불러오기",
+          "WebP·JPEG·PNG 출력 형식 선택",
+          "품질 슬라이더와 최대 너비 리사이즈",
+          "변환 전후 용량과 절감률 실시간 표시",
+          "EXIF 위치정보 자동 제거",
+          "개별 저장 및 ZIP 일괄 다운로드",
+          "100% 브라우저 로컬 처리(서버 전송 없음)"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "이미지가 서버로 전송되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 이미지는 서버로 보내지 않습니다. 브라우저가 파일을 읽어 캔버스(Canvas)에 그린 뒤 사용자 기기 안에서만 다른 형식으로 다시 인코딩합니다. 결과 파일과 ZIP도 브라우저가 직접 만들어 내려받으며, GitHub Pages로 제공되는 정적 페이지라 이미지를 받을 서버가 없습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "EXIF 위치정보는 정말 제거되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 캔버스에 이미지를 다시 그린 뒤 새 이미지로 인코딩하기 때문에 GPS 좌표, 촬영 일시, 카메라 기종 같은 EXIF 메타데이터가 결과 파일에 복사되지 않습니다. 휴대폰 사진의 회전 정보는 그리는 과정에서 올바른 방향으로 반영됩니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "어떤 형식을 지원하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "불러오기는 JPG, PNG, WebP 등 브라우저가 읽을 수 있는 이미지 형식을 지원하고, 저장은 WebP·JPEG(JPG)·PNG 중에서 고를 수 있습니다. HEIC처럼 브라우저가 읽지 못하는 형식은 휴대폰에서 JPG로 변환한 뒤 사용해 주세요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "품질과 최대 너비는 어떻게 정하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "웹업로드·메신저 전송용은 WebP 품질 75~85%가 용량과 화질의 균형이 좋고, 호환성이 중요하면 JPEG 품질 80~90%를 권합니다. 글자가 많은 스크린샷은 PNG(무손실)를 쓰세요. 최대 너비를 1280px이나 1920px로 제한하면 긴 변 기준으로 비율을 유지하며 줄어들어 용량이 크게 감소합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "PNG로 바꾸면 용량이 오히려 커질 때가 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. PNG는 무손실 형식이라 사진처럼 색이 많은 이미지는 JPG나 WebP보다 파일이 훨씬 커질 수 있습니다. 사진은 WebP·JPEG를, 글자·도형이 많은 화면 캡처는 PNG를 선택하세요."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "한 번에 여러 장을 ZIP으로 받을 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. 이미지를 여러 장 불러오면 각 장을 변환해 용량과 절감률을 보여 주고, 개별 저장 버튼이나 ZIP 일괄 다운로드 버튼으로 한 번에 내려받을 수 있습니다. ZIP 파일도 브라우저 안에서 JSZip으로 만들어집니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <div class="shield" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>안심 가림</h1>
+          <p class="sub">서버 전송 없는 이미지 용량 줄이기 · JPG/PNG/WebP 일괄 변환기</p>
+        </div>
+      </a>
+      <div class="badge"><span class="dot"></span>서버 전송 0% · 기기 내 처리</div>
+    </header>
+
+    <nav class="nav" aria-label="주요 도구">
+      <a href="./">개인정보 가리기</a>
+      <a href="codegen.html">보안코드 생성기</a>
+      <a href="wage-calculator.html">최저시급 계산기</a>
+      <a href="pdf-tools.html">PDF 도구</a>
+      <a href="image-converter.html" aria-current="page">이미지 변환기</a>
+    </nav>
+    <div class="nav-sub" aria-label="사이트 안내">
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="contact.html">문의</a>
+    </div>
+
+    <!-- 광고 슬롯: 도구 상단 (승인 후 ins 태그 사용, 컨테이너 높이 고정으로 CLS 방지) -->
+    <div class="ad-slot" data-ad-slot="imgconv-top">
+      <!--
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8322791452555511" data-ad-slot="실제_광고단위_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <main class="card" style="display:flex;flex-direction:column;gap:12px;">
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <strong>이미지를 선택하거나 여기로 끌어다 놓으세요</strong>
+        <span>여러 장 한 번에 선택 가능 · JPG · PNG · WebP · 서버로 전송되지 않습니다</span>
+      </label>
+      <input type="file" id="fileInput" accept="image/*" multiple />
+
+      <div class="seg" id="formatSeg" aria-label="출력 형식 선택">
+        <button type="button" data-format="image/webp" class="active">WebP (추천)</button>
+        <button type="button" data-format="image/jpeg">JPEG (JPG)</button>
+        <button type="button" data-format="image/png">PNG (무손실)</button>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field" id="qualityField">
+          <label for="qualityRange">품질 <span class="mono" id="qualityVal">80%</span></label>
+          <input type="range" id="qualityRange" min="10" max="100" step="1" value="80" />
+        </div>
+        <div class="field">
+          <label for="maxWidthSelect">최대 너비 (비율 유지)</label>
+          <select id="maxWidthSelect">
+            <option value="0" selected>원본 유지</option>
+            <option value="1920">1920px 이하</option>
+            <option value="1600">1600px 이하</option>
+            <option value="1280">1280px 이하</option>
+            <option value="1080">1080px 이하</option>
+            <option value="800">800px 이하</option>
+            <option value="640">640px 이하</option>
+            <option value="480">480px 이하</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="note">모든 이미지는 캔버스에 다시 그려 인코딩되므로 <strong>EXIF 위치정보·촬영기기 정보가 자동으로 제거</strong>됩니다. 설정을 바꾸면 목록의 이미지가 바로 다시 변환됩니다.</div>
+
+      <div id="workspace" style="display:none;flex-direction:column;gap:10px;">
+        <div class="toolbar">
+          <div class="tool-group">
+            <span class="chip">이미지 <strong class="mono" id="countChip">0</strong>장</span>
+            <span class="chip">원본 <strong class="mono" id="totalBefore">-</strong></span>
+            <span class="chip">변환 후 <strong class="mono" id="totalAfter">-</strong></span>
+            <span class="badge-soft" id="totalSaved">-</span>
+          </div>
+          <div class="tool-group">
+            <label class="btn" for="fileInput" style="margin:0;">+ 이미지 추가</label>
+            <button type="button" class="btn" id="clearAllBtn">전체 비우기</button>
+          </div>
+        </div>
+
+        <div class="list" id="imageList" aria-live="polite"></div>
+
+        <button type="button" class="btn primary" id="zipBtn" disabled>ZIP으로 한꺼번에 받기</button>
+        <div class="status-line" id="statusLine"></div>
+        <div class="dl-row" id="zipResult"></div>
+      </div>
+
+      <div class="status-line" id="loadStatus" aria-live="polite"></div>
+    </main>
+
+    <!-- 광고 슬롯: 도구 하단 -->
+    <div class="ad-slot" data-ad-slot="imgconv-bottom">
+      <!--
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8322791452555511" data-ad-slot="실제_광고단위_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <section class="card prose">
+      <h2>이렇게 사용하세요</h2>
+      <ol>
+        <li><strong>이미지 불러오기</strong> — 위 상자에 JPG·PNG·WebP 이미지를 여러 장 끌어다 놓거나 눌러서 선택합니다. 파일은 서버로 전송되지 않습니다.</li>
+        <li><strong>형식·품질·너비 설정</strong> — 출력 형식(WebP·JPEG·PNG), 품질, 최대 너비를 고르면 각 이미지의 변환 전후 용량과 절감률이 바로 갱신됩니다.</li>
+        <li><strong>내려받기</strong> — 개별 저장 버튼 또는 <em>ZIP으로 한꺼번에 받기</em>를 눌러 결과를 기기에 저장합니다.</li>
+      </ol>
+
+      <h3>형식별 추천 설정</h3>
+      <table class="data-table">
+        <thead>
+          <tr><th>용도</th><th>추천 형식</th><th>품질</th><th>최대 너비</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>블로그·웹 업로드·메신저 사진</td><td>WebP</td><td class="num">75~85%</td><td class="num">1280~1920px</td></tr>
+          <tr><td>제출·인쇄용 호환성</td><td>JPEG</td><td class="num">80~90%</td><td class="num">원본 유지</td></tr>
+          <tr><td>글자·도형이 많은 화면 캡처</td><td>PNG</td><td class="num">무손실</td><td class="num">원본 유지</td></tr>
+          <tr><td>프로필·썸네일</td><td>WebP</td><td class="num">70~80%</td><td class="num">480~800px</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:10px;">최대 너비는 이미지의 가로 길이가 지정한 값보다 클 때만 비율을 유지하며 줄입니다. 원본보다 커지게 늘리지는 않습니다. JPEG로 저장할 때는 투명한 부분이 흰색으로 채워지고, PNG·WebP는 투명도를 유지합니다.</p>
+
+      <h3>EXIF(위치정보) 자동 삭제 원리</h3>
+      <p>스마트폰 사진에는 촬영 장소의 GPS 좌표, 촬영 일시, 카메라 기종 같은 EXIF 메타데이터가 함께 저장되는 경우가 많습니다. 이 도구는 이미지를 캔버스에 다시 그린 뒤 새 이미지로 인코딩하기 때문에 원본 파일의 메타데이터 블록이 결과 파일에 포함되지 않습니다. 사진의 회전 정보(orientation)는 그리는 과정에서 화면 방향에 반영됩니다.</p>
+
+      <h3>알아 두실 한계</h3>
+      <ul>
+        <li>HEIC(iPhone 기본 형식 일부), RAW 파일 등 브라우저가 읽지 못하는 형식은 불러오지 못할 수 있습니다. 휴대폰에서 JPG로 변환한 뒤 사용해 주세요.</li>
+        <li>아주 큰 이미지(수천만 화소) 여러 장을 한 번에 변환하면 기기 메모리를 많이 사용해 느려질 수 있습니다. 필요하면 몇 장씩 나눠 처리하세요.</li>
+        <li>세부 정보가 중요한 원본 사진은 품질 90% 이상으로 저장하고, 원본 파일은 따로 보관하세요.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 style="font-size:1.02rem;margin:6px 0 8px;">자주 묻는 질문</h2>
+      <details class="faq" open>
+        <summary>이미지가 서버로 전송되나요?</summary>
+        <div class="answer">아니요. 이미지는 서버로 보내지 않습니다. 브라우저가 파일을 읽어 캔버스(Canvas)에 그린 뒤 사용자 기기 안에서만 다른 형식으로 다시 인코딩합니다. 결과 파일과 ZIP도 브라우저가 직접 만들어 내려받으며, GitHub Pages로 제공되는 정적 페이지라 이미지를 받을 서버가 없습니다.</div>
+      </details>
+      <details class="faq">
+        <summary>EXIF 위치정보는 정말 제거되나요?</summary>
+        <div class="answer">네. 캔버스에 이미지를 다시 그린 뒤 새 이미지로 인코딩하기 때문에 GPS 좌표, 촬영 일시, 카메라 기종 같은 EXIF 메타데이터가 결과 파일에 복사되지 않습니다. 휴대폰 사진의 회전 정보는 그리는 과정에서 올바른 방향으로 반영됩니다.</div>
+      </details>
+      <details class="faq">
+        <summary>어떤 형식을 지원하나요?</summary>
+        <div class="answer">불러오기는 JPG, PNG, WebP 등 브라우저가 읽을 수 있는 이미지 형식을 지원하고, 저장은 WebP·JPEG(JPG)·PNG 중에서 고를 수 있습니다. HEIC처럼 브라우저가 읽지 못하는 형식은 휴대폰에서 JPG로 변환한 뒤 사용해 주세요.</div>
+      </details>
+      <details class="faq">
+        <summary>품질과 최대 너비는 어떻게 정하나요?</summary>
+        <div class="answer">웹업로드·메신저 전송용은 WebP 품질 75~85%가 용량과 화질의 균형이 좋고, 호환성이 중요하면 JPEG 품질 80~90%를 권합니다. 글자가 많은 스크린샷은 PNG(무손실)를 쓰세요. 최대 너비를 1280px이나 1920px로 제한하면 가로 기준으로 비율을 유지하며 줄어들어 용량이 크게 감소합니다.</div>
+      </details>
+      <details class="faq">
+        <summary>PNG로 바꾸면 용량이 오히려 커질 때가 있나요?</summary>
+        <div class="answer">네. PNG는 무손실 형식이라 사진처럼 색이 많은 이미지는 JPG나 WebP보다 파일이 훨씬 커질 수 있습니다. 사진은 WebP·JPEG를, 글자·도형이 많은 화면 캡처는 PNG를 선택하세요.</div>
+      </details>
+      <details class="faq">
+        <summary>한 번에 여러 장을 ZIP으로 받을 수 있나요?</summary>
+        <div class="answer">네. 이미지를 여러 장 불러오면 각 장을 변환해 용량과 절감률을 보여 주고, 개별 저장 버튼이나 ZIP 일괄 다운로드 버튼으로 한 번에 내려받을 수 있습니다. ZIP 파일도 브라우저 안에서 JSZip으로 만들어집니다.</div>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      <span>© 2026 안심 가림 · 개인 프로젝트로 만든 무료 도구입니다.</span>
+      <nav aria-label="바닥글 메뉴">
+        <a href="./">개인정보 가리기</a>
+        <a href="codegen.html">보안코드 생성기</a>
+        <a href="wage-calculator.html">최저시급 계산기</a>
+        <a href="pdf-tools.html">PDF 도구</a>
+        <a href="image-converter.html">이미지 변환기</a>
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="contact.html">문의</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script src="assets/vendor/jszip.min.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      const fmtBytes = (b) => {
+        if (b == null) return '-';
+        if (b < 1024) return b + ' B';
+        if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+        return (b / (1024 * 1024)).toFixed(2) + ' MB';
+      };
+      const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      const FORMAT_EXT = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png' };
+      const FORMAT_LABEL = { 'image/webp': 'WebP', 'image/jpeg': 'JPEG', 'image/png': 'PNG' };
+
+      /** @type {{id:number,file:File,name:string,base:string,origUrl:string,bitmap:any,origW:number,origH:number,origSize:number,blob:Blob|null,outUrl:string|null,outName:string,outW:number,outH:number,outSize:number|null,error:string|null,processing:boolean}[]} */
+      const items = [];
+      let nextId = 1;
+      let format = 'image/webp';
+      let reprocessToken = 0;
+      let debounceTimer = null;
+
+      const fileInput = $('fileInput');
+      const dropzone = $('dropzone');
+      const workspace = $('workspace');
+      const imageList = $('imageList');
+      const loadStatus = $('loadStatus');
+      const statusLine = $('statusLine');
+      const qualityRange = $('qualityRange');
+      const qualityField = $('qualityField');
+      const maxWidthSelect = $('maxWidthSelect');
+      const zipBtn = $('zipBtn');
+      const zipResult = $('zipResult');
+
+      // ── 파일 불러오기 ───────────────────────────────
+      async function decodeImage(file) {
+        if (window.createImageBitmap) {
+          try {
+            return await createImageBitmap(file, { imageOrientation: 'from-image' });
+          } catch (e) {
+            try { return await createImageBitmap(file); } catch (e2) { /* fallback */ }
+          }
+        }
+        return await new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+          img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('이미지를 불러올 수 없습니다')); };
+          img.src = url;
+        });
+      }
+
+      async function addFiles(fileObjs) {
+        const incoming = Array.from(fileObjs || []);
+        if (!incoming.length) return;
+        loadStatus.textContent = '';
+        loadStatus.className = 'status-line';
+        let ok = 0;
+        let failed = 0;
+        for (const f of incoming) {
+          if (!f.type.startsWith('image/') && !/\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(f.name)) {
+            failed++;
+            continue;
+          }
+          try {
+            const bmp = await decodeImage(f);
+            const w = bmp.width || bmp.naturalWidth;
+            const h = bmp.height || bmp.naturalHeight;
+            const origUrl = URL.createObjectURL(f);
+            const base = (f.name || 'image').replace(/\.[^.]+$/, '');
+            items.push({
+              id: nextId++, file: f, name: f.name || 'image', base, origUrl,
+              bitmap: bmp, origW: w, origH: h, origSize: f.size,
+              blob: null, outUrl: null, outName: '', outW: w, outH: h, outSize: null,
+              error: null, processing: true
+            });
+            ok++;
+          } catch (err) {
+            failed++;
+          }
+        }
+        if (ok) {
+          loadStatus.textContent = `${ok}장을 불러왔습니다.${failed ? ` (${failed}장은 읽지 못해 건너뜀)` : ''} 파일은 서버로 전송되지 않았습니다.`;
+          loadStatus.className = 'status-line ok';
+        } else if (failed) {
+          loadStatus.textContent = '이미지를 불러오지 못했습니다. 브라우저가 지원하지 않는 형식(HEIC 등)일 수 있습니다.';
+          loadStatus.className = 'status-line';
+        }
+        renderList();
+        await reprocessAll();
+      }
+
+      fileInput.addEventListener('change', (e) => {
+        addFiles(e.target.files);
+        fileInput.value = '';
+      });
+      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        addFiles(e.dataTransfer.files);
+      });
+
+      $('clearAllBtn').addEventListener('click', () => {
+        for (const it of items) {
+          if (it.origUrl) URL.revokeObjectURL(it.origUrl);
+          if (it.outUrl) URL.revokeObjectURL(it.outUrl);
+          if (it.bitmap && it.bitmap.close) it.bitmap.close();
+        }
+        items.length = 0;
+        reprocessToken++;
+        zipResult.innerHTML = '';
+        statusLine.textContent = '';
+        renderList();
+      });
+
+      // ── 설정 변경 ──────────────────────────────────
+      $('formatSeg').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-format]');
+        if (!btn) return;
+        format = btn.dataset.format;
+        $('formatSeg').querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+        const isPng = format === 'image/png';
+        qualityField.style.opacity = isPng ? '0.45' : '1';
+        qualityRange.disabled = isPng;
+        scheduleReprocess();
+      });
+
+      qualityRange.addEventListener('input', () => {
+        $('qualityVal').textContent = qualityRange.value + '%';
+        scheduleReprocess();
+      });
+      maxWidthSelect.addEventListener('change', scheduleReprocess);
+
+      function scheduleReprocess() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => { reprocessAll(); }, 180);
+      }
+
+      // ── 변환 ───────────────────────────────────────
+      function canvasToBlob(canvas, mime, quality) {
+        return new Promise((resolve, reject) => {
+          canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('이 형식으로 저장할 수 없습니다.')), mime, quality);
+        });
+      }
+
+      async function convertItem(it) {
+        const maxWidth = Number(maxWidthSelect.value) || 0;
+        let w = it.origW;
+        let h = it.origH;
+        if (maxWidth > 0 && w > maxWidth) {
+          h = Math.max(1, Math.round(h * (maxWidth / w)));
+          w = maxWidth;
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        if (format === 'image/jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+        }
+        ctx.drawImage(it.bitmap, 0, 0, w, h);
+        const q = format === 'image/png' ? undefined : Number(qualityRange.value) / 100;
+        const blob = await canvasToBlob(canvas, format, q);
+        canvas.width = 0;
+        canvas.height = 0;
+        return { blob, w, h };
+      }
+
+      async function reprocessAll() {
+        const token = ++reprocessToken;
+        zipResult.innerHTML = '';
+        if (!items.length) { updateSummary(); return; }
+        statusLine.textContent = '변환 중…';
+        statusLine.className = 'status-line';
+        zipBtn.disabled = true;
+
+        for (const it of items) {
+          if (token !== reprocessToken) return;
+          it.processing = true;
+          try {
+            const res = await convertItem(it);
+            if (token !== reprocessToken) return;
+            if (it.outUrl) URL.revokeObjectURL(it.outUrl);
+            it.blob = res.blob;
+            it.outUrl = URL.createObjectURL(res.blob);
+            it.outW = res.w;
+            it.outH = res.h;
+            it.outSize = res.blob.size;
+            it.outName = `${it.base}.${FORMAT_EXT[format]}`;
+            it.error = null;
+          } catch (err) {
+            if (token !== reprocessToken) return;
+            it.blob = null;
+            it.error = err && err.message ? err.message : '변환 실패';
+          }
+          it.processing = false;
+          updateItemRow(it);
+          updateSummary();
+        }
+        if (token !== reprocessToken) return;
+        const done = items.filter((it) => it.blob).length;
+        statusLine.textContent = done
+          ? `${done}장을 ${FORMAT_LABEL[format]}로 변환했습니다. 아래에서 개별 저장하거나 ZIP으로 한꺼번에 받으세요.`
+          : '변환된 이미지가 없습니다.';
+        statusLine.className = done ? 'status-line ok' : 'status-line';
+        zipBtn.disabled = done === 0;
+        updateSummary();
+      }
+
+      // ── 목록 렌더 ──────────────────────────────────
+      function renderList() {
+        const has = items.length > 0;
+        workspace.style.display = has ? 'flex' : 'none';
+        $('countChip').textContent = items.length;
+        imageList.innerHTML = items.map((it) => `
+          <div class="list-item" data-id="${it.id}">
+            <img class="thumb" src="${it.origUrl}" alt="" />
+            <div class="info">
+              <div class="name">${escapeHtml(it.name)}</div>
+              <div class="meta" data-role="meta">변환 중…</div>
+            </div>
+            <div class="dl-row">
+              <a class="btn small" data-role="dl" href="#" download>⬇ 저장</a>
+              <button type="button" class="icon-btn" data-act="remove" aria-label="목록에서 빼기">✕</button>
+            </div>
+          </div>
+        `).join('');
+        for (const it of items) updateItemRow(it);
+        updateSummary();
+      }
+
+      function updateItemRow(it) {
+        const row = imageList.querySelector(`.list-item[data-id="${it.id}"]`);
+        if (!row) return;
+        const meta = row.querySelector('[data-role="meta"]');
+        const dl = row.querySelector('[data-role="dl"]');
+        if (it.processing) {
+          meta.textContent = `${it.origW}×${it.origH} · ${fmtBytes(it.origSize)} → 변환 중…`;
+          dl.classList.add('hidden');
+          dl.style.display = 'none';
+          return;
+        }
+        if (it.error) {
+          meta.textContent = `오류: ${it.error}`;
+          dl.style.display = 'none';
+          return;
+        }
+        const pct = it.origSize > 0 ? ((it.origSize - it.outSize) / it.origSize) * 100 : 0;
+        const pctText = pct >= 0 ? `${pct.toFixed(1)}% 절감` : `${Math.abs(pct).toFixed(1)}% 증가`;
+        meta.innerHTML = `${it.origW}×${it.origH} · ${fmtBytes(it.origSize)} → <strong>${it.outW}×${it.outH} · ${fmtBytes(it.outSize)}</strong> <span class="badge-soft ${pct < 0 ? 'up' : ''}">${pctText}</span>`;
+        dl.href = it.outUrl;
+        dl.download = it.outName;
+        dl.style.display = '';
+      }
+
+      function updateSummary() {
+        const done = items.filter((it) => it.blob && !it.processing);
+        const before = items.reduce((s, it) => s + it.origSize, 0);
+        const after = done.reduce((s, it) => s + it.outSize, 0);
+        $('totalBefore').textContent = items.length ? fmtBytes(before) : '-';
+        $('totalAfter').textContent = done.length ? fmtBytes(after) : '-';
+        const badge = $('totalSaved');
+        if (done.length && before > 0) {
+          const pct = ((before - after) / before) * 100;
+          badge.textContent = pct >= 0 ? `총 ${pct.toFixed(1)}% 절감` : `총 ${Math.abs(pct).toFixed(1)}% 증가`;
+          badge.className = 'badge-soft' + (pct < 0 ? ' up' : '');
+        } else {
+          badge.textContent = '-';
+          badge.className = 'badge-soft';
+        }
+      }
+
+      imageList.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act="remove"]');
+        if (!btn) return;
+        const row = btn.closest('.list-item');
+        const idx = items.findIndex((it) => String(it.id) === row.dataset.id);
+        if (idx < 0) return;
+        const it = items[idx];
+        if (it.origUrl) URL.revokeObjectURL(it.origUrl);
+        if (it.outUrl) URL.revokeObjectURL(it.outUrl);
+        if (it.bitmap && it.bitmap.close) it.bitmap.close();
+        items.splice(idx, 1);
+        renderList();
+        updateSummary();
+        if (!items.length) { statusLine.textContent = ''; zipResult.innerHTML = ''; }
+      });
+
+      // ── ZIP 일괄 다운로드 ─────────────────────────
+      function uniqueName(name, used) {
+        if (!used.has(name)) { used.set(name, 1); return name; }
+        const n = used.get(name) + 1;
+        used.set(name, n);
+        const dot = name.lastIndexOf('.');
+        return dot > 0 ? `${name.slice(0, dot)}_${n}${name.slice(dot)}` : `${name}_${n}`;
+      }
+
+      zipBtn.addEventListener('click', async () => {
+        const done = items.filter((it) => it.blob);
+        if (!done.length) return;
+        if (!window.JSZip) {
+          statusLine.textContent = 'ZIP 라이브러리를 불러오지 못했습니다. 개별 저장 버튼을 이용해 주세요.';
+          statusLine.className = 'status-line';
+          return;
+        }
+        zipBtn.disabled = true;
+        statusLine.textContent = 'ZIP 파일을 만드는 중…';
+        statusLine.className = 'status-line';
+        try {
+          const zip = new JSZip();
+          const used = new Map();
+          for (const it of done) {
+            zip.file(uniqueName(it.outName, used), it.blob);
+          }
+          const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' });
+          const url = URL.createObjectURL(blob);
+          zipResult.innerHTML = '';
+          const a = document.createElement('a');
+          a.className = 'btn primary';
+          a.href = url;
+          a.download = `images_${FORMAT_EXT[format]}_${done.length}장.zip`;
+          a.textContent = `⬇ ZIP 저장 (${done.length}장 · ${fmtBytes(blob.size)})`;
+          zipResult.appendChild(a);
+          statusLine.textContent = `ZIP 파일이 준비되었습니다. (${done.length}장 · ${fmtBytes(blob.size)})`;
+          statusLine.className = 'status-line ok';
+        } catch (err) {
+          statusLine.textContent = 'ZIP을 만들지 못했습니다: ' + (err && err.message ? err.message : '알 수 없는 오류');
+          statusLine.className = 'status-line';
+        } finally {
+          zipBtn.disabled = false;
+        }
+      });
+
+      renderList();
+    })();
+  </script>
+</body>
+</html>

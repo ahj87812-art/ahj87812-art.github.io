@@ -12,11 +12,15 @@
 | --- | --- |
 | `index.html` | 메인 도구 — 개인정보 마스킹(블랙/모자이크), EXIF 삭제, JPG·PNG·WebP 변환·압축, 사용 안내, FAQ |
 | `codegen.html` | 보안코드·비밀번호 생성기 — 리만 제타 영점 시드 × Web Crypto (crypto.getRandomValues) |
+| `wage-calculator.html` | 2027년 최저시급·주휴수당·실수령액 계산기 — 10,700원 기준, 4대보험·소득세·3.3% 비교 |
+| `pdf-tools.html` | PDF 합치기·페이지 추출/삭제·용량 줄이기 (pdf-lib + pdf.js, 브라우저 로컬 처리) |
+| `image-converter.html` | 이미지 용량 줄이기·JPG/PNG/WebP 일괄 변환기 (Canvas + JSZip, EXIF 자동 제거) |
 | `about.html` | 사이트 소개 — 서버 없는 도구를 만든 이유, 로컬 처리 원리, 한계 |
 | `privacy.html` | 개인정보처리방침 — 전송·저장 없음, 쿠키, Google AdSense 광고 정책 |
 | `contact.html` | 문의 및 오류 제보 — GitHub Issues 안내 |
 | `404.html` | 404 안내 |
 | `assets/site.css` | 공통 스타일 |
+| `assets/vendor/` | 브라우저 로컬 처리용 라이브러리 (pdf-lib, pdf.js, JSZip) |
 | `robots.txt`, `sitemap.xml` | 검색엔진용 |
 | `ads.txt` | Google AdSense 게시자 인증 (`pub-8322791452555511`) |
 
