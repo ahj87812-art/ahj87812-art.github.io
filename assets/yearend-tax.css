@@ -1,0 +1,200 @@
+/* 2026년 귀속 연말정산 환급 계산기 전용 스타일 — site.css 위에 얹음 */
+.yt-stack { display: flex; flex-direction: column; gap: 14px; }
+.yt-card { display: flex; flex-direction: column; gap: 12px; }
+
+/* ── 안내 배너 ─────────────────────────────── */
+.yt-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+.yt-banner strong { color: inherit; }
+.yt-banner .ic { flex-shrink: 0; margin-top: 1px; }
+
+/* ── 섹션 제목 ─────────────────────────────── */
+.yt-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.yt-section-head h2 { font-size: 0.95rem; margin: 0; letter-spacing: -0.01em; }
+.yt-section-head .meta { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+
+/* ── 입력 필드 그리드 ──────────────────────── */
+.yt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.yt-grid.tight { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); }
+.field .lab-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.yt-rate {
+  display: inline-flex; align-items: center;
+  font-size: 0.66rem; font-weight: 800; letter-spacing: 0.01em;
+  padding: 1px 7px; border-radius: 999px; white-space: nowrap;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+}
+.yt-rate.r15 { background: var(--surface); color: var(--muted); }
+.yt-rate.r30 { background: var(--surface); color: var(--accent-text); border-color: var(--accent); }
+.yt-rate.r40 { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+.field input[type="number"] { font-family: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; font-weight: 700; }
+.field.disabled { opacity: 0.5; }
+.field .unit { font-size: 0.68rem; color: var(--muted); font-weight: 500; }
+
+/* ── 결과 히어로 (환급 영수증) ──────────────── */
+.yt-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 20px 18px 18px;
+  background: linear-gradient(135deg, #064e3b 0%, #047857 46%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 14px 34px rgba(5, 150, 105, 0.26);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.yt-hero::after {
+  content: '';
+  position: absolute;
+  right: -70px; bottom: -90px;
+  width: 240px; height: 240px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.09);
+  pointer-events: none;
+}
+.yt-hero::before {
+  content: '';
+  position: absolute;
+  right: 40px; top: -80px;
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+}
+.yt-hero .kicker {
+  position: relative; z-index: 1;
+  font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em;
+  opacity: 0.86;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.yt-hero .amount {
+  position: relative; z-index: 1;
+  font-family: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.9rem, 7vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  word-break: break-all;
+}
+.yt-hero .amount small { font-size: 0.5em; font-weight: 700; margin-left: 3px; letter-spacing: 0; }
+.yt-hero .sub {
+  position: relative; z-index: 1;
+  font-size: 0.8rem; opacity: 0.92; line-height: 1.5;
+}
+.yt-hero .chips { position: relative; z-index: 1; margin-top: 6px; }
+.yt-hero .chip { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.22); color: #ffffff; }
+.yt-hero .chip strong { color: #ffffff; }
+
+/* ── 통계 카드 ─────────────────────────────── */
+.yt-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.yt-stat {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 11px 13px;
+  display: flex; flex-direction: column; gap: 3px;
+  min-width: 0;
+}
+.yt-stat .label { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+.yt-stat .value {
+  font-size: 1.16rem; font-weight: 800; letter-spacing: -0.02em;
+  font-family: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums; word-break: break-all;
+}
+.yt-stat .meta { font-size: 0.7rem; color: var(--muted); line-height: 1.45; }
+
+/* ── 25% 문턱 진행바 ───────────────────────── */
+.yt-progress-box { display: flex; flex-direction: column; gap: 6px; }
+.yt-progress-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); }
+.yt-progress-top strong { color: var(--text); }
+.yt-bar { height: 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); overflow: hidden; }
+.yt-bar > i { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #34d399); transition: width 0.25s ease; }
+.yt-bar.over > i { background: linear-gradient(90deg, var(--accent), #059669); }
+
+/* ── 비교 카드 (신용카드 vs 체크카드) ───────── */
+.yt-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.yt-option {
+  position: relative;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 14px;
+  padding: 13px 14px;
+  display: flex; flex-direction: column; gap: 4px;
+  min-width: 0;
+  transition: border-color 0.15s, background 0.15s;
+}
+.yt-option .opt-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.yt-option .opt-name { font-size: 0.82rem; font-weight: 800; }
+.yt-option .opt-rate { font-size: 0.68rem; color: var(--muted); font-weight: 700; }
+.yt-option .opt-delta {
+  font-family: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; word-break: break-all;
+}
+.yt-option .opt-meta { font-size: 0.72rem; color: var(--muted); line-height: 1.5; }
+.yt-option .win-badge {
+  display: none;
+  align-self: flex-start;
+  font-size: 0.68rem; font-weight: 800;
+  padding: 2px 8px; border-radius: 999px;
+  background: var(--accent); color: #ffffff;
+}
+.yt-option.win { border-color: var(--accent); background: var(--accent-soft); }
+.yt-option.win .win-badge { display: inline-flex; }
+.yt-option.tie .win-badge { display: inline-flex; background: var(--muted); }
+.yt-option.win .opt-delta { color: var(--accent-text); }
+.yt-compare-note { font-size: 0.78rem; color: var(--muted); line-height: 1.55; }
+.yt-compare-note strong { color: var(--text); }
+
+/* ── 내역 테이블 ───────────────────────────── */
+.yt-receipt {
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  padding: 12px 14px 6px;
+  background: var(--surface-2);
+}
+.yt-receipt .breakdown td.num, .yt-receipt .breakdown th.num { text-align: right; }
+.yt-receipt .breakdown td.mid { color: var(--muted); }
+.yt-receipt tr.sub td { color: var(--muted); font-weight: 600; }
+.yt-receipt tr.total td { font-weight: 800; border-top: 1px solid var(--border); }
+.yt-receipt tr.total td:last-child { color: var(--accent-text); }
+.yt-receipt tr.zero td { opacity: 0.55; }
+
+/* ── 복사 버튼 줄 ──────────────────────────── */
+.yt-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.yt-actions .btn.primary { width: auto; flex: 1 1 180px; padding: 11px 16px; font-size: 0.9rem; }
+.yt-actions .status-line { flex: 1 1 140px; }
+
+/* ── 토글 줄 ───────────────────────────────── */
+.yt-toggles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+.yt-subfield { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border); }
+.yt-subfield[hidden] { display: none; }
+
+/* ── 다크 모드 보정 ────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  .yt-hero { background: linear-gradient(135deg, #022c22 0%, #065f46 52%, #059669 100%); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); }
+  .yt-rate.r40 { color: #052e1d; }
+  .yt-option.win .win-badge { color: #052e1d; }
+}
+html[lang="en"] .yt-hero .kicker { letter-spacing: 0.04em; }
+
+@media (max-width: 560px) {
+  .yt-hero { padding: 18px 15px 16px; }
+  .yt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .yt-grid.tight { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .yt-stat .value { font-size: 1.04rem; }
+  .yt-option .opt-delta { font-size: 1.2rem; }
+}
+@media (max-width: 360px) {
+  .yt-grid, .yt-grid.tight { grid-template-columns: 1fr; }
+}
