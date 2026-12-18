@@ -1,5 +1,6 @@
 /* 2027 실업급여·퇴직금 계산기 전용 스타일 — site.css 위에 얹음 (한국어/영어 공용) */
 .su-stack { display: flex; flex-direction: column; gap: 14px; }
+.su-stack [hidden] { display: none !important; }
 .su-card { display: flex; flex-direction: column; gap: 12px; }
 
 /* ── 바로가기 탭 ───────────────────────────── */
