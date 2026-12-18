@@ -1,0 +1,219 @@
+/* 2027 실업급여·퇴직금 계산기 전용 스타일 — site.css 위에 얹음 (한국어/영어 공용) */
+.su-stack { display: flex; flex-direction: column; gap: 14px; }
+.su-card { display: flex; flex-direction: column; gap: 12px; }
+
+/* ── 바로가기 탭 ───────────────────────────── */
+.su-tabs {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  position: sticky; top: 6px; z-index: 5;
+  padding: 6px; border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.su-tabs a {
+  flex: 1 1 140px; text-align: center; text-decoration: none;
+  font-size: 0.82rem; font-weight: 800; letter-spacing: -0.01em;
+  padding: 9px 10px; border-radius: 10px;
+  color: var(--muted); background: transparent;
+  transition: background 0.15s, color 0.15s;
+}
+.su-tabs a:hover { color: var(--text); background: var(--surface-2); }
+.su-tabs a:nth-child(1) { color: var(--accent-text); background: var(--accent-soft); }
+.su-tabs a:nth-child(2) { color: #92400e; background: rgba(251, 191, 36, 0.16); }
+@media (prefers-color-scheme: dark) {
+  .su-tabs a:nth-child(2) { color: #fcd34d; background: rgba(251, 191, 36, 0.12); }
+}
+
+/* ── 안내 배너 ─────────────────────────────── */
+.su-banner {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--accent-soft); color: var(--accent-text);
+  border-radius: 12px; padding: 11px 13px;
+  font-size: 0.8rem; line-height: 1.55;
+}
+.su-banner.gold { background: rgba(251, 191, 36, 0.14); color: #92400e; }
+.su-banner strong { color: inherit; }
+.su-banner .ic { flex-shrink: 0; margin-top: 1px; }
+@media (prefers-color-scheme: dark) {
+  .su-banner.gold { background: rgba(251, 191, 36, 0.12); color: #fcd34d; }
+}
+
+/* ── 섹션 제목 ─────────────────────────────── */
+.su-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.su-section-head h2 { font-size: 1rem; margin: 0; letter-spacing: -0.015em; }
+.su-section-head .meta { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+.su-sub-head { font-size: 0.82rem; font-weight: 800; margin: 2px 0 0; color: var(--text); }
+
+/* ── 입력 그리드 ───────────────────────────── */
+.su-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.su-grid.tight { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); }
+.su-grid.two { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.field .unit { font-size: 0.68rem; color: var(--muted); font-weight: 500; }
+.field input[type="number"], .field input[type="date"] {
+  font-family: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums; font-weight: 700;
+}
+.field input[type="date"] {
+  width: 100%; padding: 7px 9px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-size: 0.88rem; color-scheme: light dark;
+}
+.field input[type="number"]::-webkit-outer-spin-button,
+.field input[type="number"]::-webkit-inner-spin-button { margin-left: 2px; }
+.field .hint { font-size: 0.68rem; color: var(--muted); line-height: 1.45; }
+.field.disabled { opacity: 0.5; }
+.su-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 0.66rem; font-weight: 800; letter-spacing: 0.01em;
+  padding: 1px 7px; border-radius: 999px; white-space: nowrap;
+  background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+}
+.su-pill.gold { background: rgba(251, 191, 36, 0.18); color: #92400e; border-color: rgba(217, 119, 6, 0.35); }
+@media (prefers-color-scheme: dark) {
+  .su-pill.gold { color: #fcd34d; }
+}
+.su-hidden { display: none !important; }
+
+/* ── 결과 히어로 ───────────────────────────── */
+.su-hero {
+  position: relative; overflow: hidden;
+  border-radius: 20px; padding: 22px 19px 19px;
+  background:
+    radial-gradient(120% 150% at 100% 0%, rgba(52, 211, 153, 0.34) 0%, transparent 55%),
+    radial-gradient(90% 120% at 0% 100%, rgba(16, 185, 129, 0.24) 0%, transparent 60%),
+    linear-gradient(135deg, #03201e 0%, #064e3b 50%, #047857 100%);
+  color: #ffffff;
+  box-shadow: 0 16px 38px rgba(4, 78, 59, 0.28);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.su-hero.gold {
+  background:
+    radial-gradient(120% 150% at 100% 0%, rgba(251, 191, 36, 0.30) 0%, transparent 55%),
+    radial-gradient(90% 120% at 0% 100%, rgba(16, 185, 129, 0.22) 0%, transparent 60%),
+    linear-gradient(135deg, #10201d 0%, #0b3b32 52%, #065f46 100%);
+}
+.su-hero::after {
+  content: ''; position: absolute; right: -70px; bottom: -90px;
+  width: 240px; height: 240px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08); pointer-events: none;
+}
+.su-hero::before {
+  content: ''; position: absolute; right: 46px; top: -84px;
+  width: 160px; height: 160px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06); pointer-events: none;
+}
+.su-hero .kicker {
+  position: relative; z-index: 1;
+  font-size: 0.73rem; font-weight: 800; letter-spacing: 0.07em;
+  color: #fcd34d; display: inline-flex; align-items: center; gap: 6px;
+}
+.su-hero .amount {
+  position: relative; z-index: 1;
+  font-family: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2rem, 7.4vw, 2.75rem);
+  font-weight: 800; letter-spacing: -0.035em; line-height: 1.12;
+  word-break: break-all;
+}
+.su-hero .amount small { font-size: 0.46em; font-weight: 700; margin-left: 4px; letter-spacing: 0; }
+.su-hero .sub { position: relative; z-index: 1; font-size: 0.8rem; opacity: 0.92; line-height: 1.5; }
+.su-hero .chips { position: relative; z-index: 1; margin-top: 7px; display: flex; flex-wrap: wrap; gap: 6px; }
+.su-hero .chip {
+  font-size: 0.7rem; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.13); border: 1px solid rgba(255, 255, 255, 0.2); color: #ffffff;
+}
+.su-hero .chip strong { color: #ffffff; }
+.su-hero .chip.warnchip { background: rgba(251, 191, 36, 0.24); border-color: rgba(251, 191, 36, 0.5); color: #fef3c7; }
+
+/* ── 통계 카드 ─────────────────────────────── */
+.su-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.su-stat {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 14px; padding: 11px 13px;
+  display: flex; flex-direction: column; gap: 3px; min-width: 0;
+}
+.su-stat .label { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+.su-stat .value {
+  font-size: 1.16rem; font-weight: 800; letter-spacing: -0.02em;
+  font-family: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums; word-break: break-all;
+}
+.su-stat .meta { font-size: 0.7rem; color: var(--muted); line-height: 1.45; }
+
+/* ── 안내·경고 박스 ────────────────────────── */
+.su-notice {
+  border-radius: 14px; padding: 12px 14px;
+  border: 1px solid var(--border); background: var(--surface-2);
+  font-size: 0.78rem; line-height: 1.6; color: var(--muted);
+}
+.su-notice strong { color: var(--text); }
+.su-notice.gold { border-color: rgba(217, 119, 6, 0.4); background: rgba(251, 191, 36, 0.1); color: #78350f; }
+.su-notice.gold strong { color: #78350f; }
+@media (prefers-color-scheme: dark) {
+  .su-notice.gold { color: #fde68a; border-color: rgba(251, 191, 36, 0.35); background: rgba(251, 191, 36, 0.08); }
+  .su-notice.gold strong { color: #fde68a; }
+}
+.su-warn {
+  border-radius: 14px; padding: 12px 14px;
+  border: 1px solid rgba(220, 38, 38, 0.4); background: rgba(220, 38, 38, 0.08);
+  color: #991b1b; font-size: 0.78rem; line-height: 1.55;
+}
+.su-warn strong { color: #7f1d1d; }
+@media (prefers-color-scheme: dark) {
+  .su-warn { color: #fca5a5; border-color: rgba(248, 113, 113, 0.35); background: rgba(220, 38, 38, 0.12); }
+  .su-warn strong { color: #fecaca; }
+}
+.su-warn[hidden] { display: none; }
+
+/* ── 내역 영수증 ───────────────────────────── */
+.su-receipt {
+  border: 1px dashed var(--border); border-radius: 14px;
+  padding: 12px 14px 6px; background: var(--surface-2);
+}
+.su-receipt .breakdown td.num, .su-receipt .breakdown th.num { text-align: right; }
+.su-receipt .breakdown th { font-size: 0.72rem; }
+.su-receipt .breakdown td { font-size: 0.8rem; }
+.su-receipt tr.sub td { color: var(--muted); font-weight: 600; }
+.su-receipt tr.key td { font-weight: 800; background: var(--accent-soft); }
+.su-receipt tr.key td:last-child { color: var(--accent-text); }
+.su-receipt tr.total td { font-weight: 800; border-top: 1px solid var(--border); }
+.su-receipt tr.total td:last-child { color: var(--accent-text); font-size: 0.92rem; }
+.su-receipt tr.zero td { opacity: 0.55; }
+.su-receipt .label-note { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 500; margin-top: 1px; }
+
+/* ── 버튼 줄 ───────────────────────────────── */
+.su-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.su-actions .btn.primary { width: auto; flex: 1 1 180px; padding: 11px 16px; font-size: 0.9rem; }
+.su-actions .status-line { flex: 1 1 140px; }
+
+/* ── 소정급여일수 표 강조 ──────────────────── */
+.data-table td.su-hl { background: var(--accent-soft); color: var(--accent-text); font-weight: 800; }
+.data-table td.su-hl:first-child { color: var(--accent-text); }
+.data-table th.su-hl-col { color: var(--accent-text); font-weight: 800; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll .data-table { min-width: 520px; }
+
+/* ── 프로즈 표·목록 보정 ───────────────────── */
+.prose .data-table { margin-top: 8px; }
+.prose .su-callout {
+  border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 0 12px 12px 0;
+  background: var(--surface-2); font-size: 0.86rem; line-height: 1.65;
+}
+
+/* ── 다크 모드 ─────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  .su-hero { box-shadow: 0 16px 38px rgba(0, 0, 0, 0.5); }
+}
+
+@media (max-width: 560px) {
+  .su-hero { padding: 19px 15px 16px; }
+  .su-grid, .su-grid.tight { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .su-stat .value { font-size: 1.04rem; }
+  .su-tabs { top: 4px; }
+  .su-tabs a { font-size: 0.78rem; padding: 8px 8px; }
+}
+@media (max-width: 360px) {
+  .su-grid, .su-grid.tight, .su-grid.two { grid-template-columns: 1fr; }
+}

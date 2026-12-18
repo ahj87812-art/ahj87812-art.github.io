@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <!-- Google Analytics 4 (gtag.js) — measurement ID: G-HGKHHLEKV3 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HGKHHLEKV3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HGKHHLEKV3');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027 Korea Severance Pay &amp; Unemployment Benefit Calculator — 68,480 KRW Floor, 10,700 KRW Minimum Wage</title>
+  <meta name="description" content="English calculator for employees leaving a Korean job in 2026–2027: unemployment benefit (job-search allowance) with the 2027 minimum wage of 10,700 KRW, the 68,480 KRW daily floor (8 h), the 68,100 KRW current cap inversion and the pending ~70,534 KRW cap reform, 120–270 benefit days, estimated monthly and total payout, plus Korean severance pay (3-month average wage, bonus and unused leave pay at 3/12). Everything is calculated in your browser." />
+  <meta name="keywords" content="Korea severance pay calculator 2027, Korea unemployment benefit calculator, 실업급여 2027 English, 68,480 KRW unemployment floor, 10,700 KRW minimum wage 2027, Korean severance pay formula, job-search allowance Korea, 고용보험 구직급여" />
+  <link rel="canonical" href="https://ahj87812-art.github.io/en/severance-unemployment.html" />
+  <link rel="alternate" hreflang="ko" href="https://ahj87812-art.github.io/severance-unemployment.html" />
+  <link rel="alternate" hreflang="en" href="https://ahj87812-art.github.io/en/severance-unemployment.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ahj87812-art.github.io/severance-unemployment.html" />
+  <meta name="theme-color" content="#059669" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ansim Garim" />
+  <meta property="og:title" content="2027 Korea Severance Pay &amp; Unemployment Benefit Calculator (KRW)" />
+  <meta property="og:description" content="Korean 2027 rules: 68,480 KRW daily unemployment floor, the 68,100 KRW cap inversion, 120–270 benefit days, and severance pay (3-month average wage, bonus 3/12)." />
+  <meta property="og:url" content="https://ahj87812-art.github.io/en/severance-unemployment.html" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <link rel="stylesheet" href="../assets/severance-unemployment.css?v=1" />
+
+  <!-- Google AdSense auto ads — publisher ID: ca-pub-8322791452555511
+       (The .ad-slot containers keep a fixed height so ad loading causes no CLS.) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8322791452555511" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "2027 Korea Severance Pay & Unemployment Benefit Calculator",
+        "url": "https://ahj87812-art.github.io/en/severance-unemployment.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any modern web browser (Windows, macOS, Android, iOS)",
+        "inLanguage": "en",
+        "description": "Free calculator applying Korean law for people leaving a Korean job in 2026–2027: unemployment benefit (job-search allowance) with the 68,480 KRW floor from the 10,700 KRW minimum wage, the current cap inversion and pending reform, statutory benefit days (120–270) and estimated payout; and severance pay (daily average wage × 30 × days of service ÷ 365).",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+        "featureList": [
+          "Korean unemployment benefit (job-search allowance) for 2027 job-leavers",
+          "2027 daily floor of 68,480 KRW (8 h) from minimum wage 10,700 KRW × 80%",
+          "Current 68,100 KRW cap inversion and the pre-announced cap-indexation reform (≈70,534 KRW)",
+          "Statutory benefit days 120–270 by age and insured period",
+          "Severance pay under Korean law (3-month average wage, bonus and leave pay at 3/12)",
+          "100% in-browser calculation (nothing uploaded)"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the 2027 Korean unemployment benefit floor?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Korea's 2027 minimum wage is 10,700 KRW per hour (Ministry of Employment and Labor Notice No. 2026-60, 5 August 2026). The daily floor is minimum wage × contracted hours per day × 80%, so for an 8-hour day it is 68,480 KRW — 2,432 KRW more than the 2026 floor of 66,048 KRW. For a shorter contracted day the floor is proportional (for example, 51,360 KRW for 6 hours). The minimum wage in force on the date of leaving applies." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the 2027 unemployment benefit cap, and what happens when the cap is lower than the floor?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Under the current Enforcement Decree of the Employment Insurance Act, the daily cap is 68,100 KRW (60% of the 113,500 KRW base daily wage cap). That is 380 KRW below the 2027 floor of 68,480 KRW. Article 46(2) of the Employment Insurance Act says that when the calculated amount is below the floor, the floor is paid. So unless the decree is amended, a full-time 8-hour worker leaving in 2027 receives 68,480 KRW per day regardless of salary. The government pre-announced on 22 September 2026 a decree indexing the cap to 103% of the floor — about 70,534 KRW (about 70,568 KRW under the announced formula, minimum wage × 8 h × 1.374 × 60%). As of 18 December 2026 it had not been promulgated. Confirm the final amount with the Employment Center (1350) or Work24." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it matter whether I left in 2026 or 2027?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The daily amount depends on the date of leaving (the day after the employment ends), not the date of application. If your employment ended on or before 31 December 2026, the 2026 amounts apply (floor 66,048 KRW, cap 68,100 KRW). If it ended on or after 1 January 2027, the 2027 floor of 68,480 KRW applies." }
+          },
+          {
+            "@type": "Question",
+            "name": "How is Korean severance pay calculated?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Severance pay = daily average wage × 30 days × (days of continuous service ÷ 365). The daily average wage is total wages for the 3 calendar months before leaving (usually 89–92 days) divided by the number of calendar days in that period. Annual bonus and unused annual leave pay paid in the last 12 months are added at 3/12 each. If the average wage is lower than the ordinary hourly/daily wage, the ordinary wage is used." }
+          },
+          {
+            "@type": "Question",
+            "name": "Are bonuses and unused leave pay included in severance pay?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes, at 3/12 of the last 12 months. For example, a 4,000,000 KRW annual bonus adds 1,000,000 KRW and 300,000 KRW of unused leave pay adds 75,000 KRW to the 3-month wage total. Leave pay that only becomes due because of the termination itself is not included." }
+          },
+          {
+            "@type": "Question",
+            "name": "Who is entitled to severance pay in Korea?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Employees with at least one year of continuous service who work an average of 15 hours or more per week over 4 weeks. Part-time and fixed-term workers qualify if they meet those conditions, and workplaces with fewer than 5 employees are also covered. Employees under one year, or under 15 hours a week on average, are not entitled." }
+          },
+          {
+            "@type": "Question",
+            "name": "When is severance pay paid and how is it taxed?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The employer must pay severance pay within 14 days of the termination date. The calculator shows the amount before tax; severance income tax and local income tax are withheld when paid. Severance pay can be transferred to an IRP (individual retirement pension) account, and whether tax is ultimately paid depends on when it is transferred or withdrawn." }
+          },
+          {
+            "@type": "Question",
+            "name": "How many days of unemployment benefit can I receive?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Statutory benefit days depend on your age on the date of leaving and your insured period: under age 50 — under 1 year 120, 1–3 years 150, 3–5 years 180, 5–10 years 210, 10+ years 240 days; age 50+ or disability — 120, 180, 210, 240, 270 days. You must meet the eligibility conditions (at least 180 insured days in the 18 months before leaving, involuntary separation, etc.) and claim within 12 months from the day after leaving. A 7-day waiting period applies, and benefits are paid for days on which you are recognised as job-seeking." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <div class="shield" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Ansim Garim</h1>
+          <p class="sub">2027 Korea Severance &amp; Unemployment Calculator</p>
+        </div>
+      </a>
+      <div class="header-tools">
+        <div class="badge"><span class="dot"></span>0% uploaded · runs on your device</div>
+        <div class="lang-switch" aria-label="Language">
+          <a href="../severance-unemployment.html" hreflang="ko" lang="ko">KO</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="severance-unemployment.html" aria-current="true" hreflang="en" lang="en">EN</a>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Tools">
+      <a href="./">Mask &amp; redact</a>
+      <a href="codegen.html">Password generator</a>
+      <a href="pdf-tools.html">PDF tools</a>
+      <a href="image-converter.html">Image converter</a>
+      <a href="yearend-tax.html">Year-end tax refund</a>
+      <a href="severance-unemployment.html" aria-current="page">Severance &amp; unemployment</a>
+      <a href="paradox-game.html">Paradox challenge</a>
+      <a href="merge-game.html">🍉 Fruit merge</a>
+    </nav>
+    <div class="nav-sub" aria-label="Site">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- Ad slot A: above the tool (ins tag goes here after approval; fixed height prevents CLS) -->
+    <div class="ad-slot" data-ad-slot="severance-top">
+      <!--
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8322791452555511" data-ad-slot="ACTUAL_AD_UNIT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <main class="su-stack" id="su-calc">
+      <div class="su-tabs" aria-label="Jump to calculator">
+        <a href="#sv-section">① Severance pay</a>
+        <a href="#ul-section">② 2027 Unemployment benefit</a>
+      </div>
+
+      <!-- ══════════ ① SEVERANCE ══════════ -->
+      <section class="card su-card" id="sv-section" aria-label="Severance pay calculator">
+        <div class="su-banner">
+          <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg>
+          <span><strong>Korean severance pay = daily average wage × 30 days × (days of service ÷ 365)</strong> — the 3-month wage total plus 3/12 of the last 12 months' bonus and unused leave pay, divided by the calendar days in the 3-month period. All amounts are <strong>gross (before tax), in KRW</strong>.</span>
+        </div>
+
+        <div class="su-section-head">
+          <h2>① Severance pay</h2>
+          <span class="meta">Act on the Guarantee of Employees’ Retirement Benefits, Art. 8</span>
+        </div>
+
+        <div class="field" style="background:transparent;padding:0;">
+          <label>How to enter your service period</label>
+          <div class="seg" id="svModeSeg" role="group" aria-label="How to enter your service period">
+            <button type="button" data-mode="dates" class="active" aria-pressed="true">Join date &amp; leaving date</button>
+            <button type="button" data-mode="days" aria-pressed="false">Enter days of service</button>
+          </div>
+        </div>
+
+        <div class="su-grid two" id="svDateFields">
+          <div class="field">
+            <label for="svStart">Joining date</label>
+            <input type="date" id="svStart" value="2020-03-01" />
+          </div>
+          <div class="field">
+            <label for="svEnd">Leaving date <span class="unit">day after last working day</span></label>
+            <input type="date" id="svEnd" value="2027-02-28" />
+          </div>
+        </div>
+        <div class="su-grid tight su-hidden" id="svDaysWrap">
+          <div class="field">
+            <label for="svDaysInput">Days of service <span class="unit">days</span></label>
+            <input type="number" id="svDaysInput" inputmode="numeric" min="0" step="1" value="2555" />
+          </div>
+        </div>
+
+        <div class="su-grid tight">
+          <div class="field">
+            <label for="svDays3m">Days in the 3-month period <span class="unit">days</span></label>
+            <input type="number" id="svDays3m" inputmode="numeric" min="1" max="366" step="1" value="92" />
+            <span class="hint" id="svDays3mHint">Auto-filled from the 3 calendar months before your leaving date (default 92 days). You can edit it.</span>
+          </div>
+          <div class="field">
+            <label for="svMonthly">Gross monthly salary <span class="unit">3-month average · KRW</span></label>
+            <input type="number" id="svMonthly" inputmode="numeric" min="0" step="100000" value="3000000" />
+          </div>
+          <div class="field">
+            <div class="lab-row" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <label for="svBonus" style="margin:0;">Bonus, last 12 months <span class="unit">KRW</span></label>
+              <span class="su-pill gold">× 3/12</span>
+            </div>
+            <input type="number" id="svBonus" inputmode="numeric" min="0" step="100000" value="3000000" />
+          </div>
+          <div class="field">
+            <div class="lab-row" style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <label for="svLeave" style="margin:0;">Unused leave pay, last 12 months <span class="unit">KRW</span></label>
+              <span class="su-pill gold">× 3/12</span>
+            </div>
+            <input type="number" id="svLeave" inputmode="numeric" min="0" step="10000" value="300000" />
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>Included</strong>: base salary and fixed allowances, regular bonus paid in the last 12 months × 3/12, unused annual leave pay paid for the previous year × 3/12.
+          <strong>Excluded</strong>: expense reimbursements, leave pay that only arises on termination, and periods excluded by law (parental leave, industrial accident leave, etc.).
+          If the average wage is lower than the ordinary wage, the ordinary wage is used.
+        </div>
+      </section>
+
+      <section class="card su-card" aria-label="Severance pay result" aria-live="polite">
+        <div class="su-hero">
+          <span class="kicker">Estimated severance pay · before tax</span>
+          <span class="amount" id="svHeroAmount">—</span>
+          <span class="sub" id="svHeroSub"></span>
+          <div class="chips">
+            <span class="chip" id="svHeroChip1">-</span>
+            <span class="chip" id="svHeroChip2">-</span>
+          </div>
+        </div>
+
+        <div class="su-warn" id="svWarn" hidden></div>
+
+        <div class="su-stats">
+          <div class="su-stat">
+            <span class="label">Daily average wage</span>
+            <span class="value" id="svStatAvg">-</span>
+            <span class="meta" id="svStatAvgMeta">-</span>
+          </div>
+          <div class="su-stat">
+            <span class="label">Total wages, 3 months</span>
+            <span class="value" id="svStatWage">-</span>
+            <span class="meta" id="svStatWageMeta">-</span>
+          </div>
+          <div class="su-stat">
+            <span class="label">Days of service</span>
+            <span class="value" id="svStatDays">-</span>
+            <span class="meta" id="svStatDaysMeta">-</span>
+          </div>
+          <div class="su-stat">
+            <span class="label">Multiple of salary</span>
+            <span class="value" id="svStatMultiple">-</span>
+            <span class="meta" id="svStatMultipleMeta">-</span>
+          </div>
+        </div>
+
+        <div class="su-receipt">
+          <table class="breakdown" aria-label="Severance pay breakdown">
+            <thead>
+              <tr><th>Item</th><th class="num">Amount</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>3 months of salary <span class="label-note">monthly salary × 3</span></td><td class="num" id="svBdThree">-</td></tr>
+              <tr id="svBdBonusRow"><td>Annual bonus added <span class="label-note">last 12 months × 3/12</span></td><td class="num" id="svBdBonus">-</td></tr>
+              <tr id="svBdLeaveRow"><td>Unused leave pay added <span class="label-note">last 12 months × 3/12</span></td><td class="num" id="svBdLeave">-</td></tr>
+              <tr class="sub"><td>Total wages, 3 months</td><td class="num" id="svBdTotal">-</td></tr>
+              <tr><td id="svBdAvgLabel">Daily average wage <span class="label-note">3-month total ÷ 92 days</span></td><td class="num" id="svBdAvg">-</td></tr>
+              <tr><td>30 days of average wage <span class="label-note">daily average × 30</span></td><td class="num" id="svBd30">-</td></tr>
+              <tr class="total"><td id="svBdAmountLabel">Estimated severance pay (before tax) <span class="label-note">× (2,555 days ÷ 365)</span></td><td class="num" id="svBdAmount">-</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="su-actions">
+          <button type="button" class="btn primary" id="svCopyBtn">📋 Copy severance result</button>
+          <span class="status-line" id="svCopyMsg" role="status"></span>
+        </div>
+      </section>
+
+      <!-- ══════════ ② UNEMPLOYMENT BENEFIT ══════════ -->
+      <section class="card su-card" id="ul-section" aria-label="2027 unemployment benefit calculator">
+        <div class="su-banner gold">
+          <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span><strong>2027 Korean minimum wage: 10,700 KRW/hour</strong> (MOEL Notice No. 2026-60, 5 Aug 2026) — the daily floor for 8 hours is <strong>68,480 KRW</strong>, for jobs ending on or after 1 Jan 2027. The current cap of 68,100 KRW is 380 KRW <strong>below the floor</strong> (an inversion).</span>
+        </div>
+
+        <div class="su-section-head">
+          <h2>② 2027 Unemployment benefit (job-search allowance)</h2>
+          <span class="meta">By leaving date · Employment Insurance Act Art. 45, 46, 50</span>
+        </div>
+
+        <div class="su-grid two">
+          <div class="field">
+            <label>Year of leaving</label>
+            <div class="seg" id="ulYearSeg" role="group" aria-label="Year of leaving">
+              <button type="button" data-year="2027" class="active" aria-pressed="true">Leaving in 2027</button>
+              <button type="button" data-year="2026" aria-pressed="false">Leaving in 2026</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Age · disability</label>
+            <div class="seg" id="ulAgeSeg" role="group" aria-label="Age and disability">
+              <button type="button" data-age="under" class="active" aria-pressed="true">Under 50</button>
+              <button type="button" data-age="over" aria-pressed="false">50+ · disability</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="su-grid tight">
+          <div class="field">
+            <label for="ulInsured">Insured period (employment insurance)</label>
+            <select id="ulInsured">
+              <option value="0">Under 1 year</option>
+              <option value="1">1 – under 3 years</option>
+              <option value="2">3 – under 5 years</option>
+              <option value="3" selected>5 – under 10 years</option>
+              <option value="4">10 years or more</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ulHours">Contracted hours per day <span class="unit">hours (default 8)</span></label>
+            <input type="number" id="ulHours" inputmode="numeric" min="1" max="8" step="1" value="8" />
+          </div>
+          <div class="field">
+            <label for="ulMonthly">Monthly salary before leaving <span class="unit">3-month avg · gross · KRW</span></label>
+            <input type="number" id="ulMonthly" inputmode="numeric" min="0" step="100000" value="3000000" />
+          </div>
+        </div>
+
+        <div class="field" id="ulCapWrap">
+          <label>2027 cap assumption <span class="unit">not promulgated as of 18 Dec 2026</span></label>
+          <div class="seg" id="ulCapSeg" role="group" aria-label="2027 cap assumption">
+            <button type="button" data-cap="current" class="active" aria-pressed="true">Current decree (cap 68,100)</button>
+            <button type="button" data-cap="reform" aria-pressed="false">Reform estimate (cap ≈ 70,534)</button>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>Daily benefit</strong> = 60% of the 3-month average daily wage (here monthly salary × 3 ÷ 92 days), kept between the <strong>floor</strong> (minimum wage × contracted hours per day × 80%) and the <strong>cap</strong>.
+          You must meet eligibility conditions — at least 180 insured days in the 18 months before leaving, involuntary separation, active job search — and claim within 12 months from the day after leaving.
+        </div>
+      </section>
+
+      <section class="card su-card" aria-label="Unemployment benefit result" aria-live="polite">
+        <div class="su-hero gold">
+          <span class="kicker" id="ulHeroKicker">Estimated total unemployment benefit · 2027 job-leaver rules</span>
+          <span class="amount" id="ulHeroAmount">—</span>
+          <span class="sub" id="ulHeroSub"></span>
+          <div class="chips">
+            <span class="chip" id="ulHeroChip1">-</span>
+            <span class="chip" id="ulHeroChip2">-</span>
+          </div>
+        </div>
+
+        <div class="su-notice gold" id="ulNotice"></div>
+
+        <div class="su-stats">
+          <div class="su-stat">
+            <span class="label">Daily benefit</span>
+            <span class="value" id="ulStatDaily">-</span>
+            <span class="meta" id="ulStatDailyMeta">-</span>
+          </div>
+          <div class="su-stat">
+            <span class="label">Estimated monthly benefit</span>
+            <span class="value" id="ulStatMonthly">-</span>
+            <span class="meta" id="ulStatMonthlyMeta">-</span>
+          </div>
+          <div class="su-stat">
+            <span class="label">Benefit days</span>
+            <span class="value" id="ulStatDays">-</span>
+            <span class="meta" id="ulStatDaysMeta">-</span>
+          </div>
+          <div class="su-stat">
+            <span class="label">60% of average wage</span>
+            <span class="value" id="ulStatSixty">-</span>
+            <span class="meta" id="ulStatSixtyMeta">-</span>
+          </div>
+        </div>
+
+        <div class="su-receipt">
+          <table class="breakdown" aria-label="Unemployment benefit breakdown">
+            <thead>
+              <tr><th>Item</th><th class="num">Amount</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Average monthly salary (gross)</td><td class="num" id="ulBdMonthly">-</td></tr>
+              <tr class="sub"><td>Wages, 3 months <span class="label-note">monthly salary × 3</span></td><td class="num" id="ulBdThree">-</td></tr>
+              <tr><td>Daily average wage <span class="label-note">3 months ÷ 92 days</span></td><td class="num" id="ulBdAvg">-</td></tr>
+              <tr><td>60% of average wage <span class="label-note">base daily benefit</span></td><td class="num" id="ulBdSixty">-</td></tr>
+              <tr class="sub"><td id="ulBdLowerLabel">Lower limit</td><td class="num" id="ulBdLower">-</td></tr>
+              <tr class="sub" id="ulBdUpperRow"><td id="ulBdUpperLabel">Upper limit</td><td class="num" id="ulBdUpper">-</td></tr>
+              <tr class="key"><td>Daily benefit applied <span class="label-note" id="ulBdDailyNote"></span></td><td class="num" id="ulBdDaily">-</td></tr>
+              <tr><td>Estimated monthly benefit <span class="label-note">daily × 30 days</span></td><td class="num" id="ulBdMonthly30">-</td></tr>
+              <tr class="total"><td id="ulBdTotalLabel">Estimated total benefit</td><td class="num" id="ulBdTotal">-</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="su-actions">
+          <button type="button" class="btn primary" id="ulCopyBtn">📋 Copy benefit result</button>
+          <span class="status-line" id="ulCopyMsg" role="status"></span>
+        </div>
+      </section>
+
+      <!-- Statutory benefit days -->
+      <section class="card su-card" aria-label="Statutory benefit days table">
+        <div class="su-section-head">
+          <h2>Statutory benefit days by age and insured period</h2>
+          <span class="meta">Employment Insurance Act, Annex 1 · job-leavers after 1 Oct 2019</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Age on the date of leaving</th>
+                <th class="num">Under 1 yr</th>
+                <th class="num">1–3 yrs</th>
+                <th class="num">3–5 yrs</th>
+                <th class="num">5–10 yrs</th>
+                <th class="num">10 yrs+</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Under 50</td>
+                <td class="num" data-age="under" data-br="0">120 days</td>
+                <td class="num" data-age="under" data-br="1">150 days</td>
+                <td class="num" data-age="under" data-br="2">180 days</td>
+                <td class="num" data-age="under" data-br="3">210 days</td>
+                <td class="num" data-age="under" data-br="4">240 days</td>
+              </tr>
+              <tr>
+                <td>Age 50+ or disability</td>
+                <td class="num" data-age="over" data-br="0">120 days</td>
+                <td class="num" data-age="over" data-br="1">180 days</td>
+                <td class="num" data-age="over" data-br="2">210 days</td>
+                <td class="num" data-age="over" data-br="3">240 days</td>
+                <td class="num" data-age="over" data-br="4">270 days</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">People with disabilities use the age-50+ row regardless of age. Insured periods at different workplaces are combined (if the previous job ended within 3 years, etc.); periods for which job-search allowance was already paid are excluded.</div>
+      </section>
+    </main>
+
+    <!-- Ad slot B: below the calculator -->
+    <div class="ad-slot" data-ad-slot="severance-bottom">
+      <!--
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8322791452555511" data-ad-slot="ACTUAL_AD_UNIT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <section class="card prose">
+      <h2>Korea 2027 in numbers — this page is for Korean job rules</h2>
+      <p>This calculator applies <strong>Korean labor and employment insurance law</strong> for people whose employment in Korea ends in 2026–2027. Amounts are in Korean won (KRW) and depend on the <strong>date of leaving</strong>, not the date of claiming.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th>Item</th><th class="num">Left in 2026</th><th class="num">Left in 2027 (current law)</th><th class="num">2027 (if reform enacted)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Minimum wage (hourly)</td><td class="num">10,320 KRW</td><td class="num"><strong>10,700 KRW</strong></td><td class="num">10,700 KRW</td></tr>
+            <tr><td>Daily floor (8 h)</td><td class="num">66,048 KRW</td><td class="num"><strong>68,480 KRW</strong></td><td class="num">68,480 KRW</td></tr>
+            <tr><td>Daily cap</td><td class="num">68,100 KRW</td><td class="num">68,100 KRW</td><td class="num">≈ 70,534 KRW</td></tr>
+            <tr><td>30-day range (floor–cap)</td><td class="num">1,981,440 – 2,043,000</td><td class="num">2,054,400 KRW</td><td class="num">2,054,400 – 2,116,020</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Cap below floor — what a 2027 job-leaver actually gets</h3>
+      <ul>
+        <li>The <strong>floor</strong> is 80% of the minimum wage × contracted hours per day. For 8 hours: 10,700 × 8 × 80% = <strong>68,480 KRW</strong>, up 2,432 KRW a day from 66,048 KRW in 2026. For a 6-hour day it is 51,360 KRW; for 4 hours, 34,240 KRW.</li>
+        <li>The <strong>cap</strong> under Article 68 of the Enforcement Decree is 60% of the 113,500 KRW base daily wage cap = <strong>68,100 KRW</strong> — 380 KRW lower than the floor. This is the <strong>inversion</strong>.</li>
+        <li>Article 46(2) of the Employment Insurance Act says that if the calculated amount is lower than the floor, the floor is paid. So under the current decree, an 8-hour full-time worker leaving in 2027 gets <strong>68,480 KRW a day</strong> whether their salary was high or low.</li>
+        <li>To end the inversion, the government pre-announced on 22 September 2026 a decree tying the cap to <strong>103% of the floor</strong> (base daily wage cap = minimum wage × 8 h × 1.374 → about 70,568 KRW; 103% of the floor is about 70,534 KRW). As of 18 December 2026 it had <strong>not been promulgated</strong>, so it is not final. Pick “Reform estimate” in the calculator to see the range under that assumption.</li>
+      </ul>
+
+      <div class="su-callout">
+        <strong>One day makes a difference</strong> — employment ending on or before 31 December 2026 uses the 2026 amounts (floor 66,048 KRW, cap 68,100 KRW); ending on or after 1 January 2027 uses the 2027 floor of 68,480 KRW.
+      </div>
+
+      <h3>Benefit days decide the total</h3>
+      <p>The daily amount barely varies (66,048–68,100 KRW in 2026; 68,480 KRW under current 2027 rules), but statutory benefit days range from <strong>120 to 270 days</strong>. At 68,480 KRW a day, the total runs from <strong>8,217,600 KRW</strong> (120 days) to <strong>18,489,600 KRW</strong> (270 days). Enter your age and insured period above to see your days and total.</p>
+
+      <h2 style="margin-top:18px;">Korean severance pay — the daily average wage is everything</h2>
+      <p><strong>Severance pay = daily average wage × 30 days × (days of continuous service ÷ 365)</strong>. You qualify after 1 year of continuous service and an average of 15+ hours per week over 4 weeks (workplaces with fewer than 5 employees are covered too).</p>
+      <ol>
+        <li><strong>3-month wage total</strong> = wages paid in the 3 months before leaving (base pay, fixed allowances) + last 12 months' bonus × 3/12 + unused annual leave pay × 3/12.</li>
+        <li><strong>Daily average wage</strong> = 3-month wage total ÷ calendar days in those 3 months (usually 89–92 days; the MOEL example uses 92).</li>
+        <li><strong>Severance pay</strong> = daily average wage × 30 days × (days of continuous service ÷ 365). Days of service is the date difference between joining and leaving.</li>
+      </ol>
+
+      <h3>Worked example</h3>
+      <ul>
+        <li>Joined 1 March 2020, left 28 February 2027 (2,555 days = 7.00 years); gross monthly salary 3,000,000 KRW, last-12-month bonus 3,000,000 KRW, unused leave pay 300,000 KRW, 92 days in the 3-month period.</li>
+        <li>3-month wage total = 9,000,000 + 750,000 (3,000,000 × 3/12) + 75,000 (300,000 × 3/12) = <strong>9,825,000 KRW</strong>.</li>
+        <li>Daily average wage = 9,825,000 ÷ 92 = <strong>106,793 KRW</strong> → × 30 = 3,203,804 KRW → × 7.00 years = <strong>22,426,630 KRW</strong> (before tax).</li>
+        <li>Without the bonus and leave pay it would be 20,543,478 KRW — about 1.88 million KRW less. Including the 3/12 of bonus and leave pay is what brings the estimate close to reality.</li>
+      </ul>
+
+      <h2 style="margin-top:18px;">How this calculator works and its limits</h2>
+      <ul>
+        <li><strong>Unemployment benefit</strong>: the daily average wage is approximated as monthly salary × 3 ÷ 92 days. The employment centre uses actual wages for the 3 calendar months before leaving (89–92 days, including 3/12 of bonus) to fix the base daily wage. Stock options, performance pay, leave pay, reductions or suspensions, and the number of recognised job-search days can change the actual payout.</li>
+        <li><strong>Severance pay</strong>: before tax; severance income tax and local income tax are not deducted. Periods excluded from the average wage (parental leave, industrial accident leave, etc.), the ordinary-wage floor, company rules and interim settlements should be checked separately.</li>
+        <li>This is a <strong>reference estimate</strong> based on published law and Ministry of Employment and Labor material available up to 18 December 2026. Confirm the final amount with Work24’s simulation, your local Employment Center (1350), or your employer’s wage statement.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 style="font-size:1.02rem;margin:6px 0 8px;">Frequently asked questions</h2>
+      <details class="faq" open>
+        <summary>What is the 2027 Korean unemployment benefit floor?</summary>
+        <div class="answer">Korea's 2027 minimum wage is 10,700 KRW per hour (Ministry of Employment and Labor Notice No. 2026-60, 5 August 2026). The daily floor is minimum wage × contracted hours per day × 80%, so for an 8-hour day it is 68,480 KRW — 2,432 KRW more than the 2026 floor of 66,048 KRW. For a shorter contracted day the floor is proportional (for example, 51,360 KRW for 6 hours). The minimum wage in force on the date of leaving applies.</div>
+      </details>
+      <details class="faq">
+        <summary>What is the 2027 unemployment benefit cap, and what happens when the cap is lower than the floor?</summary>
+        <div class="answer">Under the current Enforcement Decree of the Employment Insurance Act, the daily cap is 68,100 KRW (60% of the 113,500 KRW base daily wage cap). That is 380 KRW below the 2027 floor of 68,480 KRW. Article 46(2) of the Employment Insurance Act says that when the calculated amount is below the floor, the floor is paid. So unless the decree is amended, a full-time 8-hour worker leaving in 2027 receives 68,480 KRW per day regardless of salary. The government pre-announced on 22 September 2026 a decree indexing the cap to 103% of the floor — about 70,534 KRW (about 70,568 KRW under the announced formula, minimum wage × 8 h × 1.374 × 60%). As of 18 December 2026 it had not been promulgated. Confirm the final amount with the Employment Center (1350) or Work24.</div>
+      </details>
+      <details class="faq">
+        <summary>Does it matter whether I left in 2026 or 2027?</summary>
+        <div class="answer">Yes. The daily amount depends on the date of leaving (the day after the employment ends), not the date of application. If your employment ended on or before 31 December 2026, the 2026 amounts apply (floor 66,048 KRW, cap 68,100 KRW). If it ended on or after 1 January 2027, the 2027 floor of 68,480 KRW applies.</div>
+      </details>
+      <details class="faq">
+        <summary>How is Korean severance pay calculated?</summary>
+        <div class="answer">Severance pay = daily average wage × 30 days × (days of continuous service ÷ 365). The daily average wage is total wages for the 3 calendar months before leaving (usually 89–92 days) divided by the number of calendar days in that period. Annual bonus and unused annual leave pay paid in the last 12 months are added at 3/12 each. If the average wage is lower than the ordinary wage, the ordinary wage is used.</div>
+      </details>
+      <details class="faq">
+        <summary>Are bonuses and unused leave pay included in severance pay?</summary>
+        <div class="answer">Yes, at 3/12 of the last 12 months. For example, a 4,000,000 KRW annual bonus adds 1,000,000 KRW and 300,000 KRW of unused leave pay adds 75,000 KRW to the 3-month wage total. Leave pay that only becomes due because of the termination itself is not included.</div>
+      </details>
+      <details class="faq">
+        <summary>Who is entitled to severance pay in Korea?</summary>
+        <div class="answer">Employees with at least one year of continuous service who work an average of 15 hours or more per week over 4 weeks. Part-time and fixed-term workers qualify if they meet those conditions, and workplaces with fewer than 5 employees are also covered. Employees under one year, or under 15 hours a week on average, are not entitled.</div>
+      </details>
+      <details class="faq">
+        <summary>When is severance pay paid and how is it taxed?</summary>
+        <div class="answer">The employer must pay severance pay within 14 days of the termination date. The calculator shows the amount before tax; severance income tax and local income tax are withheld when paid. Severance pay can be transferred to an IRP (individual retirement pension) account, and whether tax is ultimately paid depends on when it is transferred or withdrawn.</div>
+      </details>
+      <details class="faq">
+        <summary>How many days of unemployment benefit can I receive?</summary>
+        <div class="answer">Statutory benefit days depend on your age on the date of leaving and your insured period: under age 50 — under 1 year 120, 1–3 years 150, 3–5 years 180, 5–10 years 210, 10+ years 240 days; age 50+ or disability — 120, 180, 210, 240, 270 days. You must meet the eligibility conditions (at least 180 insured days in the 18 months before leaving, involuntary separation, etc.) and claim within 12 months from the day after leaving. A 7-day waiting period applies, and benefits are paid for days on which you are recognised as job-seeking.</div>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      <span>© 2026 Ansim Garim · a free tool built as a personal project.</span>
+      <nav aria-label="Footer">
+        <a href="./">Mask &amp; redact</a>
+        <a href="codegen.html">Password generator</a>
+        <a href="pdf-tools.html">PDF tools</a>
+        <a href="image-converter.html">Image converter</a>
+        <a href="yearend-tax.html">Year-end tax refund</a>
+        <a href="severance-unemployment.html">Severance &amp; unemployment</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="contact.html">Contact</a>
+        <a href="paradox-game.html">Paradox challenge</a>
+        <a href="merge-game.html">🍉 Fruit merge</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script src="../assets/severance-unemployment.js?v=1" defer></script>
+</body>
+</html>
