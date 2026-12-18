@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <!-- Google Analytics 4 (gtag.js) — measurement ID: G-HGKHHLEKV3 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HGKHHLEKV3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HGKHHLEKV3');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027 Korea EITC &amp; Median Income Eligibility Checker — Up to ₩3.6M Working Tax Credit</title>
+  <meta name="description" content="English checker for Korea's 2027 Earned Income Tax Credit (EITC) and 2027 median income thresholds. From 2027 income, income limits rise to ₩26M (single), ₩37M (single-earner) and ₩52M (dual-earner) with maximum credits of ₩1.8M, ₩3.1M and ₩3.6M. Asset limit ₩240M (50% cut from ₩170M). Also calculates 2026 income rules (May 2027 claim) vs 2027 income rules (September 2027 half-year claim), and the 6.70% rise in the 2027 median income (₩6,929,885 for a 4-person household) with 32/40/48/50% benefit thresholds. Everything is calculated in your browser." />
+  <meta name="keywords" content="Korea EITC 2027, Korea earned income tax credit calculator, 근로장려금 English, 2027 Korea median income, 6.70% median income increase, ₩3.6 million EITC, single-earner household EITC, dual-earner household Korea, livelihood benefit 32%, medical benefit 40%, housing benefit 48%, education benefit 50%, expats Korea welfare" />
+  <link rel="canonical" href="https://ahj87812-art.github.io/en/eitc-welfare.html" />
+  <link rel="alternate" hreflang="ko" href="https://ahj87812-art.github.io/eitc-welfare.html" />
+  <link rel="alternate" hreflang="en" href="https://ahj87812-art.github.io/en/eitc-welfare.html" />
+  <link rel="alternate" hreflang="x-default" href="https://ahj87812-art.github.io/eitc-welfare.html" />
+  <meta name="theme-color" content="#059669" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ansim Garim" />
+  <meta property="og:title" content="2027 Korea EITC &amp; Median Income Eligibility Checker (KRW)" />
+  <meta property="og:description" content="Korea's 2027 EITC limits: ₩26M / ₩37M / ₩52M with up to ₩1.8M / ₩3.1M / ₩3.6M. Check eligibility, estimated credit and the 2027 median income thresholds in English." />
+  <meta property="og:url" content="https://ahj87812-art.github.io/en/eitc-welfare.html" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ko_KR" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/site.css" />
+  <link rel="stylesheet" href="../assets/eitc-welfare.css?v=1" />
+
+  <!-- Google AdSense auto ads — publisher ID: ca-pub-8322791452555511
+       (The .ad-slot containers keep a fixed height so ad loading causes no CLS.) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8322791452555511" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "2027 Korea EITC & Median Income Eligibility Checker",
+        "url": "https://ahj87812-art.github.io/en/eitc-welfare.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any modern web browser (Windows, macOS, Android, iOS)",
+        "inLanguage": "en",
+        "description": "English checker for Korea's 2027 Earned Income Tax Credit (EITC) and 2027 median income thresholds. For 2027 income: income limits of ₩26M (single), ₩37M (single-earner) and ₩52M (dual-earner), maximum credits of ₩1.8M, ₩3.1M and ₩3.6M, an asset limit of ₩240M with a 50% cut from ₩170M, plus the 6.70% rise in the 2027 median income (₩6,929,885 for 4 people) and the 32/40/48/50% benefit thresholds.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+        "featureList": [
+          "2027 income-year EITC reform: income limits ₩26M / ₩37M / ₩52M for single / single-earner / dual-earner households",
+          "Maximum credits ₩1.8M / ₩3.1M / ₩3.6M with phase-in, flat and phase-out bands",
+          "Household asset test: under ₩240M, 50% cut from ₩170M (debts not deducted)",
+          "2026 income (May 2027 regular claim) vs 2027 income (September 2027 half-year claim) rules",
+          "2027 median income (+6.70%, ₩6,929,885 for a 4-person household) and 32/40/48/50% benefit thresholds",
+          "100% in-browser calculation (nothing uploaded)"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are Korea's 2027 EITC income limits?",
+            "acceptedAnswer": { "@type": "Answer", "text": "From the 2027 income year, the annual total income limit is ₩26 million for a single household (maximum credit ₩1.8 million), ₩37 million for a single-earner household (maximum ₩3.1 million) and ₩52 million for a dual-earner household (maximum ₩3.6 million). The amendment to the Restriction of Special Taxation Act passed the National Assembly on 2 December 2026 and applies to tax years beginning on or after 1 January 2027 (income earned in 2027). The May 2027 regular claim is for 2026 income and still uses the current limits: ₩22M / ₩32M / ₩44M and maximum credits ₩1.65M / ₩2.85M / ₩3.3M." }
+          },
+          {
+            "@type": "Question",
+            "name": "When can I first claim the 2027 EITC rules?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The National Tax Service says the reformed rules apply from the September 2027 claim. The September 2027 half-year claim covers wages from January to June 2027 (2027 income) and is the first claim under the new limits. It is available to households with wage income only. Households that do not use the half-year claim get the new rules at the regular May 2028 claim. The May 2027 regular claim covers 2026 income and uses the old rules." }
+          },
+          {
+            "@type": "Question",
+            "name": "How is the 2027 EITC amount calculated?",
+            "acceptedAnswer": { "@type": "Answer", "text": "For 2027 income there are three bands. Single household: under ₩4M, gross income × 180/400; ₩4M–₩9M, the maximum ₩1.8M; ₩9M–₩26M, ₩1.8M − (gross income − ₩9M) × 180/1,700. Single-earner household: under ₩7M, × 310/700; ₩7M–₩14M, ₩3.1M; ₩14M–₩37M, ₩3.1M − (gross income − ₩14M) × 310/2,300. Dual-earner household: under ₩8M, × 360/800; ₩8M–₩18M, ₩3.6M; ₩18M–₩52M, ₩3.6M − (gross income − ₩18M) × 360/3,400. For example, a single household with ₩12M gross income and assets under ₩170M receives about ₩1,482,000; a dual-earner household with ₩40M receives about ₩1,271,000." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does owning assets disqualify me from Korea's EITC?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Total household assets as of 1 June must be under ₩240 million. If assets are ₩170 million or more but under ₩240 million, only 50% of the calculated credit is paid; under ₩170 million the full amount is paid. Houses, land, buildings, cars, lease deposits and savings are all counted, and debts are not deducted. The asset test did not change in the 2027 reform." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between total income and gross wage income?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Eligibility is judged on total income, which includes wage income, business income, religious income, interest, dividends, pensions and other income (tax-exempt income, retirement income and capital gains are excluded). The credit amount is calculated only on wage, business and religious income combined. If you receive the National Pension or a private pension, include it when checking your total income against the limit." }
+          },
+          {
+            "@type": "Question",
+            "name": "How are household types defined?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A single household has no spouse, no dependent child under 18 and no parent or direct ascendant aged 70 or older. A single-earner household has a spouse whose gross income is under ₩3 million, or (without a spouse) a child under 18 or a parent aged 70 or older living with the applicant with income of ₩1 million or less. A dual-earner household is one where both the applicant and the spouse each earn ₩3 million or more in gross income." }
+          },
+          {
+            "@type": "Question",
+            "name": "What is Korea's 2027 median income and what are the benefit thresholds?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The 2027 median income is 6.70% higher than 2026, the largest increase on record: ₩6,929,885 per month for a 4-person household (₩6,494,738 in 2026), ₩2,736,042 for 1 person, ₩4,480,645 for 2 and ₩5,718,091 for 3. The benefit eligibility thresholds keep the same ratios as 2026: livelihood benefit 32%, medical benefit 40%, housing benefit 48% and education benefit 50%. For a 4-person household that is ₩2,217,563 / ₩2,771,954 / ₩3,326,345 / ₩3,464,943 per month. Ministry of Health and Welfare Notice 2026-157 applies from 1 January 2027." }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do I apply for Korea's EITC?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Apply on Hometax (hometax.go.kr) or the mobile app Son-Tax, by ARS on 1544-9944, or with help at a local community centre (주민센터) or tax office. The regular claim period is May–June of the following year and late claims are accepted until 30 November. Confirm exact dates and your final amount with Hometax or the National Tax Service helpline 126." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <div class="shield" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Ansim Garim</h1>
+          <p class="sub">2027 EITC &amp; median income checker</p>
+        </div>
+      </a>
+      <div class="header-tools">
+        <div class="badge"><span class="dot"></span>0% uploaded · runs on your device</div>
+        <div class="lang-switch" aria-label="Language">
+          <a href="../eitc-welfare.html" hreflang="ko" lang="ko">KO</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="eitc-welfare.html" aria-current="true" hreflang="en" lang="en">EN</a>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Tools">
+      <a href="./">Mask &amp; redact</a>
+      <a href="codegen.html">Password generator</a>
+      <a href="pdf-tools.html">PDF tools</a>
+      <a href="image-converter.html">Image converter</a>
+      <a href="yearend-tax.html">Year-end tax refund</a>
+      <a href="severance-unemployment.html">Severance &amp; unemployment</a>
+      <a href="eitc-welfare.html" aria-current="page">EITC &amp; median income</a>
+      <a href="paradox-game.html">Paradox challenge</a>
+      <a href="merge-game.html">🍉 Fruit merge</a>
+    </nav>
+    <div class="nav-sub" aria-label="Site">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- Ad slot: above the calculator (ins tag goes here after approval; fixed height prevents CLS) -->
+    <div class="ad-slot" data-ad-slot="eitc-top">
+      <!--
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8322791452555511" data-ad-slot="ACTUAL_AD_UNIT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <main class="ew-stack" id="ew-calc">
+      <div class="ew-tabs" aria-label="Jump to section">
+        <a href="#ew-eitc-section">① EITC check</a>
+        <a href="#ew-median-section">② Median income</a>
+        <a href="#ew-when-section">③ When to claim</a>
+      </div>
+
+      <!-- ══════════ ① EITC input ══════════ -->
+      <section class="card ew-card" id="ew-eitc-section" aria-label="EITC eligibility input">
+        <div class="ew-banner gold">
+          <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span><strong>For expats and English readers in Korea</strong> — 2027 income-year rules as of 18 December 2026. From 2027 income the limits rise to <strong>₩26M</strong> (single, up to ₩1.8M) · <strong>₩37M</strong> (single-earner, up to ₩3.1M) · <strong>₩52M</strong> (dual-earner, up to ₩3.6M). Passed by the National Assembly on 2 Dec 2026; applies to tax years starting 1 Jan 2027 (first claim: September 2027 half-year claim).</span>
+        </div>
+
+        <div class="ew-section-head">
+          <h2>① 2027 EITC eligibility &amp; amount check</h2>
+          <span class="meta">Restriction of Special Taxation Act §100-3, §100-5</span>
+        </div>
+
+        <div class="field">
+          <label>Income year</label>
+          <div class="seg" id="ewYearSeg" role="group" aria-label="Income year">
+            <button type="button" data-year="2027" class="active" aria-pressed="true">2027 income (reformed · first applied)</button>
+            <button type="button" data-year="2026" aria-pressed="false">2026 income (current rules)</button>
+          </div>
+        </div>
+
+        <div class="field" style="background:transparent;padding:0;">
+          <label>Household type <span class="unit">2027 income-year figures</span></label>
+          <div class="ew-type-grid" id="ewTypeSeg" role="group" aria-label="Household type">
+            <button type="button" class="ew-type-btn" data-type="single" aria-pressed="false">
+              <span class="t-name">Single</span>
+              <span class="t-lim">Income under ₩26M</span>
+              <span class="t-max">Max ₩1.8M</span>
+            </button>
+            <button type="button" class="ew-type-btn" data-type="one" aria-pressed="true">
+              <span class="t-name">Single-earner</span>
+              <span class="t-lim">Income under ₩37M</span>
+              <span class="t-max">Max ₩3.1M</span>
+            </button>
+            <button type="button" class="ew-type-btn" data-type="dual" aria-pressed="false">
+              <span class="t-name">Dual-earner</span>
+              <span class="t-lim">Income under ₩52M</span>
+              <span class="t-max">Max ₩3.6M</span>
+            </button>
+          </div>
+          <div class="ew-type-note" id="ewTypeNote"><strong>Single-earner household</strong> — a spouse whose gross wage income is under ₩3.0M, or (if no spouse) a child under 18 or a parent aged 70+ living with you with income of ₩1.0M or less.</div>
+        </div>
+
+        <div class="ew-grid two">
+          <div class="field">
+            <label for="ewGross">Annual gross wage income (등) <span class="unit">wage + business + religious · KRW</span></label>
+            <input type="number" id="ewGross" inputmode="numeric" min="0" step="100000" value="15000000" />
+            <span class="hint">Wages are before tax (gross). Business income should be entered after the industry-specific adjustment rate is applied.</span>
+          </div>
+          <div class="field">
+            <label for="ewProp">Household assets <span class="unit">as of 1 June · KRW</span></label>
+            <input type="number" id="ewProp" inputmode="numeric" min="0" step="1000000" value="120000000" />
+            <span class="hint">Houses, land, cars, savings, lease deposits, etc. Debts are not deducted. ₩170M–₩240M: 50% cut; ₩240M or more: not eligible.</span>
+          </div>
+        </div>
+
+        <div class="ew-grid two">
+          <div class="field">
+            <label for="ewOther">Other income <span class="unit">interest · dividends · pension · etc. · optional</span></label>
+            <input type="number" id="ewOther" inputmode="numeric" min="0" step="100000" value="0" />
+            <span class="hint">Eligibility is checked against <strong>total income</strong> including this amount; the credit itself is calculated only on the gross income above.</span>
+          </div>
+          <div class="field">
+            <label>Rules at a glance</label>
+            <div class="note">
+              <strong>Income</strong>: total income &lt; limit &nbsp;·&nbsp; <strong>Assets</strong>: under ₩240M on 1 June<br />
+              <strong>Payout</strong>: under ₩170M 100% / ₩170M–₩240M 50%
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          <strong>Total income vs gross wage income</strong> — total income (used for eligibility) includes wage, business and religious income plus interest, dividends, pensions and other income (tax-exempt, retirement and capital-gains income excluded). The credit amount is calculated only on wage, business and religious income combined.
+          Professional business owners and their spouses, a person who is another person's dependent child, and an employee whose average monthly wage in December of the year is ₩5M or more (and their spouse) cannot claim.
+        </div>
+      </section>
+
+      <!-- ══════════ ① EITC result ══════════ -->
+      <section class="card ew-card" aria-label="EITC result" aria-live="polite">
+        <div class="ew-hero gold" id="ewHero">
+          <span class="kicker" id="ewHeroKicker">2027 income year · estimated EITC</span>
+          <span class="amount" id="ewHeroAmount">—</span>
+          <span class="sub" id="ewHeroSub"></span>
+          <div class="chips">
+            <span class="chip" id="ewHeroChip1">-</span>
+            <span class="chip" id="ewHeroChip2">-</span>
+            <span class="chip" id="ewHeroChip3">-</span>
+          </div>
+        </div>
+
+        <div class="ew-warn" id="ewWarn" hidden></div>
+        <div class="ew-notice" id="ewNotice"></div>
+
+        <div class="ew-stats">
+          <div class="ew-stat" id="ewStatIncome">
+            <span class="label">Income limit (total income)</span>
+            <span class="value" id="ewStatIncomeValue">-</span>
+            <span class="meta" id="ewStatIncomeMeta">-</span>
+          </div>
+          <div class="ew-stat">
+            <span class="label">Maximum credit</span>
+            <span class="value" id="ewStatMaxValue">-</span>
+            <span class="meta" id="ewStatMaxMeta">-</span>
+          </div>
+          <div class="ew-stat" id="ewStatProp">
+            <span class="label">Asset test (1 June)</span>
+            <span class="value" id="ewStatPropValue">-</span>
+            <span class="meta" id="ewStatPropMeta">-</span>
+          </div>
+          <div class="ew-stat">
+            <span class="label">First claim</span>
+            <span class="value" id="ewStatWhenValue">-</span>
+            <span class="meta" id="ewStatWhenMeta">-</span>
+          </div>
+        </div>
+
+        <div class="ew-receipt">
+          <table class="breakdown" aria-label="EITC calculation breakdown">
+            <thead>
+              <tr><th>Item</th><th class="num">Amount · note</th></tr>
+            </thead>
+            <tbody>
+              <tr><td id="ewBdGrossLabel">Gross wage income (등) <span class="label-note">wage · business · religious</span></td><td class="num" id="ewBdGross">-</td></tr>
+              <tr id="ewBdOtherRow" hidden><td>Other income <span class="label-note">interest · dividends · pension · etc.</span></td><td class="num" id="ewBdOther">-</td></tr>
+              <tr id="ewBdTotalRow" hidden><td>Total income <span class="label-note">eligibility measure</span></td><td class="num" id="ewBdTotal">-</td></tr>
+              <tr class="sub"><td>Band</td><td class="num" id="ewBdRange">-</td></tr>
+              <tr class="sub"><td>Formula</td><td class="num"><span class="formula" id="ewBdFormula">-</span></td></tr>
+              <tr><td>Calculated amount <span class="label-note">before asset cut</span></td><td class="num" id="ewBdRaw">-</td></tr>
+              <tr id="ewBdCutRow" hidden><td>50% asset reduction <span class="label-note">assets ₩170M–₩240M</span></td><td class="num" id="ewBdCut">-</td></tr>
+              <tr class="total"><td id="ewBdFinalLabel">Estimated credit (2027 income) <span class="label-note">before tax · rounded down to the won</span></td><td class="num" id="ewBdFinal">-</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ew-actions">
+          <button type="button" class="btn primary" id="ewCopyBtn">📋 Copy result</button>
+          <span class="status-line" id="ewCopyMsg" role="status"></span>
+        </div>
+        <div class="note">
+          The National Tax Service pays from its own income-bracket table, so the actual amount can differ by a few thousand won and depends on joint ownership, financial assets and dependants. Confirm the final figure on Hometax or with the NTS helpline 126.
+        </div>
+      </section>
+
+      <!-- ══════════ ② Median income input ══════════ -->
+      <section class="card ew-card" id="ew-median-section" aria-label="2027 median income and benefit thresholds">
+        <div class="ew-banner">
+          <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+          <span><strong>2027 median income up 6.70% — the largest rise on record</strong> — 4-person household: <strong>₩6,494,738 → ₩6,929,885</strong> per month. Ministry of Health and Welfare Notice 2026-157, effective 1 January 2027. Benefit thresholds: livelihood 32% · medical 40% · housing 48% · education 50%.</span>
+        </div>
+
+        <div class="ew-section-head">
+          <h2>② 2027 median income &amp; benefit eligibility thresholds</h2>
+          <span class="meta">MOHW Notice 2026-157 · effective 1 Jan 2027</span>
+        </div>
+
+        <div class="field">
+          <label>Household size</label>
+          <div class="seg" id="ewmSizeSeg" role="group" aria-label="Household size">
+            <button type="button" data-size="1" class="active" aria-pressed="true">1</button>
+            <button type="button" data-size="2" aria-pressed="false">2</button>
+            <button type="button" data-size="3" aria-pressed="false">3</button>
+            <button type="button" data-size="4" aria-pressed="false">4</button>
+            <button type="button" data-size="5" aria-pressed="false">5</button>
+            <button type="button" data-size="6" aria-pressed="false">6</button>
+          </div>
+        </div>
+
+        <div class="ew-grid two">
+          <div class="field">
+            <label for="ewmIncome">Monthly assessed income <span class="unit">income + converted assets · KRW</span></label>
+            <input type="number" id="ewmIncome" inputmode="numeric" min="0" step="100000" value="500000" />
+            <span class="hint">You qualify for a benefit when assessed income is <strong>at or below</strong> its threshold. Assets are converted to income at set rates and added.</span>
+          </div>
+          <div class="field">
+            <label>Threshold ratios</label>
+            <div class="note">
+              <strong>Livelihood</strong> 32% (grant = threshold − assessed income)<br />
+              <strong>Medical</strong> 40% · <strong>Housing</strong> 48% · <strong>Education</strong> 50%<br />
+              From 2028 the livelihood ratio rises step by step: 32% → 33% → 34% → 35%.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ ② Median income result ══════════ -->
+      <section class="card ew-card" aria-label="2027 median income result" aria-live="polite">
+        <div class="ew-hero" id="ewMHero">
+          <span class="kicker" id="ewMHeroKicker">Monthly median income · 1-person household</span>
+          <span class="amount" id="ewMHeroAmount">—</span>
+          <span class="sub" id="ewMHeroSub"></span>
+          <div class="chips">
+            <span class="chip" id="ewMHeroChip1">-</span>
+            <span class="chip" id="ewMHeroChip2">-</span>
+            <span class="chip" id="ewMHeroChip3">-</span>
+            <span class="chip" id="ewMHeroChip4">-</span>
+          </div>
+        </div>
+
+        <div class="ew-benefits">
+          <div class="ew-benefit" id="ewB-liv">
+            <div class="b-top"><span class="b-name">Livelihood benefit</span><span class="b-rate">32%</span></div>
+            <span class="b-val" id="ewB-liv-val">-</span>
+            <span class="b-meta" id="ewB-liv-meta">-</span>
+          </div>
+          <div class="ew-benefit" id="ewB-med">
+            <div class="b-top"><span class="b-name">Medical benefit</span><span class="b-rate">40%</span></div>
+            <span class="b-val" id="ewB-med-val">-</span>
+            <span class="b-meta" id="ewB-med-meta">-</span>
+          </div>
+          <div class="ew-benefit" id="ewB-hou">
+            <div class="b-top"><span class="b-name">Housing benefit</span><span class="b-rate">48%</span></div>
+            <span class="b-val" id="ewB-hou-val">-</span>
+            <span class="b-meta" id="ewB-hou-meta">-</span>
+          </div>
+          <div class="ew-benefit" id="ewB-edu">
+            <div class="b-top"><span class="b-name">Education benefit</span><span class="b-rate">50%</span></div>
+            <span class="b-val" id="ewB-edu-val">-</span>
+            <span class="b-meta" id="ewB-edu-meta">-</span>
+          </div>
+        </div>
+
+        <div class="ew-receipt">
+          <table class="breakdown" aria-label="2027 median income breakdown">
+            <thead>
+              <tr><th>Item</th><th class="num">Monthly amount</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Assessed income <span class="label-note">your input</span></td><td class="num" id="ewMBdIncome">-</td></tr>
+              <tr class="key"><td>Median income <span class="label-note">100% · 2027</span></td><td class="num" id="ewMBdMedian">-</td></tr>
+              <tr><td>Livelihood threshold <span class="label-note">32%</span></td><td class="num" id="ewMBd_liv">-</td></tr>
+              <tr><td>Medical threshold <span class="label-note">40%</span></td><td class="num" id="ewMBd_med">-</td></tr>
+              <tr><td>Housing threshold <span class="label-note">48%</span></td><td class="num" id="ewMBd_hou">-</td></tr>
+              <tr><td>Education threshold <span class="label-note">50%</span></td><td class="num" id="ewMBd_edu">-</td></tr>
+              <tr class="total"><td>Estimated livelihood grant (monthly) <span class="label-note" id="ewMBdGrantMeta">threshold − assessed income</span></td><td class="num" id="ewMBdGrant">-</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ew-actions">
+          <button type="button" class="btn primary" id="ewmCopyBtn">📋 Copy result</button>
+          <span class="status-line" id="ewmCopyMsg" role="status"></span>
+        </div>
+        <div class="note">
+          Basic livelihood benefits are paid when <strong>assessed income = income + converted value of assets</strong> is at or below the threshold above. The livelihood grant is the threshold minus assessed income (the threshold is also the maximum grant). Eligibility for medical, housing and education benefits is the threshold itself. The local community centre decides after a full assessment.
+        </div>
+      </section>
+
+      <!-- ══════════ ② Median income table ══════════ -->
+      <section class="card ew-card" aria-label="2027 median income table">
+        <div class="ew-section-head">
+          <h2>2027 median income &amp; benefit thresholds table</h2>
+          <span class="meta">KRW per month · +6.70%</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="ewmTable">
+            <thead>
+              <tr>
+                <th>Household</th>
+                <th class="num">Median 100%</th>
+                <th class="num">Livelihood 32%</th>
+                <th class="num">Medical 40%</th>
+                <th class="num">Housing 48%</th>
+                <th class="num">Education 50%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-size="1"><td>1 person</td><td class="num">2,736,042</td><td class="num">875,533</td><td class="num">1,094,417</td><td class="num">1,313,300</td><td class="num">1,368,021</td></tr>
+              <tr data-size="2"><td>2 people</td><td class="num">4,480,645</td><td class="num">1,433,806</td><td class="num">1,792,258</td><td class="num">2,150,710</td><td class="num">2,240,323</td></tr>
+              <tr data-size="3"><td>3 people</td><td class="num">5,718,091</td><td class="num">1,829,789</td><td class="num">2,287,236</td><td class="num">2,744,684</td><td class="num">2,859,046</td></tr>
+              <tr data-size="4"><td>4 people</td><td class="num">6,929,885</td><td class="num">2,217,563</td><td class="num">2,771,954</td><td class="num">3,326,345</td><td class="num">3,464,943</td></tr>
+              <tr data-size="5"><td>5 people</td><td class="num">8,063,019</td><td class="num">2,580,166</td><td class="num">3,225,208</td><td class="num">3,870,249</td><td class="num">4,031,510</td></tr>
+              <tr data-size="6"><td>6 people</td><td class="num">9,129,201</td><td class="num">2,921,344</td><td class="num">3,651,680</td><td class="num">4,382,016</td><td class="num">4,564,601</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">Decided by the 80th Central Livelihood Security Committee on 28 July 2026 · Ministry of Health and Welfare Notice 2026-157 (issued 29 July 2026, effective 1 Jan 2027). Every household size rose by 6.70% (4-person +₩435,147, 1-person +₩171,804). For 7 or more people the notice's formula applies (7 people ₩10,152,665; each extra person adds the 7-person minus 6-person gap of ₩1,023,464).</div>
+      </section>
+
+      <!-- ══════════ ③ When to claim ══════════ -->
+      <section class="card ew-card" id="ew-when-section" aria-label="EITC application timeline">
+        <div class="ew-section-head">
+          <h2>③ When the 2027 rules apply — May 2027 is still under the old rules</h2>
+          <span class="meta">As of 18 Dec 2026</span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Claim</th>
+                <th>Income covered</th>
+                <th>Rules</th>
+                <th class="num">Maximum (single · single-earner · dual)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mar 2027 half-year claim</td>
+                <td>Wages Jul–Dec 2026</td>
+                <td>Current</td>
+                <td class="num">₩1.65M · ₩2.85M · ₩3.3M</td>
+              </tr>
+              <tr>
+                <td>May 2027 regular claim</td>
+                <td>2026 income</td>
+                <td>Current</td>
+                <td class="num">₩1.65M · ₩2.85M · ₩3.3M</td>
+              </tr>
+              <tr class="key">
+                <td><strong>Sep 2027 half-year claim</strong></td>
+                <td>Wages Jan–Jun 2027</td>
+                <td><strong>Reformed (first applied)</strong></td>
+                <td class="num">₩1.8M · ₩3.1M · ₩3.6M</td>
+              </tr>
+              <tr>
+                <td>May 2028 regular claim</td>
+                <td>2027 income</td>
+                <td>Reformed</td>
+                <td class="num">₩1.8M · ₩3.1M · ₩3.6M</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ew-timeline">
+          <div class="ew-step now">
+            <div class="when">May 2027</div>
+            <div class="what"><strong>Regular claim — 2026 income <span class="tag">CURRENT RULES</span></strong>Limits ₩22M / ₩32M / ₩44M and maximum credits ₩1.65M / ₩2.85M / ₩3.3M. It covers income earned in 2026, so the new rules are not applied retroactively.</div>
+          </div>
+          <div class="ew-step next">
+            <div class="when">Sep 2027</div>
+            <div class="what"><strong>Half-year claim — 2027 income <span class="tag">FIRST UNDER NEW RULES</span></strong>Limits ₩26M / ₩37M / ₩52M and maximum credits ₩1.8M / ₩3.1M / ₩3.6M. Households with wage income only can claim the first half of 2027 in September, the first claim calculated under the reformed rules.</div>
+          </div>
+          <div class="ew-step">
+            <div class="when">May 2028</div>
+            <div class="what"><strong>Regular claim — 2027 income <span class="tag">NEW RULES</span></strong>Households that did not use the half-year claim, or that have business income, claim on the full year's income. The regular claim window is May–June; late claims run until 30 November.</div>
+          </div>
+        </div>
+
+        <div class="ew-notice gold">
+          <strong>The most common confusion</strong> — the claim made in May 2027 is for <strong>2026 income</strong> and uses the <strong>current</strong> rules. The reformed rules apply from 2027 income, and the National Tax Service says they apply <strong>from the September 2027 claim</strong>. There is no rule to recalculate 2026 income under the new limits.
+        </div>
+        <div class="note">
+          How to apply: Hometax or the Son-Tax mobile app, ARS 1544-9944, or a local community centre (주민센터) / tax office. The credit is not paid automatically — you must claim it. Confirm exact dates and your final amount on Hometax or with the NTS helpline 126.
+        </div>
+      </section>
+    </main>
+
+    <!-- Ad slot: below the calculator -->
+    <div class="ad-slot" data-ad-slot="eitc-bottom">
+      <!--
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8322791452555511" data-ad-slot="ACTUAL_AD_UNIT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <section class="card prose">
+      <h2>Korea's 2027 EITC in numbers</h2>
+      <p>An amendment to Korea's tax laws passed the National Assembly on 2 December 2026, raising the <strong>Earned Income Tax Credit (근로장려금)</strong> income limits and maximum credits <strong>from the 2027 income year</strong>. It applies to tax years beginning on or after 1 January 2027 (income earned in 2027), and the National Tax Service says the reformed rules apply <strong>from the September 2027 claim</strong>.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th>Household type</th><th>2026 income (May 2027 regular claim)</th><th>2027 income (Sep 2027 half-year claim onward)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Single</td><td>under ₩22M · max ₩1.65M</td><td><strong>under ₩26M · max ₩1.8M</strong></td></tr>
+            <tr><td>Single-earner</td><td>under ₩32M · max ₩2.85M</td><td><strong>under ₩37M · max ₩3.1M</strong></td></tr>
+            <tr><td>Dual-earner</td><td>under ₩44M · max ₩3.3M</td><td><strong>under ₩52M · max ₩3.6M</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>How the amount is calculated — three bands</h3>
+      <ul>
+        <li><strong>Single</strong>: under ₩4M → gross income × 180/400 · ₩4M–₩9M → <strong>₩1.8M</strong> · ₩9M–₩26M → ₩1.8M − (gross income − ₩9M) × 180/1,700</li>
+        <li><strong>Single-earner</strong>: under ₩7M → × 310/700 · ₩7M–₩14M → <strong>₩3.1M</strong> · ₩14M–₩37M → ₩3.1M − (gross income − ₩14M) × 310/2,300</li>
+        <li><strong>Dual-earner</strong>: under ₩8M → × 360/800 · ₩8M–₩18M → <strong>₩3.6M</strong> · ₩18M–₩52M → ₩3.6M − (gross income − ₩18M) × 360/3,400</li>
+      </ul>
+      <p>For dual-earner households the flat maximum band widens from ₩17M to <strong>₩18M</strong>. A couple earning ₩9M each before marriage received ₩1.65M × 2 = ₩3.3M as two single households; after marriage they are a dual-earner household with ₩18M combined income and now receive <strong>₩3.6M</strong>, easing the so-called marriage penalty.</p>
+
+      <h3>Worked examples (2027 income, assets under ₩170M)</h3>
+      <ul>
+        <li><strong>Single, ₩12M gross</strong> → ₩1.8M − (₩12M − ₩9M) × 180/1,700 = <strong>about ₩1,482,352</strong> (about ₩1,269,230 under the current rules, +₩213,122)</li>
+        <li><strong>Single-earner, ₩24M gross</strong> → ₩3.1M − (₩24M − ₩14M) × 310/2,300 = <strong>about ₩1,752,173</strong> (about ₩1,266,666 under the current rules)</li>
+        <li><strong>Dual-earner, ₩40M gross</strong> → ₩3.6M − (₩40M − ₩18M) × 360/3,400 = <strong>about ₩1,270,588</strong> (about ₩488,888 under the current rules)</li>
+      </ul>
+
+      <h3>Asset test — under ₩240M, 50% cut from ₩170M</h3>
+      <p>The asset test did not change in the 2027 reform. Total household assets as of <strong>1 June</strong> (houses, land, buildings, cars, lease deposits, savings, securities, memberships) must be <strong>under ₩240 million</strong>. Between <strong>₩170 million and ₩240 million</strong>, <strong>50%</strong> of the calculated credit is paid; under ₩170 million the full amount is paid. Debts are not deducted. For example, a dual-earner household with a ₩3.6M calculated credit and ₩200M in assets receives ₩1.8M.</p>
+
+      <h3>Household types</h3>
+      <ul>
+        <li><strong>Single</strong>: no spouse, no dependent child under 18, and no parent or direct ascendant aged 70 or older.</li>
+        <li><strong>Single-earner</strong>: a spouse earning under ₩3M in gross income, or (without a spouse) a child under 18 or a parent aged 70 or older living with the applicant with income of ₩1M or less.</li>
+        <li><strong>Dual-earner</strong>: both the applicant and the spouse each earn ₩3M or more in gross income.</li>
+      </ul>
+
+      <div class="ew-callout gold">
+        <strong>The May 2027 regular claim is for 2026 income</strong> and still uses the current rules (limits ₩22M / ₩32M / ₩44M, maximum credits ₩1.65M / ₩2.85M / ₩3.3M). The new rules start with the September 2027 half-year claim for 2027 income.
+      </div>
+
+      <h2 style="margin-top:18px;">2027 median income up 6.70% — ₩6,929,885 for a 4-person household</h2>
+      <p>On 28 July 2026 the Ministry of Health and Welfare's 80th Central Livelihood Security Committee decided to raise the 2027 median income by <strong>6.70%</strong> over 2026 — the highest increase since the system began in 2015 (after 6.42% in 2025 and 6.51% in 2026). For a 4-person household the monthly figure rises from <strong>₩6,494,738 to ₩6,929,885</strong> (+₩435,147). Notice 2026-157 takes effect on 1 January 2027.</p>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th>Benefit (ratio)</th><th class="num">1 person</th><th class="num">2 people</th><th class="num">3 people</th><th class="num">4 people</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Median income (100%)</td><td class="num">2,736,042</td><td class="num">4,480,645</td><td class="num">5,718,091</td><td class="num">6,929,885</td></tr>
+            <tr><td>Livelihood (32%)</td><td class="num">875,533</td><td class="num">1,433,806</td><td class="num">1,829,789</td><td class="num">2,217,563</td></tr>
+            <tr><td>Medical (40%)</td><td class="num">1,094,417</td><td class="num">1,792,258</td><td class="num">2,287,236</td><td class="num">2,771,954</td></tr>
+            <tr><td>Housing (48%)</td><td class="num">1,313,300</td><td class="num">2,150,710</td><td class="num">2,744,684</td><td class="num">3,326,345</td></tr>
+            <tr><td>Education (50%)</td><td class="num">1,368,021</td><td class="num">2,240,323</td><td class="num">2,859,046</td><td class="num">3,464,943</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:8px;">The ratios are unchanged from 2026 (livelihood 32%, medical 40%, housing 48%, education 50%). For the livelihood benefit the threshold is also the maximum grant, and the amount actually paid is the threshold minus the household's assessed income. For example, a 1-person household with ₩500,000 assessed income receives ₩875,533 − ₩500,000 = <strong>₩375,533 a month</strong>. The livelihood ratio is scheduled to rise to 33% in 2028, 34% in 2029 and 35% in 2030.</p>
+
+      <h2 style="margin-top:18px;">Method and limits</h2>
+      <ul>
+        <li><strong>EITC</strong>: the calculator applies the statutory formulas of the Restriction of Special Taxation Act §100-3 and §100-5 — the reformed 2027-income formulas and the current 2026-income formulas — rounding down to the won. The National Tax Service pays from its own bracket table, so actual amounts can differ by a few thousand won and depend on joint ownership, financial assets, dependants and the type of claim.</li>
+        <li><strong>Eligibility</strong>: total income (wage, business, religious, interest, dividend, pension and other income) is used for the income test, while the credit is calculated on wage, business and religious income combined. Business income should be entered after the industry adjustment rate is applied.</li>
+        <li><strong>Median income</strong>: uses the 2027 amounts in MOHW Notice 2026-157; benefit thresholds are the median income × ratio rounded to the nearest won (matching the notice). Actual eligibility is decided by a full assessed-income review that includes converting assets to income.</li>
+        <li>This checker is a <strong>reference estimate</strong> based on laws and government sources checked up to 18 December 2026. Confirm final figures on Hometax, with the NTS helpline 126, or at your local community centre / Bokjiro.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 style="font-size:1.02rem;margin:6px 0 8px;">Frequently asked questions</h2>
+      <details class="faq" open>
+        <summary>What are Korea's 2027 EITC income limits?</summary>
+        <div class="answer">From the 2027 income year, the annual total income limit is ₩26 million for a single household (maximum credit ₩1.8 million), ₩37 million for a single-earner household (maximum ₩3.1 million) and ₩52 million for a dual-earner household (maximum ₩3.6 million). The amendment to the Restriction of Special Taxation Act passed the National Assembly on 2 December 2026 and applies to tax years beginning on or after 1 January 2027 (income earned in 2027). The May 2027 regular claim is for 2026 income and still uses the current limits: ₩22M / ₩32M / ₩44M and maximum credits ₩1.65M / ₩2.85M / ₩3.3M.</div>
+      </details>
+      <details class="faq">
+        <summary>When can I first claim the 2027 EITC rules?</summary>
+        <div class="answer">The National Tax Service says the reformed rules apply from the September 2027 claim. The September 2027 half-year claim covers wages from January to June 2027 (2027 income) and is the first claim under the new limits. It is available to households with wage income only. Households that do not use the half-year claim get the new rules at the regular May 2028 claim. The May 2027 regular claim covers 2026 income and uses the old rules.</div>
+      </details>
+      <details class="faq">
+        <summary>How is the 2027 EITC amount calculated?</summary>
+        <div class="answer">For 2027 income there are three bands. Single household: under ₩4M, gross income × 180/400; ₩4M–₩9M, the maximum ₩1.8M; ₩9M–₩26M, ₩1.8M − (gross income − ₩9M) × 180/1,700. Single-earner household: under ₩7M, × 310/700; ₩7M–₩14M, ₩3.1M; ₩14M–₩37M, ₩3.1M − (gross income − ₩14M) × 310/2,300. Dual-earner household: under ₩8M, × 360/800; ₩8M–₩18M, ₩3.6M; ₩18M–₩52M, ₩3.6M − (gross income − ₩18M) × 360/3,400. For example, a single household with ₩12M gross income and assets under ₩170M receives about ₩1,482,000; a dual-earner household with ₩40M receives about ₩1,271,000.</div>
+      </details>
+      <details class="faq">
+        <summary>Does owning assets disqualify me from Korea's EITC?</summary>
+        <div class="answer">Total household assets as of 1 June must be under ₩240 million. If assets are ₩170 million or more but under ₩240 million, only 50% of the calculated credit is paid; under ₩170 million the full amount is paid. Houses, land, buildings, cars, lease deposits and savings are all counted, and debts are not deducted. The asset test did not change in the 2027 reform.</div>
+      </details>
+      <details class="faq">
+        <summary>What is the difference between total income and gross wage income?</summary>
+        <div class="answer">Eligibility is judged on total income, which includes wage income, business income, religious income, interest, dividends, pensions and other income (tax-exempt income, retirement income and capital gains are excluded). The credit amount is calculated only on wage, business and religious income combined. If you receive the National Pension or a private pension, include it when checking your total income against the limit.</div>
+      </details>
+      <details class="faq">
+        <summary>How are household types defined?</summary>
+        <div class="answer">A single household has no spouse, no dependent child under 18 and no parent or direct ascendant aged 70 or older. A single-earner household has a spouse whose gross income is under ₩3 million, or (without a spouse) a child under 18 or a parent aged 70 or older living with the applicant with income of ₩1 million or less. A dual-earner household is one where both the applicant and the spouse each earn ₩3 million or more in gross income.</div>
+      </details>
+      <details class="faq">
+        <summary>What is Korea's 2027 median income and what are the benefit thresholds?</summary>
+        <div class="answer">The 2027 median income is 6.70% higher than 2026, the largest increase on record: ₩6,929,885 per month for a 4-person household (₩6,494,738 in 2026), ₩2,736,042 for 1 person, ₩4,480,645 for 2 and ₩5,718,091 for 3. The benefit eligibility thresholds keep the same ratios as 2026: livelihood benefit 32%, medical benefit 40%, housing benefit 48% and education benefit 50%. For a 4-person household that is ₩2,217,563 / ₩2,771,954 / ₩3,326,345 / ₩3,464,943 per month. Ministry of Health and Welfare Notice 2026-157 applies from 1 January 2027.</div>
+      </details>
+      <details class="faq">
+        <summary>Where do I apply for Korea's EITC?</summary>
+        <div class="answer">Apply on Hometax (hometax.go.kr) or the mobile app Son-Tax, by ARS on 1544-9944, or with help at a local community centre (주민센터) or tax office. The regular claim period is May–June of the following year and late claims are accepted until 30 November. Confirm exact dates and your final amount with Hometax or the National Tax Service helpline 126.</div>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      <span>© 2026 Ansim Garim · a free tool built as a personal project.</span>
+      <nav aria-label="Footer">
+        <a href="./">Mask &amp; redact</a>
+        <a href="codegen.html">Password generator</a>
+        <a href="pdf-tools.html">PDF tools</a>
+        <a href="image-converter.html">Image converter</a>
+        <a href="yearend-tax.html">Year-end tax refund</a>
+        <a href="severance-unemployment.html">Severance &amp; unemployment</a>
+        <a href="eitc-welfare.html">EITC &amp; median income</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="contact.html">Contact</a>
+        <a href="paradox-game.html">Paradox challenge</a>
+        <a href="merge-game.html">🍉 Fruit merge</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script src="../assets/eitc-welfare.js?v=1" defer></script>
+</body>
+</html>
