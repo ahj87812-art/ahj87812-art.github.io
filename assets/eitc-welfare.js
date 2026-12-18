@@ -189,6 +189,7 @@
       if (limEl) limEl.textContent = isEn ? 'Income under ' + man(tr.limit) : '소득 ' + man(tr.limit) + ' 원 미만';
       if (mxEl) mxEl.textContent = isEn ? 'Max ' + man(tr.max) : '최대 ' + man(tr.max) + ' 원';
     }
+    setText('ewTypeYearUnit', isEn ? r.year + ' income-year figures' : r.year + '년 소득분 기준');
 
     /* hero */
     var kicker = isEn
@@ -254,7 +255,7 @@
       var msgs = [];
       if (r.overIncome) msgs.push(isEn
         ? '<strong>Income over the limit:</strong> total income (' + won(r.total) + ') must be under ' + won(r.rule.limit) + ' for a ' + typeName.toLowerCase() + '.'
-        : '<strong>소득기준 초과:</strong> ' + typeName + '은(는) 총소득 ' + won(r.rule.limit) + ' 미만이어야 합니다. 입력한 총소득은 ' + won(r.total) + '입니다.');
+        : '<strong>소득기준 초과:</strong> ' + typeName + '의 소득기준은 총소득 ' + won(r.rule.limit) + ' 미만입니다. 입력한 총소득은 ' + won(r.total) + '입니다.');
       if (r.overProp) msgs.push(isEn
         ? '<strong>Asset limit exceeded:</strong> household assets of ' + won(r.prop) + ' are ₩240M or more (debts are not deducted).'
         : '<strong>재산기준 초과:</strong> 가구원 재산 합계 ' + won(r.prop) + '이 2억 4,000만 원 이상입니다(가장 낮은 날이 아니라 6월 1일 기준, 부채는 차감하지 않습니다).');
