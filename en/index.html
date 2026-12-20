@@ -102,6 +102,38 @@
     ]
   }
   </script>
+  <style>
+    /* Featured card: 2027 US Federal Tax & Take-Home Pay Calculator */
+    .feature-us a {
+      display: flex; flex-direction: column; gap: 6px; padding: 16px 16px 15px; border-radius: 18px;
+      text-decoration: none; color: #ffffff; position: relative; overflow: hidden;
+      background:
+        radial-gradient(120% 150% at 100% 0%, rgba(110, 231, 183, 0.36) 0%, transparent 55%),
+        linear-gradient(135deg, #04231c 0%, #065f46 52%, #0f766e 100%);
+      box-shadow: 0 10px 26px rgba(7, 30, 52, 0.20); border: 1px solid rgba(16, 185, 129, 0.45);
+      transition: transform .1s ease, box-shadow .15s ease;
+    }
+    .feature-us a:hover { box-shadow: 0 14px 30px rgba(7, 30, 52, 0.28); }
+    .feature-us a:active { transform: scale(0.99); }
+    .fu-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .fu-badge {
+      font-size: 0.66rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .fu-flag { font-size: 1.25rem; line-height: 1; }
+    .fu-title { font-size: clamp(1.08rem, 4.6vw, 1.32rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+    .fu-sub { font-size: 0.8rem; line-height: 1.55; color: rgba(255, 255, 255, 0.88); word-break: keep-all; }
+    .fu-facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .fu-facts span {
+      font-size: 0.68rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13); border: 1px solid rgba(255, 255, 255, 0.2);
+      font-family: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums;
+    }
+    .fu-cta {
+      align-self: flex-start; margin-top: 6px; font-size: 0.84rem; font-weight: 800;
+      padding: 8px 14px; border-radius: 10px; background: #ffffff; color: #065f46; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+  </style>
 </head>
 <body>
   <div class="wrap">
@@ -140,6 +172,7 @@
       <a href="car-tax-2027.html">2027 Korea Car Tax Prepayment Calculator</a>
       <a href="child-benefit-2027.html">2027 Korea Child Benefit Checker</a>
       <a href="minwage-2027.html">2027 Korea Minimum Wage &amp; Weekly Pay</a>
+      <a href="us-tax-2027.html">2027 US Tax &amp; Paycheck Calculator</a>
       <a href="paradox-game.html">Paradox challenge</a>
       <a href="merge-game.html">🍉 Fruit merge</a>
     </nav>
@@ -148,6 +181,24 @@
       <a href="privacy.html">Privacy policy</a>
       <a href="contact.html">Contact</a>
     </div>
+
+    <!-- Featured tool card: 2027 US Federal Tax &amp; Take-Home Pay Calculator (newest tool, shown first) -->
+    <section class="feature-us" aria-label="Featured tool: 2027 US Federal Tax &amp; Take-Home Pay Calculator">
+      <a href="us-tax-2027.html">
+        <span class="fu-top">
+          <span class="fu-badge">New · 2027 IRS numbers</span>
+          <span class="fu-flag" aria-hidden="true">🇺🇸</span>
+        </span>
+        <span class="fu-title">2027 US Federal Tax &amp; Take-Home Pay Calculator</span>
+        <span class="fu-sub">Take-home pay, effective tax rate, marginal bracket, Social Security (6.2% up to the $192,300 wage base), Medicare and a 2027 bracket breakdown chart — for Single, Married Filing Jointly and Head of Household.</span>
+        <span class="fu-facts">
+          <span>Std. deduction $16,600 / $33,200 / $24,925</span>
+          <span>401(k) up to $25,500</span>
+          <span>Free · no sign-up</span>
+        </span>
+        <span class="fu-cta">Open the 2027 US tax calculator →</span>
+      </a>
+    </section>
 
     <!-- Ad slot A: above the tool (ins tag goes here after approval; fixed height prevents CLS) -->
     <div class="ad-slot" data-ad-slot="home-top">
@@ -279,6 +330,7 @@
         <a href="car-tax-2027.html">2027 Korea Car Tax Prepayment Calculator</a>
         <a href="child-benefit-2027.html">2027 Korea Child Benefit Checker</a>
         <a href="minwage-2027.html">2027 Korea Minimum Wage &amp; Weekly Pay</a>
+        <a href="us-tax-2027.html">2027 US Tax &amp; Paycheck Calculator</a>
         <a href="about.html">About</a>
         <a href="privacy.html">Privacy</a>
         <a href="contact.html">Contact</a>

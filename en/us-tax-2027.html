@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <!-- Google Analytics 4 (gtag.js) — measurement ID: G-HGKHHLEKV3 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HGKHHLEKV3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HGKHHLEKV3');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2027 US Federal Tax &amp; Take-Home Pay Calculator — IRS 2027 Brackets, FICA &amp; 401(k)</title>
+  <meta name="description" content="Free 2027 US federal tax calculator using the official IRS 2027 numbers (IR-2026-133, Rev. Proc. 2026-35): standard deduction $16,600 single / $33,200 married jointly / $24,925 head of household, 2027 brackets (10%–37%), Social Security 6.2% up to the $192,300 wage base, Medicare 1.45% + 0.9% above $200k/$250k, and the $25,500 401(k) limit. Enter a salary for take-home pay, effective rate, marginal bracket and a 2027 bracket breakdown chart. Runs in your browser." />
+  <meta name="keywords" content="2027 tax calculator, 2027 federal income tax brackets, 2027 standard deduction, 2027 tax bracket calculator, take home pay calculator 2027, paycheck calculator 2027, 2027 Social Security wage base 192300, 2027 401k limit 25500, FICA calculator, effective tax rate, marginal tax bracket, IRS Rev. Proc. 2026-35, IR-2026-133, married filing jointly 2027, head of household 2027, additional medicare tax" />
+  <link rel="canonical" href="https://ahj87812-art.github.io/en/us-tax-2027.html" />
+  <meta name="theme-color" content="#059669" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ansim Garim" />
+  <meta property="og:title" content="2027 US Federal Tax &amp; Take-Home Pay Calculator — IRS 2027 Brackets, FICA &amp; 401(k)" />
+  <meta property="og:description" content="2027 IRS numbers are official: standard deduction $16,600 / $33,200 / $24,925, Social Security cap $192,300, 401(k) limit $25,500. See your take-home pay, effective rate and bracket breakdown in one screen." />
+  <meta property="og:url" content="https://ahj87812-art.github.io/en/us-tax-2027.html" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../assets/site.css" />
+
+  <!-- Google AdSense auto ads — publisher ID: ca-pub-8322791452555511
+       (The .ad-slot containers keep a fixed height so ad loading causes no CLS.) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8322791452555511" crossorigin="anonymous"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "2027 US Federal Tax & Take-Home Pay Calculator",
+        "url": "https://ahj87812-art.github.io/en/us-tax-2027.html",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any modern browser (Windows, macOS, Android, iOS)",
+        "inLanguage": "en",
+        "description": "Free calculator for 2027 US federal taxes: federal income tax with the 2027 IRS brackets and standard deduction, Social Security (6.2% up to $192,300), Medicare (1.45% + 0.9% over $200,000/$250,000) and pre-tax 401(k) up to $25,500. Shows take-home pay, effective tax rate, marginal bracket and a 2027 bracket breakdown chart.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "2027 standard deduction: $16,600 single, $33,200 married filing jointly, $24,925 head of household (IR-2026-133, Rev. Proc. 2026-35)",
+          "2027 federal income tax brackets 10% to 37% for Single, Married Filing Jointly and Head of Household",
+          "Social Security 6.2% on the first $192,300 of wages (2027 SSA wage base; maximum $11,922.60)",
+          "Medicare 1.45% on all wages plus 0.9% Additional Medicare Tax over $200,000 ($250,000 joint)",
+          "Pre-tax 401(k) contribution by dollar amount or percent, capped at $25,500 (2027 IRS Notice 2026-66)",
+          "Take-home pay, effective tax rate, marginal bracket and a 2027 bracket breakdown bar chart",
+          "Pay frequency toggle: annual, monthly and bi-weekly",
+          "100% browser-local calculation (nothing is uploaded)"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What are the 2027 federal income tax brackets and standard deduction?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The IRS released the 2027 inflation adjustments on November 5, 2026 (IR-2026-133, Rev. Proc. 2026-35). For tax year 2027 the standard deduction is $16,600 for single filers and married filing separately, $33,200 for married filing jointly, and $24,925 for head of household. The seven tax rates stay at 10%, 12%, 22%, 24%, 32%, 35% and 37%. For single filers the taxable-income thresholds are $12,800, $52,025, $109,125, $208,325, $264,550 and $661,375; for married filing jointly $25,600, $104,050, $218,250, $416,650, $529,100 and $793,650; for head of household $18,250, $69,650, $109,100, $208,300, $264,550 and $661,350."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much tax is taken out of a $60,000 salary in 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For a single filer with $60,000 of gross wages and no 401(k) contribution: the $16,600 standard deduction leaves $43,400 of taxable income. Federal income tax is $4,952 (10% on the first $12,800 = $1,280, plus 12% on the remaining $30,600 = $3,672). Social Security is $3,720 (6.2%) and Medicare is $870 (1.45%). Total federal tax is $9,542, an effective rate of 15.9%, leaving $50,458 a year — about $4,204.83 a month or $1,940.69 bi-weekly. The marginal bracket is 12%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the 2027 Social Security wage base and the maximum Social Security tax?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Social Security Administration set the 2027 OASDI contribution and benefit base at $192,300 (Federal Register 91 FR 67380, October 26, 2026), up from $184,500 in 2026. Employees pay 6.2% up to that cap — a maximum of $11,922.60 — and wages above $192,300 are subject only to the 1.45% Medicare tax. In 2026 the maximum was $11,439."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the Additional Medicare Tax in 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An extra 0.9% Medicare tax applies to wages over $200,000 for single filers and heads of household, and over $250,000 for married couples filing jointly. The thresholds are set by statute and are not indexed for inflation. Employers withhold the extra 0.9% only on wages above $200,000 regardless of filing status; the joint threshold is settled on the tax return. On $250,000 of single wages the extra tax is $450 (0.9% × $50,000)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much can I contribute to a 401(k) in 2027, and does it lower my taxes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The 2027 elective deferral limit for 401(k), 403(b), governmental 457 plans and the TSP is $25,500, up from $24,500 (IRS Notice 2026-66, IR-2026-136). If you are 50 or older you can add an $8,500 catch-up contribution, and those aged 60–63 can add $11,750. Traditional pre-tax 401(k) contributions reduce federal taxable income — saving tax at your marginal rate — but they do not reduce Social Security or Medicare tax. In this calculator a pre-tax contribution is capped at $25,500 and at your gross salary."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between effective and marginal tax rate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your marginal bracket is the rate that applies to your last dollar of taxable income — 12% for a single filer with $43,400 of taxable income in 2027. Your effective rate is total federal tax divided by gross salary — 15.9% for a single worker earning $60,000 once Social Security and Medicare are included (federal income tax alone is 8.3%). Your marginal rate matters for deciding how much the next dollar saved in a 401(k) is worth."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this calculator include state and local taxes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It estimates federal taxes only — federal income tax, Social Security and Medicare. State and local income taxes, state disability or paid family leave programs and city taxes are not included. Estimated federal taxes only; state/local taxes not included. Verify with IRS.gov or a CPA before making decisions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is not included in the estimate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The estimate assumes a W-2 employee under 65 who takes the standard deduction and has no other income. It does not include itemized deductions, the additional standard deduction for age 65+ or blindness (+$1,700, or +$2,100 if unmarried), the 2027 Child Tax Credit ($2,300 per qualifying child; refundable up to $1,800), the Earned Income Tax Credit, pre-tax health insurance premiums or HSA contributions, other pre-tax deductions, multiple jobs, self-employment tax, or credits and adjustments."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between Single, Married Filing Jointly and Head of Household?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Single applies to unmarried filers without dependents. Married Filing Jointly combines both spouses' income on one return and doubles the bracket widths and the standard deduction ($33,200 in 2027). Head of Household applies to an unmarried person who paid more than half the cost of a home for a qualifying dependent and gets a wider standard deduction ($24,925) and lower bracket thresholds than a single filer. Married filing separately uses the single brackets with a $16,600 standard deduction."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do these 2027 numbers come from?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard deduction and brackets: IRS IR-2026-133 (Nov 5, 2026) and Rev. Proc. 2026-35. Social Security wage base of $192,300: SSA notice published at 91 FR 67380 (Oct 26, 2026). 2027 401(k) limit of $25,500: IRS Notice 2026-66 / IR-2026-136 (Nov 12, 2026). The 6.2% and 1.45% rates and the 0.9% Additional Medicare Tax are set by statute. Re-check the figures against IRS.gov or SSA.gov before acting."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* 2027 US Federal Tax & Take-Home Pay Calculator — page styles (layered on site.css) */
+    .tx-stack { display: flex; flex-direction: column; gap: 14px; }
+    .tx-stack [hidden] { display: none !important; }
+    .tx-card { display: flex; flex-direction: column; gap: 12px; }
+    .tx-banner {
+      display: flex; align-items: flex-start; gap: 10px;
+      background: var(--accent-soft); color: var(--accent-text);
+      border-radius: 12px; padding: 11px 13px;
+      font-size: 0.8rem; line-height: 1.55;
+    }
+    .tx-banner strong { color: inherit; }
+    .tx-banner .ic { flex-shrink: 0; margin-top: 1px; }
+    .tx-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .tx-section-head h2 { font-size: 1rem; margin: 0; letter-spacing: -0.015em; }
+    .tx-section-head .meta { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+    .tx-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .tx-grid.two { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .tx-field { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .tx-field > label, .tx-field > .tx-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+    .tx-unit { font-size: 0.68rem; color: var(--muted); font-weight: 500; }
+    .tx-field .hint { font-size: 0.69rem; color: var(--muted); line-height: 1.5; text-align: left; }
+    .tx-field .hint strong { color: var(--text); }
+
+    /* status + frequency segments */
+    .tx-status-seg button { white-space: normal; line-height: 1.25; font-size: 0.8rem; padding: 9px 6px; flex: 1 1 30%; }
+    .tx-status-seg button small { display: block; font-size: 0.64rem; font-weight: 600; color: var(--muted); margin-top: 1px; }
+    .tx-status-seg button.active small { color: var(--accent-text); }
+    .tx-freq-seg button { font-size: 0.82rem; }
+
+    /* money input */
+    .tx-money { display: flex; align-items: center; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0 10px; transition: border-color .15s, box-shadow .15s; }
+    .tx-money:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+    .tx-money .cur { font-weight: 800; color: var(--muted); font-size: 0.95rem; }
+    .tx-money input[type="number"] {
+      border: none; background: transparent; padding: 9px 0; width: 100%; outline: none; color: var(--text);
+      font-family: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1.02rem; letter-spacing: -0.01em;
+      -moz-appearance: textfield; appearance: textfield;
+    }
+    .tx-money input[type="number"]::-webkit-outer-spin-button,
+    .tx-money input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .tx-money.small input[type="number"] { font-size: 0.95rem; padding: 8px 0; }
+
+    /* quick buttons */
+    .tx-quick { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tx-quick .btn.small { padding: 5px 9px; font-size: 0.76rem; border-radius: 9px; }
+    .tx-quick .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); }
+
+    /* salary presets */
+    .tx-presets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+    .tx-preset-btn {
+      appearance: none; cursor: pointer; font-family: inherit; text-align: center;
+      display: flex; flex-direction: column; gap: 1px; min-width: 0;
+      padding: 8px 4px 7px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+      transition: border-color .15s, background .15s, transform .08s, box-shadow .15s;
+    }
+    .tx-preset-btn:active { transform: scale(0.97); }
+    .tx-preset-btn .p-name { font-size: 0.84rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
+    .tx-preset-btn .p-sub { font-size: 0.62rem; color: var(--muted); font-weight: 600; line-height: 1.3; }
+    .tx-preset-btn[aria-pressed="true"] {
+      border-color: var(--accent); background: var(--accent-soft);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+    .tx-preset-btn[aria-pressed="true"] .p-sub { color: var(--accent-text); }
+
+    /* 401(k) mode toggle */
+    .tx-krow { display: flex; gap: 6px; align-items: stretch; }
+    .tx-krow .tx-money { flex: 1 1 auto; min-width: 0; }
+    .tx-kmode { display: flex; flex: 0 0 auto; gap: 3px; padding: 3px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+    .tx-kmode button {
+      appearance: none; border: none; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 0.8rem; font-weight: 800; padding: 0 10px; border-radius: 7px; cursor: pointer;
+      font-family: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+    }
+    .tx-kmode button.active { background: var(--accent); color: #ffffff; }
+
+    /* notices */
+    .tx-notice {
+      border-radius: 12px; padding: 10px 12px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      font-size: 0.76rem; line-height: 1.55; color: var(--muted);
+    }
+    .tx-notice strong { color: var(--text); }
+    .tx-notice.gold { border-color: rgba(217, 119, 6, 0.4); background: rgba(251, 191, 36, 0.1); color: #78350f; }
+    .tx-notice.gold strong { color: #78350f; }
+
+    /* hero take-home card */
+    .tx-hero {
+      position: relative; overflow: hidden; border-radius: 18px; padding: 16px 16px 15px;
+      display: flex; flex-direction: column; gap: 4px; color: #ffffff;
+      background:
+        radial-gradient(120% 150% at 100% 0%, rgba(110, 231, 183, 0.38) 0%, transparent 55%),
+        linear-gradient(135deg, #04231c 0%, #065f46 52%, #0f766e 100%);
+      box-shadow: 0 12px 28px rgba(7, 30, 52, 0.22);
+    }
+    .tx-hero-tag {
+      align-self: flex-start; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.05em;
+      padding: 3px 10px; border-radius: 999px; text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .tx-hero-label { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.78); margin-top: 5px; }
+    .tx-hero-amt {
+      font-family: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.85rem, 8.6vw, 2.55rem); font-weight: 800; letter-spacing: -0.045em;
+      line-height: 1.1; word-break: break-all; color: #ffffff;
+    }
+    #txHeroAmt {
+      background: linear-gradient(90deg, #ffffff 0%, #a7f3d0 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    }
+    .tx-hero-amt .u { font-size: 0.4em; font-weight: 700; letter-spacing: 0; margin-left: 4px; color: rgba(255, 255, 255, 0.85); }
+    .tx-hero-sub { font-size: 0.8rem; line-height: 1.55; color: rgba(255, 255, 255, 0.88); word-break: keep-all; }
+    .tx-hero-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+    .tx-hero-chip {
+      font-size: 0.7rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22);
+      font-family: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* stat grid */
+    .tx-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .tx-stat {
+      border: 1px solid var(--border); background: var(--surface-2);
+      border-radius: 14px; padding: 11px 11px 10px;
+      display: flex; flex-direction: column; gap: 2px; min-width: 0;
+    }
+    .tx-stat.hl { border-color: var(--accent); background: var(--accent-soft); }
+    .tx-stat-label { font-size: 0.7rem; font-weight: 700; color: var(--muted); line-height: 1.3; }
+    .tx-stat.hl .tx-stat-label { color: var(--accent-text); }
+    .tx-stat-amt {
+      font-family: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.05rem, 4.6vw, 1.32rem); font-weight: 800; letter-spacing: -0.03em;
+      line-height: 1.2; word-break: break-all;
+    }
+    .tx-stat-amt .u { font-size: 0.58em; margin-left: 2px; font-weight: 700; color: var(--muted); letter-spacing: 0; }
+    .tx-stat.hl .tx-stat-amt .u { color: var(--accent-text); }
+    .tx-stat-sub { font-size: 0.66rem; font-weight: 600; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+    .tx-stat.hl .tx-stat-sub { color: var(--accent-text); }
+
+    /* bracket breakdown bar chart */
+    .tx-chart { display: flex; flex-direction: column; gap: 8px; }
+    .tx-bar {
+      display: flex; width: 100%; height: 32px; border-radius: 10px; overflow: hidden;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .tx-seg {
+      height: 100%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.66rem; font-weight: 800; color: #ffffff; min-width: 0; overflow: hidden;
+      white-space: nowrap; letter-spacing: 0.01em; transition: width .25s ease;
+    }
+    .tx-seg.sd { background: repeating-linear-gradient(135deg, #cbd5e1 0 5px, #e2e8f0 5px 10px); color: #334155; }
+    .tx-seg.k401 { background: #64748b; }
+    .tx-seg.b10 { background: #10b981; }
+    .tx-seg.b12 { background: #06b6d4; }
+    .tx-seg.b22 { background: #6366f1; }
+    .tx-seg.b24 { background: #8b5cf6; }
+    .tx-seg.b32 { background: #d946ef; }
+    .tx-seg.b35 { background: #f59e0b; }
+    .tx-seg.b37 { background: #ef4444; }
+    @media (prefers-color-scheme: dark) {
+      .tx-seg.sd { background: repeating-linear-gradient(135deg, #64748b 0 5px, #475569 5px 10px); color: #f1f5f9; }
+    }
+    .tx-bar-axis { display: flex; justify-content: space-between; font-size: 0.64rem; color: var(--muted); font-weight: 600; font-family: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .tx-legend { display: flex; flex-wrap: wrap; gap: 6px 7px; }
+    .tx-lg {
+      display: inline-flex; align-items: center; gap: 5px; font-size: 0.71rem; font-weight: 600;
+      color: var(--muted); background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 999px; padding: 4px 9px; line-height: 1.35;
+    }
+    .tx-lg i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+    .tx-lg b { color: var(--text); font-family: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; font-weight: 800; }
+
+    /* tables */
+    .tx-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .tx-detail td, .tx-detail th { font-size: 0.78rem; padding: 8px 6px; vertical-align: top; }
+    .tx-detail td small { display: block; font-size: 0.65rem; color: var(--muted); font-weight: 500; line-height: 1.4; margin-top: 1px; }
+    .tx-detail td.num, .tx-detail th.num { white-space: nowrap; font-weight: 700; }
+    .tx-detail tr.hl td { background: var(--accent-soft); }
+    .tx-detail tr.total td { border-top: 2px solid var(--border); font-weight: 800; }
+    .tx-detail tr.sub td { color: var(--muted); }
+    .tx-dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+    .tx-brk td small, .tx-facts td small, .tx-ex td small { display: block; font-size: 0.65rem; color: var(--muted); font-weight: 500; line-height: 1.4; }
+    .tx-brk tr.hl td, .tx-facts tr.hl td { background: var(--accent-soft); font-weight: 800; }
+    .tx-brk td.num, .tx-brk th.num, .tx-facts td.num, .tx-ex td.num { white-space: nowrap; }
+    .tx-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tx-actions .btn.primary { width: auto; flex: 1 1 180px; padding: 11px 16px; font-size: 0.9rem; }
+    .tx-actions .status-line { flex: 1 1 140px; }
+    .prose .tx-callout {
+      border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 0 12px 12px 0;
+      background: var(--surface-2); font-size: 0.86rem; line-height: 1.65;
+    }
+    .prose .tx-callout.gold { border-left-color: #d97706; }
+    .prose .tx-num { font-family: ui-monospace, 'JetBrains Mono', SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; font-weight: 700; }
+    .tx-tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; list-style: none; padding: 0; margin: 0; }
+    .tx-tools li { margin: 0; }
+    .tx-tools a {
+      display: flex; flex-direction: column; gap: 2px; height: 100%;
+      padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2);
+      text-decoration: none; color: var(--text); transition: border-color .15s, transform .08s;
+    }
+    .tx-tools a:active { transform: scale(0.98); }
+    .tx-tools a:hover { border-color: var(--accent); }
+    .tx-tools .t-name { font-size: 0.84rem; font-weight: 800; letter-spacing: -0.01em; }
+    .tx-tools .t-sub { font-size: 0.7rem; color: var(--muted); font-weight: 600; line-height: 1.4; }
+
+    @media (min-width: 720px) {
+      .tx-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .tx-presets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .tx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tx-grid.two { grid-template-columns: 1fr; }
+      .tx-stat { padding: 10px 9px 9px; }
+      .tx-quick .btn.small { padding: 5px 8px; font-size: 0.72rem; }
+      .tx-hero { padding: 14px 14px 13px; }
+    }
+    @media (max-width: 400px) {
+      .tx-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="./">
+        <div class="shield" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Ansim Garim</h1>
+          <p class="sub">2027 US Federal Tax &amp; Take-Home Pay Calculator</p>
+        </div>
+      </a>
+      <div class="header-tools">
+        <div class="badge"><span class="dot"></span>0% uploaded · runs on your device</div>
+      </div>
+    </header>
+
+    <nav class="nav" aria-label="Tools">
+      <a href="./">Mask &amp; redact</a>
+      <a href="codegen.html">Password generator</a>
+      <a href="pdf-tools.html">PDF tools</a>
+      <a href="image-converter.html">Image converter</a>
+      <a href="yearend-tax.html">Year-end tax refund</a>
+      <a href="severance-unemployment.html">Severance &amp; unemployment</a>
+      <a href="eitc-welfare.html">EITC &amp; median income</a>
+      <a href="salary-2027.html">2027 Korea Net Pay Calculator</a>
+      <a href="car-tax-2027.html">2027 Korea Car Tax Prepayment Calculator</a>
+      <a href="child-benefit-2027.html">2027 Korea Child Benefit Checker</a>
+      <a href="minwage-2027.html">2027 Korea Minimum Wage &amp; Weekly Pay</a>
+      <a href="us-tax-2027.html" aria-current="page">2027 US Tax &amp; Paycheck Calculator</a>
+      <a href="paradox-game.html">Paradox challenge</a>
+      <a href="merge-game.html">🍉 Fruit merge</a>
+    </nav>
+    <div class="nav-sub" aria-label="Site">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- Ad slot: above the calculator (ins tag goes here after approval; fixed height prevents CLS) -->
+    <div class="ad-slot" data-ad-slot="us-tax-top">
+      <!--
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8322791452555511" data-ad-slot="ACTUAL_AD_UNIT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <main class="tx-stack" id="tx-calc">
+      <div class="tx-banner">
+        <svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h4a1.8 1.8 0 0 1 0 3.6h-3a1.8 1.8 0 0 0 0 3.6h4"/></svg>
+        <span><strong>2027 IRS numbers are official</strong> (IR-2026-133, Nov 5, 2026 · Rev. Proc. 2026-35). Standard deduction <strong>$16,600</strong> single · <strong>$33,200</strong> married filing jointly · <strong>$24,925</strong> head of household. Social Security wage base <strong>$192,300</strong> (max $11,922.60) · Medicare 1.45% + 0.9% over $200k/$250k · 401(k) elective deferral limit <strong>$25,500</strong>. <em>Estimated federal taxes only; state/local taxes not included. Verify with IRS.gov or a CPA.</em></span>
+      </div>
+
+      <!-- ══════════ ① INPUT ══════════ -->
+      <section class="card tx-card" aria-label="2027 US federal tax calculator input">
+        <div class="tx-section-head">
+          <h2>① Your salary &amp; filing status</h2>
+          <span class="meta">2027 tax year · single/joint return</span>
+        </div>
+
+        <div class="tx-field">
+          <span class="tx-label" id="txStatusLabel">Filing status <span class="tx-unit">2027 brackets &amp; standard deduction</span></span>
+          <div class="seg tx-status-seg" id="txStatus" role="group" aria-labelledby="txStatusLabel">
+            <button type="button" data-status="single" class="active" aria-pressed="true">Single<small>$16,600 std. ded.</small></button>
+            <button type="button" data-status="mfj" aria-pressed="false">Married Filing Jointly<small>$33,200 std. ded.</small></button>
+            <button type="button" data-status="hoh" aria-pressed="false">Head of Household<small>$24,925 std. ded.</small></button>
+          </div>
+        </div>
+
+        <div class="tx-grid two">
+          <div class="tx-field">
+            <label for="txGross">Annual gross salary <span class="tx-unit">USD / year</span></label>
+            <div class="tx-money">
+              <span class="cur" aria-hidden="true">$</span>
+              <input type="number" id="txGross" inputmode="decimal" min="0" max="10000000" step="1000" value="60000" aria-describedby="txGrossHint" />
+            </div>
+            <span class="hint" id="txGrossHint">W-2 wages before taxes and deductions. Enter any amount — <strong>0 to $10,000,000</strong>.</span>
+          </div>
+          <div class="tx-field">
+            <span class="tx-label">Quick salary presets</span>
+            <div class="tx-presets" id="txPresets" role="group" aria-label="Salary presets">
+              <button type="button" class="tx-preset-btn" data-gross="40000" aria-pressed="false"><span class="p-name">$40K</span><span class="p-sub">$3,333/mo</span></button>
+              <button type="button" class="tx-preset-btn" data-gross="60000" aria-pressed="true"><span class="p-name">$60K</span><span class="p-sub">$5,000/mo</span></button>
+              <button type="button" class="tx-preset-btn" data-gross="85000" aria-pressed="false"><span class="p-name">$85K</span><span class="p-sub">$7,083/mo</span></button>
+              <button type="button" class="tx-preset-btn" data-gross="120000" aria-pressed="false"><span class="p-name">$120K</span><span class="p-sub">$10,000/mo</span></button>
+              <button type="button" class="tx-preset-btn" data-gross="180000" aria-pressed="false"><span class="p-name">$180K</span><span class="p-sub">$15,000/mo</span></button>
+            </div>
+            <span class="hint">One tap fills the gross salary field.</span>
+          </div>
+        </div>
+
+        <div class="tx-grid two">
+          <div class="tx-field">
+            <label for="txK401">Pre-tax 401(k) contribution <span class="tx-unit">optional · 2027 limit $25,500</span></label>
+            <div class="tx-krow">
+              <div class="tx-money small">
+                <span class="cur" id="txK401Cur" aria-hidden="true">$</span>
+                <input type="number" id="txK401" inputmode="decimal" min="0" step="100" value="0" aria-describedby="txK401Hint" />
+              </div>
+              <div class="tx-kmode" id="txK401Mode" role="group" aria-label="401(k) input unit">
+                <button type="button" data-kmode="$" class="active" aria-pressed="true">$</button>
+                <button type="button" data-kmode="%" aria-pressed="false">%</button>
+              </div>
+            </div>
+            <div class="tx-quick" id="txK401Quick" aria-label="401(k) quick amounts">
+              <button type="button" class="btn small" data-kq="$:0" aria-pressed="true">$0</button>
+              <button type="button" class="btn small" data-kq="%:5" aria-pressed="false">5%</button>
+              <button type="button" class="btn small" data-kq="%:10" aria-pressed="false">10%</button>
+              <button type="button" class="btn small" data-kq="max" aria-pressed="false">Max $25,500</button>
+            </div>
+            <span class="hint" id="txK401Hint">Lowers federal <strong>income tax</strong> only — Social Security and Medicare are still taken on your full salary. 2027 elective deferral limit: $25,500 (IRS Notice 2026-66).</span>
+          </div>
+          <div class="tx-field">
+            <span class="tx-label" id="txFreqLabel">Pay frequency display <span class="tx-unit">updates the result cards</span></span>
+            <div class="seg tx-freq-seg" id="txFreq" role="group" aria-labelledby="txFreqLabel">
+              <button type="button" data-freq="annual" class="active" aria-pressed="true">Annual</button>
+              <button type="button" data-freq="monthly" aria-pressed="false">Monthly</button>
+              <button type="button" data-freq="biweekly" aria-pressed="false">Bi-weekly</button>
+            </div>
+            <span class="hint">Annual = 1 year · Monthly = annual ÷ 12 · Bi-weekly = annual ÷ 26 paychecks. The full table below always shows all three.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ ② RESULT ══════════ -->
+      <section class="card tx-card" aria-label="2027 US federal tax calculator result" aria-live="polite">
+        <div class="tx-section-head">
+          <h2>② Result</h2>
+          <span class="meta" id="txResultMeta">—</span>
+        </div>
+
+        <div class="tx-hero">
+          <span class="tx-hero-tag" id="txHeroTag">2027 · SINGLE</span>
+          <span class="tx-hero-label">Take-home pay</span>
+          <div class="tx-hero-amt"><span id="txHeroAmt">—</span><span class="u" id="txHeroUnit"></span></div>
+          <div class="tx-hero-sub" id="txHeroSub">—</div>
+          <div class="tx-hero-chips" id="txHeroChips"></div>
+        </div>
+
+        <div class="tx-stats">
+          <div class="tx-stat hl">
+            <span class="tx-stat-label">Effective tax rate</span>
+            <span class="tx-stat-amt" id="stEff">—</span>
+            <span class="tx-stat-sub" id="stEffSub">—</span>
+          </div>
+          <div class="tx-stat">
+            <span class="tx-stat-label">Marginal tax bracket</span>
+            <span class="tx-stat-amt" id="stMarg">—</span>
+            <span class="tx-stat-sub" id="stMargSub">—</span>
+          </div>
+          <div class="tx-stat">
+            <span class="tx-stat-label">Federal income tax</span>
+            <span class="tx-stat-amt" id="stIncome">—</span>
+            <span class="tx-stat-sub" id="stIncomeSub">—</span>
+          </div>
+          <div class="tx-stat">
+            <span class="tx-stat-label">Social Security (FICA)</span>
+            <span class="tx-stat-amt" id="stSS">—</span>
+            <span class="tx-stat-sub" id="stSSSub">—</span>
+          </div>
+          <div class="tx-stat">
+            <span class="tx-stat-label">Medicare</span>
+            <span class="tx-stat-amt" id="stMed">—</span>
+            <span class="tx-stat-sub" id="stMedSub">—</span>
+          </div>
+          <div class="tx-stat">
+            <span class="tx-stat-label">Standard deduction</span>
+            <span class="tx-stat-amt" id="stStd">—</span>
+            <span class="tx-stat-sub" id="stStdSub">—</span>
+          </div>
+          <div class="tx-stat">
+            <span class="tx-stat-label">Pre-tax 401(k)</span>
+            <span class="tx-stat-amt" id="st401">—</span>
+            <span class="tx-stat-sub" id="st401Sub">—</span>
+          </div>
+          <div class="tx-stat">
+            <span class="tx-stat-label">Total federal taxes</span>
+            <span class="tx-stat-amt" id="stTotal">—</span>
+            <span class="tx-stat-sub" id="stTotalSub">—</span>
+          </div>
+        </div>
+
+        <div class="tx-notice gold" id="txNoticeK401" hidden></div>
+        <div class="tx-notice" id="txNoticeZero" hidden></div>
+
+        <div class="tx-scroll">
+          <table class="data-table tx-detail" aria-label="Detailed federal tax calculation">
+            <thead>
+              <tr><th>Line</th><th class="num">Annual</th><th class="num">Monthly</th><th class="num">Bi-weekly</th></tr>
+            </thead>
+            <tbody id="txDetailBody"></tbody>
+          </table>
+        </div>
+
+        <div class="tx-actions">
+          <button type="button" class="btn primary" id="txCopyBtn">📋 Copy result</button>
+          <span class="status-line" id="txCopyMsg" role="status"></span>
+        </div>
+        <div class="note">
+          <strong>Estimated federal taxes only; state/local taxes not included. Verify with IRS.gov or a CPA.</strong>
+          Assumes a W-2 employee under 65 taking the standard deduction, with no other income, credits or itemized deductions. Actual withholding depends on your W-4 and pay period.
+        </div>
+      </section>
+
+      <!-- ══════════ ③ BRACKET BREAKDOWN CHART ══════════ -->
+      <section class="card tx-card" aria-label="2027 bracket breakdown chart">
+        <div class="tx-section-head">
+          <h2>③ 2027 bracket breakdown — where your salary goes</h2>
+          <span class="meta" id="txChartMeta">—</span>
+        </div>
+
+        <div class="tx-chart">
+          <div class="tx-bar" id="txBar" role="img" aria-label="2027 bracket breakdown bar chart"></div>
+          <div class="tx-bar-axis"><span>$0</span><span id="txAxisMid">—</span><span id="txAxisMax">—</span></div>
+          <div class="tx-legend" id="txLegend" aria-label="Chart legend"></div>
+        </div>
+
+        <div class="tx-scroll">
+          <table class="data-table tx-brk" aria-label="2027 bracket breakdown by bracket">
+            <thead>
+              <tr><th>2027 bracket</th><th class="num">Taxable income in bracket</th><th class="num">Rate</th><th class="num">Tax</th></tr>
+            </thead>
+            <tbody id="txBracketBody"></tbody>
+          </table>
+        </div>
+        <div class="note" id="txBracketNote">The bar runs from $0 to your gross salary. Striped = standard deduction (not taxed), grey = pre-tax 401(k), colours = taxable income filling each 2027 bracket in order, from 10% upward. Taxable income = gross salary − pre-tax 401(k) − standard deduction.</div>
+      </section>
+
+      <!-- ══════════ ④ 2027 BRACKETS FOR SELECTED STATUS ══════════ -->
+      <section class="card tx-card" aria-label="2027 federal income tax brackets">
+        <div class="tx-section-head">
+          <h2>④ 2027 federal income tax brackets — <span id="txRefStatus">Single</span></h2>
+          <span class="meta" id="txRefMeta">IRS Rev. Proc. 2026-35 · Table 3 (single)</span>
+        </div>
+        <div class="tx-scroll">
+          <table class="data-table tx-brk" aria-label="2027 federal income tax brackets">
+            <thead>
+              <tr><th>Rate</th><th>Taxable income</th><th class="num">Tax on this bracket (IRS formula)</th></tr>
+            </thead>
+            <tbody id="txRefBody"></tbody>
+          </table>
+        </div>
+        <div class="note">These thresholds apply to <strong>taxable income</strong> — after subtracting your pre-tax 401(k) contribution and the 2027 standard deduction. The highlighted row is your current marginal bracket. Married filing separately uses the single brackets with a $16,600 standard deduction.</div>
+      </section>
+
+      <!-- ══════════ ⑤ 2027 KEY FIGURES ══════════ -->
+      <section class="card tx-card" aria-label="2027 federal tax key figures">
+        <div class="tx-section-head">
+          <h2>⑤ 2027 US federal tax — key figures</h2>
+          <span class="meta">IR-2026-133 · Rev. Proc. 2026-35 · Notice 2026-66 · SSA 2027</span>
+        </div>
+        <div class="tx-scroll">
+          <table class="data-table tx-facts" aria-label="2027 US federal tax key figures">
+            <thead><tr><th>Item</th><th class="num">2027</th><th class="num">2026</th></tr></thead>
+            <tbody>
+              <tr class="hl"><td>Standard deduction — Single / Married filing separately<small>IR-2026-133 · Rev. Proc. 2026-35 §3.15</small></td><td class="num">$16,600</td><td class="num">$16,100</td></tr>
+              <tr><td>Standard deduction — Married filing jointly<small>IR-2026-133 · Rev. Proc. 2026-35 §3.15</small></td><td class="num">$33,200</td><td class="num">$32,200</td></tr>
+              <tr><td>Standard deduction — Head of household<small>IR-2026-133 · Rev. Proc. 2026-35 §3.15</small></td><td class="num">$24,925</td><td class="num">$24,150</td></tr>
+              <tr><td>Additional standard deduction — age 65+ or blind<small>$1,700 each; $2,100 if unmarried and not a surviving spouse (not included in this estimate)</small></td><td class="num">+$1,700<small>unmarried +$2,100</small></td><td class="num">+$1,650<small>unmarried +$2,050</small></td></tr>
+              <tr><td>Social Security (OASDI) wage base<small>SSA / Federal Register 91 FR 67380 (Oct 26, 2026)</small></td><td class="num">$192,300</td><td class="num">$184,500</td></tr>
+              <tr class="hl"><td>Social Security employee rate &amp; maximum<small>6.2% × wage base; wages above the cap pay only Medicare</small></td><td class="num">6.2%<small>max $11,922.60</small></td><td class="num">6.2%<small>max $11,439</small></td></tr>
+              <tr><td>Medicare (HI) employee rate<small>No wage limit · 2.9% self-employed</small></td><td class="num">1.45%</td><td class="num">1.45%</td></tr>
+              <tr><td>Additional Medicare Tax<small>0.9% over $200,000 single / head of household · $250,000 married filing jointly (statutory, unchanged)</small></td><td class="num">+0.9%</td><td class="num">+0.9%</td></tr>
+              <tr class="hl"><td>401(k) / 403(b) / 457 / TSP elective deferral limit<small>IRS Notice 2026-66 (Nov 12, 2026)</small></td><td class="num">$25,500</td><td class="num">$24,500</td></tr>
+              <tr><td>401(k) catch-up — age 50+<small>Ages 60–63: $11,750 (2027)</small></td><td class="num">$8,500</td><td class="num">$8,000</td></tr>
+              <tr><td>Traditional &amp; Roth IRA limit<small>IRA catch-up age 50+: $1,100 (unchanged)</small></td><td class="num">$7,500</td><td class="num">$7,500</td></tr>
+              <tr><td>Child Tax Credit — maximum / refundable portion<small>IR-2026-133 (not included in this estimate)</small></td><td class="num">$2,300<small>refundable $1,800</small></td><td class="num">$2,200<small>refundable $1,700</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">Sources: IRS IR-2026-133 (Nov 5, 2026) and Rev. Proc. 2026-35 (2027 inflation adjustments); IRS Notice 2026-66 / IR-2026-136 (Nov 12, 2026 — 2027 retirement plan limits); SSA Cost-of-Living Increase and Other Determinations for 2027, 91 FR 67380 (Oct 26, 2026); IRC §§3101 and 1401 for the 6.2% / 1.45% rates and the 0.9% Additional Medicare Tax.</div>
+      </section>
+
+      <!-- ══════════ ⑥ EXAMPLES ══════════ -->
+      <section class="card tx-card" aria-label="2027 take-home pay examples">
+        <div class="tx-section-head">
+          <h2>⑥ 2027 take-home pay examples</h2>
+          <span class="meta">Single unless noted · 401(k) $0 unless noted</span>
+        </div>
+        <div class="tx-scroll">
+          <table class="data-table tx-ex" aria-label="2027 take-home pay examples">
+            <thead>
+              <tr><th>Filing status · salary</th><th class="num">Taxable income</th><th class="num">Income tax</th><th class="num">Social Security</th><th class="num">Medicare</th><th class="num">Total federal tax</th><th class="num">Take-home / yr</th><th class="num">Effective rate</th><th class="num">Bracket</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Single · $40,000</strong></td><td class="num">$23,400</td><td class="num">$2,552</td><td class="num">$2,480</td><td class="num">$580</td><td class="num">$5,612</td><td class="num"><strong>$34,388</strong></td><td class="num">14.0%</td><td class="num">12%</td></tr>
+              <tr class="hl"><td><strong>Single · $60,000</strong></td><td class="num">$43,400</td><td class="num">$4,952</td><td class="num">$3,720</td><td class="num">$870</td><td class="num">$9,542</td><td class="num"><strong>$50,458</strong></td><td class="num">15.9%</td><td class="num">12%</td></tr>
+              <tr><td><strong>Single · $85,000</strong></td><td class="num">$68,400</td><td class="num">$9,589.50</td><td class="num">$5,270</td><td class="num">$1,232.50</td><td class="num">$16,092</td><td class="num"><strong>$68,908</strong></td><td class="num">18.9%</td><td class="num">22%</td></tr>
+              <tr><td><strong>Single · $120,000</strong></td><td class="num">$103,400</td><td class="num">$17,289.50</td><td class="num">$7,440</td><td class="num">$1,740</td><td class="num">$26,469.50</td><td class="num"><strong>$93,530.50</strong></td><td class="num">22.1%</td><td class="num">22%</td></tr>
+              <tr><td><strong>Married filing jointly · $120,000</strong><small>Joint return · $33,200 standard deduction</small></td><td class="num">$86,800</td><td class="num">$9,904</td><td class="num">$7,440</td><td class="num">$1,740</td><td class="num">$19,084</td><td class="num"><strong>$100,916</strong></td><td class="num">15.9%</td><td class="num">12%</td></tr>
+              <tr><td><strong>Single · $180,000</strong></td><td class="num">$163,400</td><td class="num">$31,575</td><td class="num">$11,160</td><td class="num">$2,610</td><td class="num">$45,345</td><td class="num"><strong>$134,655</strong></td><td class="num">25.2%</td><td class="num">24%</td></tr>
+              <tr><td><strong>Single · $85,000 · 401(k) $8,500</strong><small>10% pre-tax 401(k) = $8,500</small></td><td class="num">$59,900</td><td class="num">$7,719.50</td><td class="num">$5,270</td><td class="num">$1,232.50</td><td class="num">$14,222</td><td class="num"><strong>$62,278</strong></td><td class="num">16.7%</td><td class="num">22%</td></tr>
+              <tr><td><strong>Single · $200,000</strong><small>At the $200,000 Additional Medicare threshold</small></td><td class="num">$183,400</td><td class="num">$36,375</td><td class="num">$11,922.60<small>capped at $192,300 → max $11,922.60</small></td><td class="num">$2,900</td><td class="num">$51,197.60</td><td class="num"><strong>$148,802.40</strong></td><td class="num">25.6%</td><td class="num">24%</td></tr>
+              <tr><td><strong>Single · $250,000</strong><small>6.2% Social Security capped at $192,300 · +0.9% on $50,000 = $450</small></td><td class="num">$233,400</td><td class="num">$50,381</td><td class="num">$11,922.60<small>capped at $192,300 → max $11,922.60</small></td><td class="num">$4,075<small>incl. +0.9% additional $450</small></td><td class="num">$66,378.60</td><td class="num"><strong>$183,621.40</strong></td><td class="num">26.6%</td><td class="num">32%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">Calculated with the same engine as the calculator above: 2027 standard deduction and brackets (IR-2026-133, Rev. Proc. 2026-35), Social Security 6.2% up to $192,300, Medicare 1.45% plus 0.9% over $200,000 ($250,000 joint). Take-home = gross − federal income tax − Social Security − Medicare − pre-tax 401(k). Estimated federal taxes only; state/local taxes not included.</div>
+      </section>
+    </main>
+
+    <!-- Ad slot: below the calculator -->
+    <div class="ad-slot" data-ad-slot="us-tax-bottom">
+      <!--
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8322791452555511" data-ad-slot="ACTUAL_AD_UNIT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+    </div>
+
+    <section class="card prose">
+      <h2>How this 2027 take-home pay estimate is calculated</h2>
+      <ol>
+        <li><strong>Start from gross salary</strong> — your annual W-2 wages before any tax or deduction.</li>
+        <li><strong>Subtract pre-tax 401(k)</strong> — up to <span class="tx-num">$25,500</span> in 2027 (IRS Notice 2026-66), and never more than your salary. Traditional 401(k) deferrals lower income tax but not Social Security or Medicare.</li>
+        <li><strong>Subtract the 2027 standard deduction</strong> — <span class="tx-num">$16,600</span> single, <span class="tx-num">$33,200</span> married filing jointly, <span class="tx-num">$24,925</span> head of household (IR-2026-133, Rev. Proc. 2026-35).</li>
+        <li><strong>Federal income tax on the rest</strong> — stack your taxable income through the 2027 brackets: 10%, 12%, 22%, 24%, 32%, 35% and 37%. Only the slice in each bracket is taxed at that rate.</li>
+        <li><strong>Social Security</strong> — 6.2% of gross wages up to the <span class="tx-num">$192,300</span> wage base → at most <span class="tx-num">$11,922.60</span>.</li>
+        <li><strong>Medicare</strong> — 1.45% of all wages, plus 0.9% on wages above <span class="tx-num">$200,000</span> (single / head of household) or <span class="tx-num">$250,000</span> (married filing jointly).</li>
+        <li><strong>Take-home pay</strong> — gross salary − federal income tax − Social Security − Medicare − pre-tax 401(k). Your 401(k) contribution stays yours: it is saved in your account, not lost to tax.</li>
+      </ol>
+
+      <h3>What the 2027 numbers are</h3>
+      <ul>
+        <li><strong>Standard deduction (2027):</strong> $16,600 single and married filing separately · $33,200 married filing jointly · $24,925 head of household (up $500 / $1,000 / $775 from 2026).</li>
+        <li><strong>Brackets (2027):</strong> single — 10% up to $12,800, 12% to $52,025, 22% to $109,125, 24% to $208,325, 32% to $264,550, 35% to $661,375, 37% above; joint — $25,600, $104,050, $218,250, $416,650, $529,100, $793,650; head of household — $18,250, $69,650, $109,100, $208,300, $264,550, $661,350.</li>
+        <li><strong>FICA (2027):</strong> Social Security 6.2% on wages up to $192,300 (maximum $11,922.60; 2026: $184,500 / $11,439), Medicare 1.45% with no cap, plus 0.9% Additional Medicare Tax over $200,000 single / $250,000 joint.</li>
+        <li><strong>401(k) (2027):</strong> elective deferral limit $25,500 (2026: $24,500); catch-up age 50+ $8,500; ages 60–63 catch-up $11,750.</li>
+      </ul>
+
+      <h3>What this calculator does not include</h3>
+      <p>This is a federal-only estimate for a W-2 employee under 65 who takes the standard deduction. It leaves out state and local income taxes, state disability or paid family leave contributions, itemized deductions, the extra standard deduction for age 65+ or blindness (+$1,700, or +$2,100 if unmarried), the 2027 Child Tax Credit ($2,300 per qualifying child, refundable up to $1,800), the Earned Income Tax Credit, pre-tax health insurance premiums, HSA or FSA contributions, other pre-tax deductions, a second job, self-employment tax, and most credits and adjustments. Your actual paycheck also depends on how your employer applies the IRS withholding tables to each pay period.</p>
+
+      <div class="tx-callout gold">
+        <strong>Estimated federal taxes only; state/local taxes not included. Verify with IRS.gov or a CPA.</strong> Enter your salary and filing status above to see take-home pay, effective rate, marginal bracket and the 2027 bracket breakdown chart. Nothing you type leaves your browser — everything runs on your device.
+      </div>
+
+      <h3 id="more-tools">More free tools in English</h3>
+      <ul class="tx-tools">
+        <li><a href="salary-2027.html"><span class="t-name">2027 Korea Net Pay Calculator</span><span class="t-sub">National Pension 5% &amp; long-term care 13.90% vs 2026</span></a></li>
+        <li><a href="minwage-2027.html"><span class="t-name">2027 Korea Minimum Wage &amp; Weekly Pay</span><span class="t-sub">₩10,700/hr · weekly holiday pay · effective hourly wage</span></a></li>
+        <li><a href="car-tax-2027.html"><span class="t-name">2027 Korea Car Tax Prepayment Calculator</span><span class="t-sub">Annual prepayment discount in January 2027</span></a></li>
+        <li><a href="child-benefit-2027.html"><span class="t-name">2027 Korea Child Benefit Checker</span><span class="t-sub">아이맞이지원금 · child allowance eligibility</span></a></li>
+        <li><a href="eitc-welfare.html"><span class="t-name">2027 Korea EITC &amp; Median Income</span><span class="t-sub">Earned Income Tax Credit and median-income thresholds</span></a></li>
+        <li><a href="yearend-tax.html"><span class="t-name">2026 Korea Year-End Tax Refund</span><span class="t-sub">Card deduction limit · monthly rent credit</span></a></li>
+        <li><a href="severance-unemployment.html"><span class="t-name">Korea Severance &amp; Unemployment</span><span class="t-sub">Severance pay and statutory benefit days</span></a></li>
+        <li><a href="pdf-tools.html"><span class="t-name">PDF tools</span><span class="t-sub">Merge, split, compress — no upload</span></a></li>
+        <li><a href="image-converter.html"><span class="t-name">Image converter</span><span class="t-sub">WebP, JPG, PNG with EXIF removed</span></a></li>
+        <li><a href="codegen.html"><span class="t-name">Password &amp; PIN generator</span><span class="t-sub">Cryptographic random, runs offline</span></a></li>
+        <li><a href="paradox-game.html"><span class="t-name">Paradox challenge</span><span class="t-sub">Probability and paradox quiz</span></a></li>
+        <li><a href="./"><span class="t-name">Mask &amp; redact</span><span class="t-sub">Black out ID numbers, strip EXIF location</span></a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 style="font-size:1.02rem;margin:6px 0 8px;">Frequently asked questions</h2>
+      <details class="faq" open>
+        <summary>What are the 2027 federal income tax brackets and standard deduction?</summary>
+        <div class="answer">The IRS released the 2027 inflation adjustments on November 5, 2026 (IR-2026-133, Rev. Proc. 2026-35). For tax year 2027 the standard deduction is $16,600 for single filers and married filing separately, $33,200 for married filing jointly, and $24,925 for head of household. The seven tax rates stay at 10%, 12%, 22%, 24%, 32%, 35% and 37%. For single filers the taxable-income thresholds are $12,800, $52,025, $109,125, $208,325, $264,550 and $661,375; for married filing jointly $25,600, $104,050, $218,250, $416,650, $529,100 and $793,650; for head of household $18,250, $69,650, $109,100, $208,300, $264,550 and $661,350.</div>
+      </details>
+      <details class="faq">
+        <summary>How much tax is taken out of a $60,000 salary in 2027?</summary>
+        <div class="answer">For a single filer with $60,000 of gross wages and no 401(k) contribution: the $16,600 standard deduction leaves $43,400 of taxable income. Federal income tax is $4,952 (10% on the first $12,800 = $1,280, plus 12% on the remaining $30,600 = $3,672). Social Security is $3,720 (6.2%) and Medicare is $870 (1.45%). Total federal tax is $9,542, an effective rate of 15.9%, leaving $50,458 a year — about $4,204.83 a month or $1,940.69 bi-weekly. The marginal bracket is 12%.</div>
+      </details>
+      <details class="faq">
+        <summary>What is the 2027 Social Security wage base and the maximum Social Security tax?</summary>
+        <div class="answer">The Social Security Administration set the 2027 OASDI contribution and benefit base at $192,300 (Federal Register 91 FR 67380, October 26, 2026), up from $184,500 in 2026. Employees pay 6.2% up to that cap — a maximum of $11,922.60 — and wages above $192,300 are subject only to the 1.45% Medicare tax. In 2026 the maximum was $11,439.</div>
+      </details>
+      <details class="faq">
+        <summary>What is the Additional Medicare Tax in 2027?</summary>
+        <div class="answer">An extra 0.9% Medicare tax applies to wages over $200,000 for single filers and heads of household, and over $250,000 for married couples filing jointly. The thresholds are set by statute and are not indexed for inflation. Employers withhold the extra 0.9% only on wages above $200,000 regardless of filing status; the joint threshold is settled on the tax return. On $250,000 of single wages the extra tax is $450 (0.9% × $50,000).</div>
+      </details>
+      <details class="faq">
+        <summary>How much can I contribute to a 401(k) in 2027, and does it lower my taxes?</summary>
+        <div class="answer">The 2027 elective deferral limit for 401(k), 403(b), governmental 457 plans and the TSP is $25,500, up from $24,500 (IRS Notice 2026-66, IR-2026-136). If you are 50 or older you can add an $8,500 catch-up contribution, and those aged 60–63 can add $11,750. Traditional pre-tax 401(k) contributions reduce federal taxable income — saving tax at your marginal rate — but they do not reduce Social Security or Medicare tax. In this calculator a pre-tax contribution is capped at $25,500 and at your gross salary.</div>
+      </details>
+      <details class="faq">
+        <summary>What is the difference between effective and marginal tax rate?</summary>
+        <div class="answer">Your marginal bracket is the rate that applies to your last dollar of taxable income — 12% for a single filer with $43,400 of taxable income in 2027. Your effective rate is total federal tax divided by gross salary — 15.9% for a single worker earning $60,000 once Social Security and Medicare are included (federal income tax alone is 8.3%). Your marginal rate matters for deciding how much the next dollar saved in a 401(k) is worth.</div>
+      </details>
+      <details class="faq">
+        <summary>Does this calculator include state and local taxes?</summary>
+        <div class="answer">No. It estimates federal taxes only — federal income tax, Social Security and Medicare. State and local income taxes, state disability or paid family leave programs and city taxes are not included. Estimated federal taxes only; state/local taxes not included. Verify with IRS.gov or a CPA before making decisions.</div>
+      </details>
+      <details class="faq">
+        <summary>What is not included in the estimate?</summary>
+        <div class="answer">The estimate assumes a W-2 employee under 65 who takes the standard deduction and has no other income. It does not include itemized deductions, the additional standard deduction for age 65+ or blindness (+$1,700, or +$2,100 if unmarried), the 2027 Child Tax Credit ($2,300 per qualifying child; refundable up to $1,800), the Earned Income Tax Credit, pre-tax health insurance premiums or HSA contributions, other pre-tax deductions, multiple jobs, self-employment tax, or credits and adjustments.</div>
+      </details>
+      <details class="faq">
+        <summary>What is the difference between Single, Married Filing Jointly and Head of Household?</summary>
+        <div class="answer">Single applies to unmarried filers without dependents. Married Filing Jointly combines both spouses' income on one return and doubles the bracket widths and the standard deduction ($33,200 in 2027). Head of Household applies to an unmarried person who paid more than half the cost of a home for a qualifying dependent and gets a wider standard deduction ($24,925) and lower bracket thresholds than a single filer. Married filing separately uses the single brackets with a $16,600 standard deduction.</div>
+      </details>
+      <details class="faq">
+        <summary>Where do these 2027 numbers come from?</summary>
+        <div class="answer">Standard deduction and brackets: IRS IR-2026-133 (Nov 5, 2026) and Rev. Proc. 2026-35. Social Security wage base of $192,300: SSA notice published at 91 FR 67380 (Oct 26, 2026). 2027 401(k) limit of $25,500: IRS Notice 2026-66 / IR-2026-136 (Nov 12, 2026). The 6.2% and 1.45% rates and the 0.9% Additional Medicare Tax are set by statute. Re-check the figures against IRS.gov or SSA.gov before acting.</div>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      <span>© 2026 Ansim Garim · a free tool built as a personal project.</span>
+      <nav aria-label="Footer">
+        <a href="./">Mask &amp; redact</a>
+        <a href="codegen.html">Password generator</a>
+        <a href="pdf-tools.html">PDF tools</a>
+        <a href="image-converter.html">Image converter</a>
+        <a href="yearend-tax.html">Year-end tax refund</a>
+        <a href="severance-unemployment.html">Severance &amp; unemployment</a>
+        <a href="eitc-welfare.html">EITC &amp; median income</a>
+        <a href="salary-2027.html">2027 Korea Net Pay Calculator</a>
+        <a href="car-tax-2027.html">2027 Korea Car Tax Prepayment Calculator</a>
+        <a href="child-benefit-2027.html">2027 Korea Child Benefit Checker</a>
+        <a href="minwage-2027.html">2027 Korea Minimum Wage &amp; Weekly Pay</a>
+        <a href="us-tax-2027.html">2027 US Tax &amp; Paycheck Calculator</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="contact.html">Contact</a>
+        <a href="paradox-game.html">Paradox challenge</a>
+        <a href="merge-game.html">🍉 Fruit merge</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+  /* 2027 US Federal Tax & Take-Home Pay Calculator — calculation core + view binding
+     Verified official figures (2026-12-20):
+     - 2027 standard deduction: single/MFS $16,600 · MFJ $33,200 · HOH $24,925
+       IRS IR-2026-133 (Nov 5, 2026), Rev. Proc. 2026-35 §3.15
+     - 2027 brackets: Rev. Proc. 2026-35 §3.01, Tables 1-4
+     - 2027 Social Security wage base $192,300, 6.2%, max $11,922.60
+       SSA, Federal Register 91 FR 67380 (Oct 26, 2026)
+     - Medicare 1.45% no limit + 0.9% Additional Medicare Tax over $200,000
+       (single/HOH) or $250,000 (MFJ) — statutory, unchanged for 2027
+     - 2027 401(k) elective deferral limit $25,500 (IRS Notice 2026-66, IR-2026-136)
+     Everything is calculated inside the browser only. */
+  (function () {
+    'use strict';
+
+    var STD = { single: 16600, mfj: 33200, hoh: 24925 };
+    var STATUS_LABEL = { single: 'Single', mfj: 'Married Filing Jointly', hoh: 'Head of Household' };
+    var REF_TABLE = { single: 'Table 3 (single)', mfj: 'Table 1 (married filing jointly)', hoh: 'Table 2 (head of household)' };
+    var BRACKETS = {
+      single: [[0.10, 12800], [0.12, 52025], [0.22, 109125], [0.24, 208325], [0.32, 264550], [0.35, 661375], [0.37, Infinity]],
+      mfj: [[0.10, 25600], [0.12, 104050], [0.22, 218250], [0.24, 416650], [0.32, 529100], [0.35, 793650], [0.37, Infinity]],
+      hoh: [[0.10, 18250], [0.12, 69650], [0.22, 109100], [0.24, 208300], [0.32, 264550], [0.35, 661350], [0.37, Infinity]]
+    };
+    var COLORS = { 0.10: '#10b981', 0.12: '#06b6d4', 0.22: '#6366f1', 0.24: '#8b5cf6', 0.32: '#d946ef', 0.35: '#f59e0b', 0.37: '#ef4444' };
+    var BCLASS = { 0.10: 'b10', 0.12: 'b12', 0.22: 'b22', 0.24: 'b24', 0.32: 'b32', 0.35: 'b35', 0.37: 'b37' };
+
+    var SS_RATE = 0.062, SS_CAP = 192300;
+    var MED_RATE = 0.0145, ADDL_RATE = 0.009;
+    var ADDL_THRESH = { single: 200000, mfj: 250000, hoh: 200000 };
+    var K401_LIMIT = 25500;
+
+    var FREQ = {
+      annual: { div: 1, unit: '/ yr', label: 'Annual', chip: 'Annual' },
+      monthly: { div: 12, unit: '/ mo', label: 'Monthly', chip: 'Monthly' },
+      biweekly: { div: 26, unit: '/ 2 wks', label: 'Bi-weekly', chip: 'Bi-weekly' }
+    };
+
+    var state = { status: 'single', gross: 60000, k401Mode: '$', k401Raw: 0, freq: 'annual' };
+    var last = null;
+
+    function num(v, def, lo, hi) {
+      var n = parseFloat(v);
+      if (n !== n || n === Infinity || n === -Infinity) n = def;
+      if (n < lo) n = lo;
+      if (n > hi) n = hi;
+      return n;
+    }
+
+    function fmtMoney(v, alwaysCents) {
+      var neg = v < 0;
+      v = Math.abs(v);
+      var cents = !!alwaysCents || Math.abs(v - Math.round(v)) > 0.005;
+      var s = v.toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
+      return (neg ? '−' : '') + '$' + s;
+    }
+
+    function fmtPct(rate, digits) {
+      return (rate * 100).toFixed(digits == null ? 1 : digits) + '%';
+    }
+
+    function fmtInt(n) {
+      return Math.round(n).toLocaleString('en-US');
+    }
+
+    /* Pure calculation: gross salary, filing status, pre-tax 401(k) dollars in. */
+    function calc(gross, status, k401) {
+      gross = Math.max(0, gross || 0);
+      var std = STD[status];
+      var k = Math.min(Math.max(0, k401 || 0), K401_LIMIT, gross);
+      var taxable = Math.max(0, gross - k - std);
+      var rows = [], tax = 0, lower = 0, margRate = 0, margLow = 0, margUpper = 0, base = 0;
+      var list = BRACKETS[status];
+      for (var i = 0; i < list.length; i++) {
+        var rate = list[i][0], upper = list[i][1];
+        var amt = Math.max(0, Math.min(taxable, upper) - lower);
+        if (amt > 0) {
+          rows.push({ rate: rate, low: lower, upper: upper, amount: amt, tax: amt * rate });
+          tax += amt * rate;
+          margRate = rate; margLow = lower; margUpper = upper; base = tax - amt * rate;
+        }
+        lower = upper;
+      }
+      var ss = SS_RATE * Math.min(gross, SS_CAP);
+      var med = MED_RATE * gross;
+      var addl = ADDL_RATE * Math.max(0, gross - ADDL_THRESH[status]);
+      var medicare = med + addl;
+      var total = tax + ss + medicare;
+      var take = gross - k - total;
+      return {
+        gross: gross, status: status, std: std, k401: k, taxable: taxable,
+        rows: rows, incomeTax: tax, marginal: { rate: margRate, low: margLow, upper: margUpper, base: base },
+        ss: ss, med: med, addl: addl, medicare: medicare, total: total, take: take,
+        eff: gross > 0 ? total / gross : 0,
+        effIncome: gross > 0 ? tax / gross : 0
+      };
+    }
+
+    /* Resolve the 401(k) dollar contribution from the current input mode and value. */
+    function k401Dollars() {
+      var raw = Math.max(0, state.k401Raw || 0);
+      if (state.k401Mode === '%') {
+        return Math.min(K401_LIMIT, state.gross * Math.min(raw, 100) / 100);
+      }
+      return Math.min(raw, K401_LIMIT, state.gross);
+    }
+
+    function k401Notice(dollars) {
+      var raw = Math.max(0, state.k401Raw || 0);
+      if (state.gross <= 0) return '';
+      if (state.k401Mode === '%' && raw > 100) {
+        return '<strong>Percentage capped at 100%</strong> — a 401(k) contribution cannot exceed your salary.';
+      }
+      if (state.k401Mode === '%' && state.gross * raw / 100 > K401_LIMIT) {
+        return '<strong>Capped at the 2027 401(k) elective deferral limit of $25,500</strong> — ' + fmtPct(raw / 100, 1) + ' of ' + fmtMoney(state.gross) + ' would be ' + fmtMoney(state.gross * raw / 100) + '. The limit applies to all 401(k) elective deferrals in 2027 (IRS Notice 2026-66).';
+      }
+      if (state.k401Mode === '$' && raw > K401_LIMIT && state.gross >= K401_LIMIT) {
+        return '<strong>Capped at the 2027 401(k) elective deferral limit of $25,500</strong> — you entered ' + fmtMoney(raw) + '. The limit applies to all 401(k) elective deferrals in 2027 (IRS Notice 2026-66). Catch-up contributions for age 50+ ($8,500; ages 60–63: $11,750) are separate and not included here.';
+      }
+      if (raw > 0 && state.gross < K401_LIMIT && (state.k401Mode === '$' ? raw > state.gross : state.gross * raw / 100 > state.gross)) {
+        return '<strong>Capped at your gross salary of ' + fmtMoney(state.gross) + '</strong> — you cannot defer more than you earn.';
+      }
+      return '';
+    }
+
+    function $(id) { return document.getElementById(id); }
+
+    function setAmt(el, amount, unit) {
+      el.innerHTML = fmtMoney(amount) + (unit ? '<span class="u">' + unit + '</span>' : '');
+    }
+
+    function render() {
+      var r = calc(state.gross, state.status, k401Dollars());
+      last = r;
+      var f = FREQ[state.freq];
+      var div = f.div;
+      var cents = state.freq !== 'annual';
+      var statusLabel = STATUS_LABEL[state.status];
+
+      /* hero */
+      $('txHeroTag').textContent = '2027 · ' + statusLabel.toUpperCase() + (r.k401 > 0 ? ' · 401(K) ' + fmtMoney(r.k401) : '');
+      $('txHeroAmt').textContent = fmtMoney(r.take / div, cents);
+      $('txHeroUnit').textContent = f.unit;
+      if (r.gross <= 0) {
+        $('txHeroSub').textContent = 'Enter an annual salary above to see your 2027 federal tax estimate.';
+      } else {
+        var sub = 'Gross ' + fmtMoney(r.gross) + ' − ' + fmtMoney(r.total) + ' federal tax' +
+          (r.k401 > 0 ? ' − ' + fmtMoney(r.k401) + ' pre-tax 401(k)' : '') + ' = ' + fmtMoney(r.take) + ' per year';
+        $('txHeroSub').textContent = sub;
+      }
+      var chips = [];
+      ['annual', 'monthly', 'biweekly'].forEach(function (fk) {
+        if (fk === state.freq) return;
+        chips.push('<span class="tx-hero-chip">' + FREQ[fk].chip + ' ' + fmtMoney(r.take / FREQ[fk].div, fk !== 'annual') + '</span>');
+      });
+      $('txHeroChips').innerHTML = chips.join('');
+      $('txResultMeta').textContent = statusLabel + ' · gross ' + fmtMoney(r.gross) + '/yr · ' + f.label;
+
+      /* stat cards */
+      $('stEff').textContent = r.gross > 0 ? fmtPct(r.eff, 1) : '—';
+      $('stEffSub').textContent = r.gross > 0
+        ? 'Total federal tax ' + fmtMoney(r.total) + ' ÷ gross ' + fmtMoney(r.gross) + ' · income tax only ' + fmtPct(r.effIncome, 1)
+        : 'Enter a salary to calculate';
+      if (r.taxable > 0) {
+        var rng;
+        if (r.marginal.upper === Infinity) rng = 'over ' + fmtMoney(r.marginal.low);
+        else if (r.marginal.low === 0) rng = 'up to ' + fmtMoney(r.marginal.upper);
+        else rng = fmtMoney(r.marginal.low + 1) + '–' + fmtMoney(r.marginal.upper);
+        $('stMarg').textContent = fmtPct(r.marginal.rate, 0);
+        $('stMargSub').textContent = 'Taxable income ' + fmtMoney(r.taxable) + ' falls in the ' + rng + ' bracket';
+      } else {
+        $('stMarg').textContent = '—';
+        $('stMargSub').textContent = r.gross > 0 ? 'No taxable income after the ' + fmtMoney(r.std) + ' standard deduction' : 'Enter a salary to calculate';
+      }
+      setAmt($('stIncome'), r.incomeTax / div, f.unit);
+      $('stIncomeSub').textContent = 'After ' + fmtMoney(r.std) + ' standard deduction' + (r.k401 > 0 ? ' and ' + fmtMoney(r.k401) + ' pre-tax 401(k)' : '') + (state.freq !== 'annual' ? ' · annual ' + fmtMoney(r.incomeTax) : '');
+      setAmt($('stSS'), r.ss / div, f.unit);
+      $('stSSSub').textContent = r.gross > SS_CAP
+        ? '6.2% × $192,300 cap = $11,922.60 max · wages above $192,300 pay $0 more' + (state.freq !== 'annual' ? ' · annual ' + fmtMoney(r.ss) : '')
+        : '6.2% of ' + fmtMoney(r.gross) + ' · 2027 wage base $192,300 (max $11,922.60)' + (state.freq !== 'annual' ? ' · annual ' + fmtMoney(r.ss) : '');
+      setAmt($('stMed'), r.medicare / div, f.unit);
+      $('stMedSub').textContent = '1.45% × ' + fmtMoney(r.gross) + ' = ' + fmtMoney(r.med) +
+        ' · +0.9% over $' + fmtInt(ADDL_THRESH[state.status]) + ': ' + fmtMoney(r.addl) + (state.freq !== 'annual' ? ' · annual ' + fmtMoney(r.medicare) : '');
+      setAmt($('stStd'), r.std / div, f.unit);
+      $('stStdSub').textContent = statusLabel + ' · 2027 IRS Rev. Proc. 2026-35' + (state.freq !== 'annual' ? ' · annual ' + fmtMoney(r.std) : '');
+      setAmt($('st401'), r.k401 / div, f.unit);
+      $('st401Sub').textContent = (r.gross > 0 ? (r.k401 / r.gross * 100).toFixed(1) + '% of gross' : '0.0% of gross') + ' · pre-tax · 2027 limit $25,500' + (state.freq !== 'annual' ? ' · annual ' + fmtMoney(r.k401) : '');
+      setAmt($('stTotal'), r.total / div, f.unit);
+      $('stTotalSub').textContent = 'Income tax ' + fmtMoney(r.incomeTax) + ' + FICA ' + fmtMoney(r.medicare) + ' · effective ' + (r.gross > 0 ? fmtPct(r.eff, 1) : '0.0%');
+
+      /* notices */
+      var kn = k401Notice(r.k401);
+      var knEl = $('txNoticeK401');
+      knEl.hidden = !kn;
+      knEl.innerHTML = kn;
+      var znEl = $('txNoticeZero');
+      if (r.gross <= 0) {
+        znEl.hidden = false;
+        znEl.innerHTML = '<strong>Enter a gross salary</strong> — results show $0 until you type a salary or tap a preset like $60K.';
+      } else if (r.taxable <= 0) {
+        znEl.hidden = false;
+        znEl.innerHTML = '<strong>No federal income tax</strong> — your ' + fmtMoney(r.gross) + ' salary is fully covered by the ' + fmtMoney(r.std) + ' ' + statusLabel + ' standard deduction' + (r.k401 > 0 ? ' and ' + fmtMoney(r.k401) + ' pre-tax 401(k)' : '') + '. Social Security and Medicare still apply.';
+      } else {
+        znEl.hidden = true;
+        znEl.innerHTML = '';
+      }
+
+      /* detail table */
+      renderDetail(r);
+
+      /* bracket chart + breakdown table */
+      renderChart(r);
+
+      /* reference brackets for the selected status */
+      renderRef(r);
+
+      window.__tx = { state: state, last: r, calc: calc };
+    }
+
+    function renderDetail(r) {
+      var rows = [];
+      var stdLabel = 'Standard deduction (' + STATUS_LABEL[r.status] + ')';
+      rows.push({ label: 'Gross salary', sub: 'W-2 wages before taxes and deductions', vals: [r.gross, r.gross / 12, r.gross / 26], cls: '' });
+      rows.push({ label: '− Pre-tax 401(k) contribution', sub: r.k401 > 0 ? 'Lowers federal income tax, not Social Security or Medicare' : 'None entered', vals: [-r.k401, -r.k401 / 12, -r.k401 / 26], cls: 'sub' });
+      rows.push({ label: '= Wages after 401(k)', sub: 'Gross salary − pre-tax 401(k)', vals: [r.gross - r.k401, (r.gross - r.k401) / 12, (r.gross - r.k401) / 26], cls: '' });
+      rows.push({ label: '− ' + stdLabel, sub: '2027 IRS Rev. Proc. 2026-35', vals: [-Math.min(r.std, Math.max(0, r.gross - r.k401)), -Math.min(r.std, Math.max(0, r.gross - r.k401)) / 12, -Math.min(r.std, Math.max(0, r.gross - r.k401)) / 26], cls: '' });
+      rows.push({ label: '= Taxable income', sub: 'Federal income tax is calculated on this amount', vals: [r.taxable, r.taxable / 12, r.taxable / 26], cls: 'hl' });
+      rows.push({ label: 'Federal income tax', sub: r.taxable > 0 ? 'Marginal bracket ' + fmtPct(r.marginal.rate, 0) + ' · effective on gross ' + fmtPct(r.effIncome, 1) : 'No taxable income', vals: [r.incomeTax, r.incomeTax / 12, r.incomeTax / 26], cls: '' });
+      rows.push({ label: 'Social Security (OASDI)', sub: r.gross > SS_CAP ? '6.2% × $192,300 wage base cap (maximum $11,922.60)' : '6.2% × ' + fmtMoney(r.gross) + ' (2027 wage base $192,300)', vals: [r.ss, r.ss / 12, r.ss / 26], cls: 'sub' });
+      rows.push({ label: 'Medicare (HI)', sub: '1.45% × ' + fmtMoney(r.gross) + ' — no wage limit', vals: [r.med, r.med / 12, r.med / 26], cls: 'sub' });
+      rows.push({ label: 'Additional Medicare Tax', sub: '0.9% over $' + fmtInt(ADDL_THRESH[r.status]) + ' — ' + (r.addl > 0 ? 'applied to ' + fmtMoney(r.gross - ADDL_THRESH[r.status]) : 'not reached'), vals: [r.addl, r.addl / 12, r.addl / 26], cls: 'sub' });
+      rows.push({ label: '= Total federal taxes', sub: 'Income tax + Social Security + Medicare · effective rate ' + (r.gross > 0 ? fmtPct(r.eff, 1) : '0.0%'), vals: [r.total, r.total / 12, r.total / 26], cls: 'total' });
+      rows.push({ label: '= Take-home pay', sub: 'Gross salary − federal taxes − pre-tax 401(k)' + (r.k401 > 0 ? ' (+ ' + fmtMoney(r.k401) + ' saved in your 401(k))' : ''), vals: [r.take, r.take / 12, r.take / 26], cls: 'total' });
+
+      var html = rows.map(function (row) {
+        var cells = row.vals.map(function (v, i) {
+          var neg = v < 0;
+          return '<td class="num">' + (neg ? '−' : '') + fmtMoney(Math.abs(v), i > 0) + '</td>';
+        }).join('');
+        return '<tr' + (row.cls ? ' class="' + row.cls + '"' : '') + '><td>' + row.label + '<small>' + row.sub + '</small></td>' + cells + '</tr>';
+      }).join('');
+      $('txDetailBody').innerHTML = html;
+    }
+
+    function renderChart(r) {
+      var bar = $('txBar');
+      var legend = $('txLegend');
+      var segs = [];
+      var aria = [];
+
+      if (r.gross <= 0) {
+        bar.innerHTML = '';
+        legend.innerHTML = '';
+        $('txAxisMid').textContent = '—';
+        $('txAxisMax').textContent = '$0';
+        $('txChartMeta').textContent = 'enter a salary';
+        $('txBracketBody').innerHTML = '<tr><td colspan="4">Enter a salary to see the bracket breakdown.</td></tr>';
+        return;
+      }
+
+      function addSeg(amount, cls, label, title, dot) {
+        if (amount <= 0) return;
+        var w = amount / r.gross * 100;
+        var showLabel = w >= 8 ? label : '';
+        segs.push('<span class="tx-seg ' + cls + '" style="width:' + w.toFixed(4) + '%" title="' + title + '">' + showLabel + '</span>');
+        aria.push(title);
+        legend_extra.push({ dot: dot, html: title });
+      }
+      var legend_extra = [];
+
+      addSeg(r.k401, 'k401', '401(k)', '401(k) · ' + fmtMoney(r.k401) + ' pre-tax (not taxed now)', '#64748b');
+      var nonTaxableDed = Math.min(r.std, Math.max(0, r.gross - r.k401));
+      addSeg(nonTaxableDed, 'sd', 'Std. ded.', 'Standard deduction · ' + fmtMoney(nonTaxableDed) + ' (not taxed)', 'repeating-linear-gradient(135deg,#cbd5e1 0 3px,#e2e8f0 3px 6px)');
+      r.rows.forEach(function (row) {
+        var rateTxt = fmtPct(row.rate, 0);
+        var title = rateTxt + ' bracket · ' + fmtMoney(row.amount) + ' taxed → ' + fmtMoney(row.tax) + ' tax';
+        addSeg(row.amount, BCLASS[row.rate], rateTxt, title, COLORS[row.rate]);
+      });
+
+      /* any remainder (should not happen, but keep the bar honest if gross < 401k etc.) */
+      var used = r.k401 + nonTaxableDed + r.taxable;
+      if (r.gross - used > 0.005) {
+        addSeg(r.gross - used, 'sd', '', 'Untaxed · ' + fmtMoney(r.gross - used), '#cbd5e1');
+      }
+
+      bar.innerHTML = segs.join('');
+      bar.setAttribute('aria-label', '2027 bracket breakdown bar: ' + aria.join('; '));
+      $('txAxisMid').textContent = fmtMoney(r.gross / 2);
+      $('txAxisMax').textContent = fmtMoney(r.gross);
+      $('txChartMeta').textContent = 'gross ' + fmtMoney(r.gross) + ' = 100%';
+
+      legend.innerHTML = legend_extra.map(function (it) {
+        return '<span class="tx-lg"><i style="background:' + it.dot + '"></i>' + it.html + '</span>';
+      }).join('');
+
+      /* breakdown table */
+      var tb = [];
+      r.rows.forEach(function (row) {
+        var range = (row.low === 0 ? 'Up to ' : 'Over ' + fmtMoney(row.low) + ' to ') + (row.upper === Infinity ? 'no limit' : fmtMoney(row.upper));
+        tb.push('<tr><td><i class="tx-dot" style="background:' + COLORS[row.rate] + '"></i>' + fmtPct(row.rate, 0) + '<small>' + range + '</small></td>' +
+          '<td class="num">' + fmtMoney(row.amount) + '</td><td class="num">' + fmtPct(row.rate, 0) + '</td><td class="num">' + fmtMoney(row.tax) + '</td></tr>');
+      });
+      if (!r.rows.length) {
+        tb.push('<tr><td>No federal income tax<small>Taxable income is $0 after the standard deduction</small></td><td class="num">$0</td><td class="num">—</td><td class="num">$0</td></tr>');
+      } else {
+        tb.push('<tr class="total"><td>= Federal income tax<small>Sum of the bracket amounts above</small></td><td class="num">' + fmtMoney(r.taxable) + '</td><td class="num">—</td><td class="num">' + fmtMoney(r.incomeTax) + '</td></tr>');
+      }
+      $('txBracketBody').innerHTML = tb.join('');
+      $('txBracketNote').innerHTML = 'The bar runs from $0 to your gross salary (' + fmtMoney(r.gross) + '). ' +
+        'Striped = standard deduction (not taxed)' + (r.k401 > 0 ? ', grey = pre-tax 401(k) ' + fmtMoney(r.k401) : '') + ', colours = taxable income filling each 2027 bracket in order, from 10% upward. ' +
+        'Taxable income = gross salary − pre-tax 401(k) − standard deduction = ' + fmtMoney(r.gross) + ' − ' + fmtMoney(r.k401) + ' − ' + fmtMoney(r.std) + ' = <strong>' + fmtMoney(r.taxable) + '</strong>.';
+    }
+
+    function renderRef(r) {
+      var status = state.status;
+      $('txRefStatus').textContent = STATUS_LABEL[status];
+      $('txRefMeta').textContent = 'IRS Rev. Proc. 2026-35 · ' + REF_TABLE[status];
+      var list = BRACKETS[status];
+      var lower = 0, base = 0, html = '';
+      for (var i = 0; i < list.length; i++) {
+        var rate = list[i][0], upper = list[i][1];
+        var isMarg = (r.taxable > 0 && rate === r.marginal.rate);
+        var range = i === 0 ? 'Up to ' + fmtMoney(upper)
+          : (upper === Infinity ? 'Over ' + fmtMoney(lower) : 'Over ' + fmtMoney(lower) + ' to ' + fmtMoney(upper));
+        var formula = i === 0 ? fmtPct(rate, 0) + ' of taxable income'
+          : fmtMoney(base, true) + ' + ' + fmtPct(rate, 0) + ' of the excess over ' + fmtMoney(lower);
+        html += '<tr' + (isMarg ? ' class="hl"' : '') + '><td><i class="tx-dot" style="background:' + COLORS[rate] + '"></i>' + fmtPct(rate, 0) + (isMarg ? ' <small style="display:inline;color:var(--accent-text)">◀ your bracket</small>' : '') + '</td>' +
+          '<td>' + range + '</td><td class="num">' + formula + '</td></tr>';
+        if (upper !== Infinity) {
+          base = base + rate * (upper - lower);
+        }
+        lower = upper;
+      }
+      $('txRefBody').innerHTML = html;
+    }
+
+    function syncInputs() {
+      /* presets */
+      Array.prototype.forEach.call(document.querySelectorAll('#txPresets [data-gross]'), function (b) {
+        b.setAttribute('aria-pressed', Number(b.getAttribute('data-gross')) === Math.round(state.gross) ? 'true' : 'false');
+      });
+      /* 401k mode + quick buttons */
+      Array.prototype.forEach.call(document.querySelectorAll('#txK401Mode [data-kmode]'), function (b) {
+        var on = b.getAttribute('data-kmode') === state.k401Mode;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      $('txK401Cur').textContent = state.k401Mode === '%' ? '%' : '$';
+      $('txK401').setAttribute('aria-label', state.k401Mode === '%' ? 'Pre-tax 401(k) contribution percent of salary' : 'Pre-tax 401(k) contribution dollars per year');
+      var dollars = k401Dollars(), gross = state.gross;
+      Array.prototype.forEach.call(document.querySelectorAll('#txK401Quick [data-kq]'), function (b) {
+        var q = b.getAttribute('data-kq'), on = false;
+        if (q === 'max') on = dollars > 0 && Math.abs(dollars - Math.min(K401_LIMIT, gross)) < 0.01 && state.k401Raw === Math.min(K401_LIMIT, gross) && state.k401Mode === '$';
+        else {
+          var parts = q.split(':'), m = parts[0], v = parseFloat(parts[1]);
+          on = state.k401Mode === m && Math.abs((state.k401Raw || 0) - v) < 1e-9;
+        }
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      /* freq */
+      Array.prototype.forEach.call(document.querySelectorAll('#txFreq [data-freq]'), function (b) {
+        var on = b.getAttribute('data-freq') === state.freq;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      /* status */
+      Array.prototype.forEach.call(document.querySelectorAll('#txStatus [data-status]'), function (b) {
+        var on = b.getAttribute('data-status') === state.status;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    /* ── events ── */
+    $('txGross').addEventListener('input', function () {
+      state.gross = num(this.value, 0, 0, 10000000);
+      syncInputs(); render();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#txPresets [data-gross]'), function (b) {
+      b.addEventListener('click', function () {
+        state.gross = Number(b.getAttribute('data-gross'));
+        $('txGross').value = state.gross;
+        syncInputs(); render();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#txStatus [data-status]'), function (b) {
+      b.addEventListener('click', function () {
+        state.status = b.getAttribute('data-status');
+        syncInputs(); render();
+      });
+    });
+    $('txK401').addEventListener('input', function () {
+      state.k401Raw = num(this.value, 0, 0, 100000000);
+      syncInputs(); render();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#txK401Mode [data-kmode]'), function (b) {
+      b.addEventListener('click', function () {
+        var mode = b.getAttribute('data-kmode');
+        if (mode === state.k401Mode) return;
+        var raw = Math.max(0, state.k401Raw || 0);
+        if (mode === '%') {
+          state.k401Mode = '%';
+          state.k401Raw = state.gross > 0 ? Math.round(raw / state.gross * 100 * 100) / 100 : 0;
+        } else {
+          state.k401Mode = '$';
+          state.k401Raw = Math.round(Math.min(K401_LIMIT, state.gross * Math.min(raw, 100) / 100) * 100) / 100;
+        }
+        $('txK401').value = state.k401Raw;
+        syncInputs(); render();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#txK401Quick [data-kq]'), function (b) {
+      b.addEventListener('click', function () {
+        var q = b.getAttribute('data-kq');
+        if (q === 'max') {
+          state.k401Mode = '$';
+          state.k401Raw = Math.min(K401_LIMIT, state.gross);
+        } else {
+          var parts = q.split(':');
+          state.k401Mode = parts[0];
+          state.k401Raw = parseFloat(parts[1]);
+        }
+        $('txK401').value = state.k401Raw;
+        syncInputs(); render();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#txFreq [data-freq]'), function (b) {
+      b.addEventListener('click', function () {
+        state.freq = b.getAttribute('data-freq');
+        syncInputs(); render();
+      });
+    });
+
+    /* copy */
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (resolve, reject) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          ok ? resolve() : reject(new Error('copy failed'));
+        } catch (e) { reject(e); }
+      });
+    }
+    $('txCopyBtn').addEventListener('click', function () {
+      var r = last;
+      if (!r) return;
+      var msg = $('txCopyMsg');
+      var lines = [
+        '[2027 US Federal Tax & Take-Home Pay Calculator]',
+        'Filing status: ' + STATUS_LABEL[r.status] + ' · Gross salary ' + fmtMoney(r.gross) + ' · Pre-tax 401(k) ' + fmtMoney(r.k401),
+        'Taxable income: ' + fmtMoney(r.taxable) + ' (after ' + fmtMoney(r.std) + ' standard deduction)',
+        'Federal income tax: ' + fmtMoney(r.incomeTax) + (r.taxable > 0 ? ' (marginal ' + fmtPct(r.marginal.rate, 0) + ')' : ''),
+        'Social Security: ' + fmtMoney(r.ss) + ' · Medicare: ' + fmtMoney(r.medicare) + (r.addl > 0 ? ' (incl. +0.9% additional ' + fmtMoney(r.addl) + ')' : ''),
+        'Total federal taxes: ' + fmtMoney(r.total) + ' (effective ' + fmtPct(r.eff, 1) + ')',
+        'Take-home pay: ' + fmtMoney(r.take) + '/yr · ' + fmtMoney(r.take / 12, true) + '/mo · ' + fmtMoney(r.take / 26, true) + '/bi-weekly'
+      ];
+      if (r.rows.length) {
+        lines.push('Brackets: ' + r.rows.map(function (row) { return fmtPct(row.rate, 0) + ' × ' + fmtMoney(row.amount) + ' = ' + fmtMoney(row.tax); }).join('; '));
+      }
+      lines.push('Estimated federal taxes only; state/local taxes not included. Verify with IRS.gov or a CPA.');
+      lines.push('https://ahj87812-art.github.io/en/us-tax-2027.html');
+      copyText(lines.join('\n')).then(function () {
+        msg.className = 'status-line ok';
+        msg.textContent = 'Copied.';
+        setTimeout(function () { msg.textContent = ''; }, 2400);
+      }).catch(function () {
+        msg.className = 'status-line';
+        msg.textContent = 'Could not copy. Please select the numbers on screen.';
+      });
+    });
+
+    /* init */
+    $('txGross').value = state.gross;
+    $('txK401').value = state.k401Raw;
+    syncInputs();
+    render();
+  })();
+  </script>
+</body>
+</html>
